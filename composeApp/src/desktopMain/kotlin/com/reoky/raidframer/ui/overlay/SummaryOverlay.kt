@@ -114,6 +114,12 @@ import raid_framer_desktop.composeapp.generated.resources.summary_top_freezes
 import raid_framer_desktop.composeapp.generated.resources.summary_top_dissonance_quake
 import raid_framer_desktop.composeapp.generated.resources.summary_top_critical_discord_aoe
 import raid_framer_desktop.composeapp.generated.resources.summary_top_shackle
+import raid_framer_desktop.composeapp.generated.resources.summary_top_banishment
+import raid_framer_desktop.composeapp.generated.resources.summary_top_backdraft
+import raid_framer_desktop.composeapp.generated.resources.summary_top_mist_retribution
+import raid_framer_desktop.composeapp.generated.resources.summary_top_enervated
+import raid_framer_desktop.composeapp.generated.resources.summary_top_enervated_gale
+import raid_framer_desktop.composeapp.generated.resources.summary_top_enervated_lightning
 import raid_framer_desktop.composeapp.generated.resources.summary_top_dissonance_non_aoe
 import raid_framer_desktop.composeapp.generated.resources.summary_top_critical_discord_non_aoe
 import raid_framer_desktop.composeapp.generated.resources.summary_top_battle_hymn
@@ -189,6 +195,8 @@ import raid_framer_desktop.composeapp.generated.resources.summary_tab_hit_qualit
 import raid_framer_desktop.composeapp.generated.resources.summary_tab_hit_quality_healing
 import raid_framer_desktop.composeapp.generated.resources.summary_tab_stillness
 import raid_framer_desktop.composeapp.generated.resources.summary_tab_kill_damage
+import raid_framer_desktop.composeapp.generated.resources.summary_tab_banishment
+import raid_framer_desktop.composeapp.generated.resources.summary_tab_enervated
 import raid_framer_desktop.composeapp.generated.resources.summary_top_crit_heals
 import raid_framer_desktop.composeapp.generated.resources.summary_top_max_heal
 import raid_framer_desktop.composeapp.generated.resources.summary_top_average_heal
@@ -288,6 +296,12 @@ fun SummaryOverlay(wm: WindowManager? = null, window: ComposeWindow? = null) {
   val topDissonanceNonAoE by PlayerCacheInteractor.topDissonanceNonAoE.collectAsState()
   val topCriticalDiscordNonAoE by PlayerCacheInteractor.topCriticalDiscordNonAoE.collectAsState()
   val topBattleHymn by PlayerCacheInteractor.topBattleHymn.collectAsState()
+  val topBanishment by PlayerCacheInteractor.topBanishment.collectAsState()
+  val topBackdraft by PlayerCacheInteractor.topBackdraft.collectAsState()
+  val topMistRetribution by PlayerCacheInteractor.topMistRetribution.collectAsState()
+  val topEnervated by PlayerCacheInteractor.topEnervated.collectAsState()
+  val topEnervatedGale by PlayerCacheInteractor.topEnervatedGale.collectAsState()
+  val topEnervatedLightning by PlayerCacheInteractor.topEnervatedLightning.collectAsState()
   val topStillnessCleanses by PlayerCacheInteractor.topStillnessCleanses.collectAsState()
   val topStillnessDispels by PlayerCacheInteractor.topStillnessDispels.collectAsState()
   val topStillnessCharmsCleansed by PlayerCacheInteractor.topStillnessCharmsCleansed.collectAsState()
@@ -388,7 +402,9 @@ fun SummaryOverlay(wm: WindowManager? = null, window: ComposeWindow? = null) {
     stringResource(Res.string.summary_tab_hit_quality_dps),
     stringResource(Res.string.summary_tab_hit_quality_healing),
     stringResource(Res.string.summary_tab_stillness),
-    stringResource(Res.string.summary_tab_kill_damage)
+    stringResource(Res.string.summary_tab_kill_damage),
+    stringResource(Res.string.summary_tab_banishment),
+    stringResource(Res.string.summary_tab_enervated)
   )
 
   val scope = rememberCoroutineScope()
@@ -502,7 +518,7 @@ fun SummaryOverlay(wm: WindowManager? = null, window: ComposeWindow? = null) {
 
     // Performance banner when buff/debuff tracking is disabled (only on buff/debuff relevant tabs)
     val config by RFConfig.state.collectAsState()
-    val buffDebuffTabs = setOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14)
+    val buffDebuffTabs = setOf(0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 31, 32)
     if (!config.performanceBuffDebuffTracking && selectedTabIndex in buffDebuffTabs) {
       PerformanceDisabledBanner(stringResource(Res.string.performance_buff_debuff_tracking_disabled_banner))
     }
@@ -741,6 +757,20 @@ fun SummaryOverlay(wm: WindowManager? = null, window: ComposeWindow? = null) {
           topDamageTowardsKillsMD = topDamageTowardsKillsMD,
           topDamageTowardsKillsKB = topDamageTowardsKillsKB,
           topSacDanceLivesSaved = topSacDanceLivesSaved,
+          wm = wm
+        )
+
+        31 -> BanishmentTab(
+          topBanishment = topBanishment,
+          topMistRetribution = topMistRetribution,
+          topBackdraft = topBackdraft,
+          wm = wm
+        )
+
+        32 -> EnervatedTab(
+          topEnervated = topEnervated,
+          topEnervatedGale = topEnervatedGale,
+          topEnervatedLightning = topEnervatedLightning,
           wm = wm
         )
       }
@@ -1508,6 +1538,88 @@ private fun KillDamageTab(
       cards = topSacDanceLivesSaved,
       valueExtractor = { it.sessionSacDanceLivesSaved.toString() },
       valueColor = RFColors.sacDanceLivesSaved,
+      modifier = Modifier.weight(1f)
+    ) { card ->
+      togglePlayerCard(wm, card.name)
+    }
+  }
+}
+
+@Composable
+private fun BanishmentTab(
+  topBanishment: List<PlayerCard>,
+  topMistRetribution: List<PlayerCard>,
+  topBackdraft: List<PlayerCard>,
+  wm: WindowManager?
+) {
+  Row(modifier = Modifier.fillMaxSize()) {
+    StatColumn(
+      icon = "\uD83D\uDD2E",
+      title = stringResource(Res.string.summary_top_banishment),
+      cards = topBanishment,
+      valueExtractor = { it.sessionBanishmentTotal.toString() },
+      valueColor = RFColors.banishmentPurple,
+      modifier = Modifier.weight(1f)
+    ) { card ->
+      togglePlayerCard(wm, card.name)
+    }
+    StatColumn(
+      icon = "\uD83D\uDD2E",
+      title = stringResource(Res.string.summary_top_mist_retribution),
+      cards = topMistRetribution,
+      valueExtractor = { "${it.sessionMistRetributionMs.toHumanDuration()} (${it.sessionMistRetributionCasts}x)" },
+      valueColor = RFColors.mistRetributionTeal,
+      modifier = Modifier.weight(1f)
+    ) { card ->
+      togglePlayerCard(wm, card.name)
+    }
+    StatColumn(
+      icon = "\uD83D\uDD25",
+      title = stringResource(Res.string.summary_top_backdraft),
+      cards = topBackdraft,
+      valueExtractor = { it.sessionBackdraftDamage.humanReadableAbbreviation() },
+      valueColor = RFColors.backdraftOrange,
+      modifier = Modifier.weight(1f)
+    ) { card ->
+      togglePlayerCard(wm, card.name)
+    }
+  }
+}
+
+@Composable
+private fun EnervatedTab(
+  topEnervated: List<PlayerCard>,
+  topEnervatedGale: List<PlayerCard>,
+  topEnervatedLightning: List<PlayerCard>,
+  wm: WindowManager?
+) {
+  Row(modifier = Modifier.fillMaxSize()) {
+    StatColumn(
+      icon = "\uD83D\uDD2E",
+      title = stringResource(Res.string.summary_top_enervated),
+      cards = topEnervated,
+      valueExtractor = { it.sessionEnervatedTotal.toString() },
+      valueColor = RFColors.enervatedPurple,
+      modifier = Modifier.weight(1f)
+    ) { card ->
+      togglePlayerCard(wm, card.name)
+    }
+    StatColumn(
+      icon = "\uD83D\uDCA8",
+      title = stringResource(Res.string.summary_top_enervated_gale),
+      cards = topEnervatedGale,
+      valueExtractor = { it.sessionEnervatedGaleTotal.toString() },
+      valueColor = RFColors.enervatedGaleBlue,
+      modifier = Modifier.weight(1f)
+    ) { card ->
+      togglePlayerCard(wm, card.name)
+    }
+    StatColumn(
+      icon = "\u26A1",
+      title = stringResource(Res.string.summary_top_enervated_lightning),
+      cards = topEnervatedLightning,
+      valueExtractor = { it.sessionEnervatedLightningTotal.toString() },
+      valueColor = RFColors.enervatedLightningYellow,
       modifier = Modifier.weight(1f)
     ) { card ->
       togglePlayerCard(wm, card.name)

@@ -11,6 +11,13 @@ import com.reoky.raidframer.core.definitions.dissonanceNonAoEDebuffIds
 import com.reoky.raidframer.core.definitions.dissonanceQuakeDebuffIds
 import com.reoky.raidframer.core.definitions.distressedDebuffIds
 import com.reoky.raidframer.core.definitions.shackleDebuffIds
+import com.reoky.raidframer.core.definitions.banishmentDebuffIds
+import com.reoky.raidframer.core.definitions.enervatedDebuffIds
+import com.reoky.raidframer.core.definitions.enervatedGaleDebuffIds
+import com.reoky.raidframer.core.definitions.enervatedLightningDebuffIds
+import com.reoky.raidframer.core.definitions.MIST_RETRIBUTION_BUFF_ID
+import com.reoky.raidframer.core.definitions.MIST_RETRIBUTION_DURATION_MS
+import com.reoky.raidframer.core.definitions.isBackdraftSpell
 import com.reoky.raidframer.core.definitions.findDebuffByName
 import com.reoky.raidframer.core.definitions.findDebuffById
 import com.reoky.raidframer.core.definitions.gliderUsageDebuffIds
@@ -155,6 +162,7 @@ fun PlayerCard.postDamageEvent(event: DamageEvent): PlayerCard {
   if (!PlayerCacheInteractor.isRealPlayer(event.target) && !RFConfig.state.value.allowPVEDamage) return this
   //if (event.source == event.target) return this // skip self-damage
   val card = this.copiedWithUtilityItemDetectionMiddleWare(event)
+  val backdraftDamage: Long = if (isBackdraftSpell(event.spell)) event.damage.toLong() else 0L
 
   // Hit quality stats: crit count, max hit (damage), total hit count (damage)
   val newCritCount = if (event.critical) this.sessionCritDamageCount + 1 else this.sessionCritDamageCount
@@ -168,7 +176,8 @@ fun PlayerCard.postDamageEvent(event: DamageEvent): PlayerCard {
       cache.copy(
         identity = cache.identity.copy(lastSeen = event.timestamp),
         lifetimeCombat = cache.lifetimeCombat.copy(
-          lifetimeTotalDamage = cache.lifetimeTotalDamage + event.damage
+          lifetimeTotalDamage = cache.lifetimeTotalDamage + event.damage,
+          lifetimeTotalBackdraftDamage = cache.lifetimeTotalBackdraftDamage + backdraftDamage
         ),
         lifetimeHitQuality = cache.lifetimeHitQuality.copy(
           lifetimeTotalCritDamageCount = cache.lifetimeHitQuality.lifetimeTotalCritDamageCount + if (event.critical) 1 else 0,
@@ -186,6 +195,7 @@ fun PlayerCard.postDamageEvent(event: DamageEvent): PlayerCard {
       this.sessionSpellDamageMap + (spellKey to ((this.sessionSpellDamageMap[spellKey] ?: 0L) + event.damage))
     },
     sessionDamageTotal = this.sessionDamageTotal + event.damage,
+    sessionBackdraftDamage = this.sessionBackdraftDamage + backdraftDamage,
     sessionDamageToPlayer = if (RFConfig.state.value.performanceBattleGraphEnabled) {
       this.sessionDamageToPlayer + (event.target to ((this.sessionDamageToPlayer[event.target] ?: 0L) + event.damage))
     } else this.sessionDamageToPlayer,
@@ -466,13 +476,25 @@ fun PlayerCard.postSuccessfulCastEvent(event: SuccessfulCastEvent): PlayerCard {
 fun PlayerCard.postBuffGainedEvent(event: BuffGainedEvent): PlayerCard {
   var card = this.copiedWithGliderDetectionMiddleWare(event) // detects glider usage via self-applied buffs
   card = card.postBehaviorMetricIncrement(event) // track glider usage as player behavior
+  val isMistRetribution = event.buffId == MIST_RETRIBUTION_BUFF_ID
+  if (isMistRetribution) {
+    card = card.accumulateMistRetributionDuration(event.timestamp)
+  }
 
   return card.copy(
     lastEvent = event.timestamp,
     cache = card.cache?.copy(
       identity = card.cache.identity.copy(lastSeen = event.timestamp),
+      lifetimeCombat = if (isMistRetribution) {
+        card.cache.lifetimeCombat.copy(
+          lifetimeTotalMistRetributionCasts = card.cache.lifetimeTotalMistRetributionCasts + 1
+        )
+      } else card.cache.lifetimeCombat
     ),
-    recentBuffGainedEvents = (this.recentBuffGainedEvents + event).takeLast(eventHistoryDepth)
+    recentBuffGainedEvents = (this.recentBuffGainedEvents + event).takeLast(eventHistoryDepth),
+    sessionMistRetributionCasts = if (isMistRetribution) card.sessionMistRetributionCasts + 1 else card.sessionMistRetributionCasts,
+    mistRetributionActiveSince = if (isMistRetribution) event.timestamp else card.mistRetributionActiveSince,
+    mistRetributionActiveClaimedMs = if (isMistRetribution) 0L else card.mistRetributionActiveClaimedMs
   )
 }
 
@@ -480,10 +502,38 @@ fun PlayerCard.postBuffGainedEvent(event: BuffGainedEvent): PlayerCard {
  * Add a buff ended event to the PlayerCard, updating recent events.
  */
 fun PlayerCard.postBuffEndedEvent(event: BuffEndedEvent): PlayerCard {
-  return this.copy(
+  val isMistRetribution = event.buffId == MIST_RETRIBUTION_BUFF_ID
+  val card = if (isMistRetribution) accumulateMistRetributionDuration(event.timestamp) else this
+  return card.copy(
     lastEvent = event.timestamp,
-    cache = cache?.withIdentity { copy(lastSeen = event.timestamp) },
-    recentBuffEndedEvents = (this.recentBuffEndedEvents + event).takeLast(eventHistoryDepth)
+    cache = card.cache?.withIdentity { copy(lastSeen = event.timestamp) },
+    recentBuffEndedEvents = (this.recentBuffEndedEvents + event).takeLast(eventHistoryDepth),
+    mistRetributionActiveSince = if (isMistRetribution) 0L else card.mistRetributionActiveSince,
+    mistRetributionActiveClaimedMs = if (isMistRetribution) 0L else card.mistRetributionActiveClaimedMs
+  )
+}
+
+/**
+ * Claims elapsed Mist Retribution time up to [timestamp], capped at one full buff duration.
+ * Clears the active window once the cap is reached so a missed buff-ended event cannot keep
+ * accumulating forever. Safe to call repeatedly while the buff remains active.
+ */
+fun PlayerCard.accumulateMistRetributionDuration(timestamp: Long): PlayerCard {
+  val start = mistRetributionActiveSince
+  if (start <= 0L) return this
+  val elapsed = (timestamp - start).coerceIn(0L, MIST_RETRIBUTION_DURATION_MS)
+  val delta = (elapsed - mistRetributionActiveClaimedMs).coerceAtLeast(0L)
+  if (delta <= 0L) return this
+  val capped = elapsed >= MIST_RETRIBUTION_DURATION_MS
+  return copy(
+    sessionMistRetributionMs = sessionMistRetributionMs + delta,
+    cache = cache?.copy(
+      lifetimeCombat = cache.lifetimeCombat.copy(
+        lifetimeTotalMistRetributionMs = cache.lifetimeTotalMistRetributionMs + delta
+      )
+    ),
+    mistRetributionActiveClaimedMs = if (capped) 0L else elapsed,
+    mistRetributionActiveSince = if (capped) 0L else start
   )
 }
 
@@ -557,6 +607,10 @@ fun PlayerCard.postDebuffAppliedEvent(event: DebuffAppliedEvent): PlayerCard {
   val isDissonanceQuake = event.debuffId in dissonanceQuakeDebuffIds
   val isCriticalDiscordAoE = event.debuffId in criticalDiscordAoEDebuffIds
   val isShackle = event.debuffId in shackleDebuffIds
+  val isBanishment = event.debuffId in banishmentDebuffIds
+  val isEnervated = event.debuffId in enervatedDebuffIds
+  val isEnervatedGale = event.debuffId in enervatedGaleDebuffIds
+  val isEnervatedLightning = event.debuffId in enervatedLightningDebuffIds
   val isDissonanceNonAoE = event.debuffId in dissonanceNonAoEDebuffIds
   val isCriticalDiscordNonAoE = event.debuffId in criticalDiscordNonAoEDebuffIds
   val card = this.copiedWithUtilityItemDetectionMiddleWare(event)
@@ -587,6 +641,10 @@ fun PlayerCard.postDebuffAppliedEvent(event: DebuffAppliedEvent): PlayerCard {
         lifetimeTotalDissonanceQuake = card.cache.lifetimeTotalDissonanceQuake + if (isDissonanceQuake) 1 else 0,
         lifetimeTotalCriticalDiscordAoE = card.cache.lifetimeTotalCriticalDiscordAoE + if (isCriticalDiscordAoE) 1 else 0,
         lifetimeTotalShackle = card.cache.lifetimeTotalShackle + if (isShackle) 1 else 0,
+        lifetimeTotalBanishment = card.cache.lifetimeTotalBanishment + if (isBanishment) 1 else 0,
+        lifetimeTotalEnervated = card.cache.lifetimeTotalEnervated + if (isEnervated) 1 else 0,
+        lifetimeTotalEnervatedGale = card.cache.lifetimeTotalEnervatedGale + if (isEnervatedGale) 1 else 0,
+        lifetimeTotalEnervatedLightning = card.cache.lifetimeTotalEnervatedLightning + if (isEnervatedLightning) 1 else 0,
         lifetimeTotalDissonanceNonAoE = card.cache.lifetimeTotalDissonanceNonAoE + if (isDissonanceNonAoE) 1 else 0,
         lifetimeTotalCriticalDiscordNonAoE = card.cache.lifetimeTotalCriticalDiscordNonAoE + if (isCriticalDiscordNonAoE) 1 else 0
       ),
@@ -635,6 +693,10 @@ fun PlayerCard.postDebuffAppliedEvent(event: DebuffAppliedEvent): PlayerCard {
     sessionDissonanceQuakeTotal = if (isDissonanceQuake) sessionDissonanceQuakeTotal + 1 else sessionDissonanceQuakeTotal,
     sessionCriticalDiscordAoETotal = if (isCriticalDiscordAoE) sessionCriticalDiscordAoETotal + 1 else sessionCriticalDiscordAoETotal,
     sessionShackleTotal = if (isShackle) sessionShackleTotal + 1 else sessionShackleTotal,
+    sessionBanishmentTotal = if (isBanishment) sessionBanishmentTotal + 1 else sessionBanishmentTotal,
+    sessionEnervatedTotal = if (isEnervated) sessionEnervatedTotal + 1 else sessionEnervatedTotal,
+    sessionEnervatedGaleTotal = if (isEnervatedGale) sessionEnervatedGaleTotal + 1 else sessionEnervatedGaleTotal,
+    sessionEnervatedLightningTotal = if (isEnervatedLightning) sessionEnervatedLightningTotal + 1 else sessionEnervatedLightningTotal,
     sessionDissonanceNonAoETotal = if (isDissonanceNonAoE) sessionDissonanceNonAoETotal + 1 else sessionDissonanceNonAoETotal,
     sessionCriticalDiscordNonAoETotal = if (isCriticalDiscordNonAoE) sessionCriticalDiscordNonAoETotal + 1 else sessionCriticalDiscordNonAoETotal,
     sessionCCTotal = if (isCC) card.sessionCCTotal + 1 else card.sessionCCTotal,

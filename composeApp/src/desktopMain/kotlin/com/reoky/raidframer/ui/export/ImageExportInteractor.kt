@@ -107,6 +107,12 @@ import raid_framer_desktop.composeapp.generated.resources.summary_top_shackle
 import raid_framer_desktop.composeapp.generated.resources.summary_top_dissonance_non_aoe
 import raid_framer_desktop.composeapp.generated.resources.summary_top_critical_discord_non_aoe
 import raid_framer_desktop.composeapp.generated.resources.summary_top_battle_hymn
+import raid_framer_desktop.composeapp.generated.resources.summary_top_banishment
+import raid_framer_desktop.composeapp.generated.resources.summary_top_backdraft
+import raid_framer_desktop.composeapp.generated.resources.summary_top_mist_retribution
+import raid_framer_desktop.composeapp.generated.resources.summary_top_enervated
+import raid_framer_desktop.composeapp.generated.resources.summary_top_enervated_gale
+import raid_framer_desktop.composeapp.generated.resources.summary_top_enervated_lightning
 import raid_framer_desktop.composeapp.generated.resources.summary_top_stillness_cleanses
 import raid_framer_desktop.composeapp.generated.resources.summary_top_stillness_dispels
 import raid_framer_desktop.composeapp.generated.resources.summary_top_stillness_charms_cleansed
@@ -273,6 +279,12 @@ object ImageExportInteractor {
   private val DISSONANCE_NON_AOE_COLOR = toAwtColor(RFColors.dissonanceNonAoEYellow)
   private val CRITICAL_DISCORD_NON_AOE_COLOR = toAwtColor(RFColors.criticalDiscordNonAoEPink)
   private val BATTLE_HYMN_COLOR = toAwtColor(RFColors.battleHymnGold)
+  private val BANISHMENT_COLOR = toAwtColor(RFColors.banishmentPurple)
+  private val BACKDRAFT_COLOR = toAwtColor(RFColors.backdraftOrange)
+  private val MIST_RETRIBUTION_COLOR = toAwtColor(RFColors.mistRetributionTeal)
+  private val ENERVATED_COLOR = toAwtColor(RFColors.enervatedPurple)
+  private val ENERVATED_GALE_COLOR = toAwtColor(RFColors.enervatedGaleBlue)
+  private val ENERVATED_LIGHTNING_COLOR = toAwtColor(RFColors.enervatedLightningYellow)
   // Stillness tracking colors (11/03/26)
   private val STILLNESS_CLEANSSES_COLOR = toAwtColor(RFColors.stillnessCleanses)
   private val STILLNESS_DISPELS_COLOR = toAwtColor(RFColors.stillnessDispels)
@@ -496,6 +508,12 @@ object ImageExportInteractor {
       val topDissonanceNonAoE: List<PlayerCard>,
       val topCriticalDiscordNonAoE: List<PlayerCard>,
       val topBattleHymn: List<PlayerCard>,
+      val topBanishment: List<PlayerCard>,
+      val topBackdraft: List<PlayerCard>,
+      val topMistRetribution: List<PlayerCard>,
+      val topEnervated: List<PlayerCard>,
+      val topEnervatedGale: List<PlayerCard>,
+      val topEnervatedLightning: List<PlayerCard>,
       // Stillness tracking (11/03/26)
       val topStillnessCleanses: List<PlayerCard>,
       val topStillnessDispels: List<PlayerCard>,
@@ -727,6 +745,12 @@ val coherenceRecordingMs: Long,
       topDissonanceNonAoE = PlayerCacheInteractor.topDissonanceNonAoE.value.take(25),
       topCriticalDiscordNonAoE = PlayerCacheInteractor.topCriticalDiscordNonAoE.value.take(25),
       topBattleHymn = PlayerCacheInteractor.topBattleHymn.value.take(25),
+      topBanishment = PlayerCacheInteractor.topBanishment.value.take(25),
+      topBackdraft = PlayerCacheInteractor.topBackdraft.value.take(25),
+      topMistRetribution = PlayerCacheInteractor.topMistRetribution.value.take(25),
+      topEnervated = PlayerCacheInteractor.topEnervated.value.take(25),
+      topEnervatedGale = PlayerCacheInteractor.topEnervatedGale.value.take(25),
+      topEnervatedLightning = PlayerCacheInteractor.topEnervatedLightning.value.take(25),
       // Stillness tracking (11/03/26)
       topStillnessCleanses = PlayerCacheInteractor.topStillnessCleanses.value.take(25),
       topStillnessDispels = PlayerCacheInteractor.topStillnessDispels.value.take(25),
@@ -1773,6 +1797,20 @@ val coherenceRecordingMs: Long,
       Triple(getString(Res.string.summary_top_dissonance_non_aoe), "\uD83D\uDD14", ColumnData.CardData(data.topDissonanceNonAoE, { it.sessionDissonanceNonAoETotal.toString() }, DISSONANCE_NON_AOE_COLOR)),
       Triple(getString(Res.string.summary_top_critical_discord_non_aoe), "\uD83D\uDD16", ColumnData.CardData(data.topCriticalDiscordNonAoE, { it.sessionCriticalDiscordNonAoETotal.toString() }, CRITICAL_DISCORD_NON_AOE_COLOR)),
       Triple(getString(Res.string.summary_top_battle_hymn), "\uD83C\uDFB5", ColumnData.CardData(data.topBattleHymn, { it.sessionBattleHymnTotal.toString() }, BATTLE_HYMN_COLOR)),
+    )))
+
+    // Banishment, Mist Retribution, Backdraft
+    tripletBlocks.add(makeTriplet(listOf(
+      Triple(getString(Res.string.summary_top_banishment), "\uD83D\uDD2E", ColumnData.CardData(data.topBanishment, { it.sessionBanishmentTotal.toString() }, BANISHMENT_COLOR)),
+      Triple(getString(Res.string.summary_top_mist_retribution), "\uD83D\uDD2E", ColumnData.CardData(data.topMistRetribution, { "${it.sessionMistRetributionMs.toHumanDuration()} (${it.sessionMistRetributionCasts}x)" }, MIST_RETRIBUTION_COLOR)),
+      Triple(getString(Res.string.summary_top_backdraft), "\uD83D\uDD25", ColumnData.CardData(data.topBackdraft, { it.sessionBackdraftDamage.humanReadableAbbreviation() }, BACKDRAFT_COLOR)),
+    )))
+
+    // Enervated variants
+    tripletBlocks.add(makeTriplet(listOf(
+      Triple(getString(Res.string.summary_top_enervated), "\uD83D\uDD2E", ColumnData.CardData(data.topEnervated, { it.sessionEnervatedTotal.toString() }, ENERVATED_COLOR)),
+      Triple(getString(Res.string.summary_top_enervated_gale), "\uD83D\uDCA8", ColumnData.CardData(data.topEnervatedGale, { it.sessionEnervatedGaleTotal.toString() }, ENERVATED_GALE_COLOR)),
+      Triple(getString(Res.string.summary_top_enervated_lightning), "\u26A1", ColumnData.CardData(data.topEnervatedLightning, { it.sessionEnervatedLightningTotal.toString() }, ENERVATED_LIGHTNING_COLOR)),
     )))
 
     // 12. Stillness Triplet: Cleanses, Dispels, Charms Cleansed

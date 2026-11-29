@@ -831,6 +831,13 @@ fun CombatOverlay(wm: WindowManager? = null, window: ComposeWindow? = null) {
                           CombatRankingCategory.DISSONANCE_NON_AOE -> card.sessionDissonanceNonAoETotal.toString()
                           CombatRankingCategory.CRITICAL_DISCORD_NON_AOE -> card.sessionCriticalDiscordNonAoETotal.toString()
                           CombatRankingCategory.BATTLE_HYMN -> card.sessionBattleHymnTotal.toString()
+                          CombatRankingCategory.BANISHMENT -> card.sessionBanishmentTotal.toString()
+                          CombatRankingCategory.BACKDRAFT -> card.sessionBackdraftDamage.humanReadableAbbreviation()
+                          CombatRankingCategory.MIST_RETRIBUTION ->
+                            "${card.sessionMistRetributionMs.toHumanDuration()} (${card.sessionMistRetributionCasts}x)"
+                          CombatRankingCategory.ENERVATED -> card.sessionEnervatedTotal.toString()
+                          CombatRankingCategory.ENERVATED_GALE -> card.sessionEnervatedGaleTotal.toString()
+                          CombatRankingCategory.ENERVATED_LIGHTNING -> card.sessionEnervatedLightningTotal.toString()
                         },
                         valueColor = category.valueColor,
                         isRetribution = card.isBuildingAggression,

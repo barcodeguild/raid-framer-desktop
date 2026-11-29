@@ -192,6 +192,18 @@ data class PlayerCard(
   val sessionDissonanceNonAoETotal: Int = 0,
   val sessionCriticalDiscordNonAoETotal: Int = 0,
   val sessionBattleHymnTotal: Int = 0,
+  // Banishment / shackle / backdraft (11/28/26)
+  val sessionBanishmentTotal: Int = 0,
+  val sessionBackdraftDamage: Long = 0L,
+  // Mist Retribution buff duration + casts (11/28/26)
+  val sessionMistRetributionCasts: Int = 0,
+  val sessionMistRetributionMs: Long = 0L,
+  val mistRetributionActiveSince: Long = 0L,
+  val mistRetributionActiveClaimedMs: Long = 0L,
+  // Enervated variants (11/28/26)
+  val sessionEnervatedTotal: Int = 0,
+  val sessionEnervatedGaleTotal: Int = 0,
+  val sessionEnervatedLightningTotal: Int = 0,
   // Stillness tracking (11/03/26) — cleanses, dispels, charms, and affected enemy counts
   val sessionStillnessCleanses: Int = 0,
   val sessionStillnessDispels: Int = 0,

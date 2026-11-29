@@ -545,6 +545,14 @@ To reduce bias, the recorder must try to stay in range of the raid at all times.
     <string name="player_card_stat_dissonance_non_aoe">Dissonance</string>
     <string name="player_card_stat_critical_discord_non_aoe">Critical Discord</string>
     <string name="player_card_stat_battle_hymn">Battle Hymn</string>
+    <string name="player_card_stat_banishment">Banishment</string>
+    <string name="player_card_stat_backdraft">Backdraft Damage</string>
+    <string name="player_card_stat_mist_retribution">Mist Retribution</string>
+    <string name="player_card_stat_mist_retribution_casts">Mist Retribution Casts</string>
+    <string name="player_card_stat_mist_retribution_seconds">Mist Retribution Seconds</string>
+    <string name="player_card_stat_enervated">Enervated</string>
+    <string name="player_card_stat_enervated_gale">Enervated Gale</string>
+    <string name="player_card_stat_enervated_lightning">Enervated Lightning</string>
     <string name="player_card_stat_stillness_cleanses">Stillness Cleanses</string>
     <string name="player_card_stat_stillness_dispels">Stillness Dispels</string>
     <string name="player_card_stat_stillness_charms_cleansed">Charms Cleansed</string>
@@ -575,6 +583,12 @@ To reduce bias, the recorder must try to stay in range of the raid at all times.
     <string name="summary_top_dissonance_non_aoe">Top Dissonance</string>
     <string name="summary_top_critical_discord_non_aoe">Top Critical Discord</string>
     <string name="summary_top_battle_hymn">Top Battle Hymn</string>
+    <string name="summary_top_banishment">Top Banishment</string>
+    <string name="summary_top_backdraft">Top Backdraft</string>
+    <string name="summary_top_mist_retribution">Top Mist Retribution</string>
+    <string name="summary_top_enervated">Top Enervated</string>
+    <string name="summary_top_enervated_gale">Top Enervated Gale</string>
+    <string name="summary_top_enervated_lightning">Top Enervated Lightning</string>
     <string name="summary_top_stillness_cleanses">Top Stillness Cleanses</string>
     <string name="summary_top_stillness_dispels">Top Stillness Dispels</string>
     <string name="summary_top_stillness_charms_cleansed">Top Charms Cleansed</string>
@@ -613,6 +627,8 @@ To reduce bias, the recorder must try to stay in range of the raid at all times.
     <string name="summary_tab_debuffs_continued">Debuffs Continued</string>
     <string name="summary_tab_debuffs_extended">Debuffs Extended</string>
     <string name="summary_tab_songs">Special Songcraft</string>
+    <string name="summary_tab_banishment">Banishment</string>
+    <string name="summary_tab_enervated">Enervated</string>
     <string name="summary_tab_special_buffs_continued">Special Buffs Continued</string>
     <string name="summary_tab_special_heals">Special Heals</string>
     <string name="summary_tab_special_melee">Special Melee</string>

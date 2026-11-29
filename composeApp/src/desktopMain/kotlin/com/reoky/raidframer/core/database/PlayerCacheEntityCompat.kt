@@ -117,6 +117,13 @@ val PlayerCacheEntity.lifetimeTotalShackle get() = lifetimeCombat.lifetimeTotalS
 val PlayerCacheEntity.lifetimeTotalDissonanceNonAoE get() = lifetimeCombat.lifetimeTotalDissonanceNonAoE
 val PlayerCacheEntity.lifetimeTotalCriticalDiscordNonAoE get() = lifetimeCombat.lifetimeTotalCriticalDiscordNonAoE
 val PlayerCacheEntity.lifetimeTotalBattleHymn get() = lifetimeCombat.lifetimeTotalBattleHymn
+val PlayerCacheEntity.lifetimeTotalBanishment get() = lifetimeCombat.lifetimeTotalBanishment
+val PlayerCacheEntity.lifetimeTotalBackdraftDamage get() = lifetimeCombat.lifetimeTotalBackdraftDamage
+val PlayerCacheEntity.lifetimeTotalMistRetributionCasts get() = lifetimeCombat.lifetimeTotalMistRetributionCasts
+val PlayerCacheEntity.lifetimeTotalMistRetributionMs get() = lifetimeCombat.lifetimeTotalMistRetributionMs
+val PlayerCacheEntity.lifetimeTotalEnervated get() = lifetimeCombat.lifetimeTotalEnervated
+val PlayerCacheEntity.lifetimeTotalEnervatedGale get() = lifetimeCombat.lifetimeTotalEnervatedGale
+val PlayerCacheEntity.lifetimeTotalEnervatedLightning get() = lifetimeCombat.lifetimeTotalEnervatedLightning
 
 val PlayerCacheEntity.lifetimeTotalDefiance get() = lifetimeDebuffs.lifetimeTotalDefiance
 val PlayerCacheEntity.lifetimeTotalGardenDefiance get() = lifetimeDebuffs.lifetimeTotalGardenDefiance

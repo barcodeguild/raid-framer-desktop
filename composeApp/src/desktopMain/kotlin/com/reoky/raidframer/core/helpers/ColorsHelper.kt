@@ -144,6 +144,14 @@ object RFColors {
   val criticalDiscordNonAoEPink = Color(0xFFF06292)
   val battleHymnGold = Color(0xFFFFAB00)
 
+  // Banishment / shackle / backdraft (11/28/26)
+  val banishmentPurple = Color(0xFF9C27B0)
+  val backdraftOrange = Color(0xFFFF5722)
+  val mistRetributionTeal = Color(0xFF26C6DA)
+  val enervatedPurple = Color(0xFF8E24AA)
+  val enervatedGaleBlue = Color(0xFF42A5F5)
+  val enervatedLightningYellow = Color(0xFFFFD54F)
+
   // Stillness tracking colors (11/03/26)
   val stillnessCleanses = Color(0xFF64B5F6) // Light blue
   val stillnessDispels = Color(0xFFEF5350) // Red
