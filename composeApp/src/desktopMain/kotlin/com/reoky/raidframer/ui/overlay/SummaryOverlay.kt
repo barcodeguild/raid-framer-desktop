@@ -2259,7 +2259,7 @@ private fun StatColumn(
           card = card,
           valueText = valueExtractor(card),
           valueColor = colorExtractor?.invoke(card) ?: valueColor,
-          isRetribution = card.isBuildingAggression,
+          isRetribution = card.mistRetributionActiveSince > 0L,
           flashingColor = Color.Red,
           isOwnCharacter = card.name == config.playerName,
           onClick = { onClick(card) }

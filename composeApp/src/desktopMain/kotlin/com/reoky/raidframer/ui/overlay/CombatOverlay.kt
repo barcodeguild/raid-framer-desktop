@@ -633,7 +633,7 @@ fun CombatOverlay(wm: WindowManager? = null, window: ComposeWindow? = null) {
                       card = card,
                       valueText = card.sessionDamageTotal.humanReadableAbbreviation(),
                       valueColor = RFColors.dpsOrange,
-                      isRetribution = card.isBuildingAggression,
+                      isRetribution = card.mistRetributionActiveSince > 0L,
                       flashingColor = flashingColorState.value,
                       isOwnCharacter = card.name == config.playerName,
                       onClick = { togglePlayerCard(wm, card.name, GraphMetricType.DAMAGE) }
@@ -663,7 +663,7 @@ fun CombatOverlay(wm: WindowManager? = null, window: ComposeWindow? = null) {
                       card = card,
                       valueText = card.sessionHealTotal.humanReadableAbbreviation(),
                       valueColor = RFColors.healsGreen,
-                      isRetribution = card.isBuildingAggression,
+                      isRetribution = card.mistRetributionActiveSince > 0L,
                       flashingColor = flashingColorState.value,
                       isOwnCharacter = card.name == config.playerName,
                       onClick = { togglePlayerCard(wm, card.name, GraphMetricType.HEALING) }
@@ -693,7 +693,7 @@ fun CombatOverlay(wm: WindowManager? = null, window: ComposeWindow? = null) {
                       card = card,
                       valueText = card.sessionCCTotal.toString(),
                       valueColor = RFColors.ccCyan,
-                      isRetribution = card.isBuildingAggression,
+                      isRetribution = card.mistRetributionActiveSince > 0L,
                       flashingColor = flashingColorState.value,
                       isOwnCharacter = card.name == config.playerName,
                       onClick = { togglePlayerCard(wm, card.name, GraphMetricType.CC) }
@@ -840,7 +840,7 @@ fun CombatOverlay(wm: WindowManager? = null, window: ComposeWindow? = null) {
                           CombatRankingCategory.ENERVATED_LIGHTNING -> card.sessionEnervatedLightningTotal.toString()
                         },
                         valueColor = category.valueColor,
-                        isRetribution = card.isBuildingAggression,
+                        isRetribution = card.mistRetributionActiveSince > 0L,
                         flashingColor = flashingColorState.value,
                         isOwnCharacter = card.name == config.playerName,
                         onClick = { togglePlayerCard(wm, card.name) }
