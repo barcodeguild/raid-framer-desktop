@@ -54,7 +54,7 @@
     <string name="settings_title">Настройки Raid Framer Desktop</string>
     <string name="settings_export_background_title">Фон экспорта</string>
     <string name="settings_export_background_description">Выберите фон для экспорта рейтинговых таблиц в PNG.</string>
-    <string name="settings_export_background_note">PNG-изображения должны быть не менее 2000 x 2000 пикселей. Рекомендуются изображения большего размера, поскольку таблицы широкие и высокие.</string>
+    <string name="settings_export_background_note">Минимум 2000 x 2000 пикселей. Лучше больше — таблицы лидеров широкие и высокие.</string>
     <string name="settings_export_background_color">Сплошной цвет</string>
     <string name="settings_export_background_dimness">Затемнение фона</string>
     <string name="settings_export_background_reoky">Reoky</string>
@@ -69,16 +69,16 @@
     <string name="settings_export_background_picker_filter">PNG-изображения (*.png)</string>
     <string name="settings_export_background_invalid_file">Не удалось прочитать выбранный файл как PNG.</string>
     <string name="settings_export_background_resolution_error">PNG-фон должен быть не менее 2000 x 2000 пикселей.</string>
-    <string name="settings_data_sourcing_title">Источник данных</string>
-    <string name="settings_data_sourcing_description">Пожалуйста, подтвердите, что вы видите правильный каталог документов ArcheRage ниже. Каталог документов вашей игры был обнаружен автоматически. Если вы не видите правильный каталог или текст ниже красный, вам следует сообщить об ошибке.</string>
+    <string name="settings_data_sourcing_title">Данные игры</string>
+    <string name="settings_data_sourcing_description">Папка документов ArcheRage, определённая автоматически. Если она выглядит неверно или путь ниже выделен красным, сообщите об ошибке.</string>
     <string name="settings_toggle_pvp_damage">Показывать только PvP урон</string>
     <string name="settings_toggle_show_mini_graph">Включить мини-оверлей графика DPS/HEALS/CC</string>
     <string name="settings_lua_options_title">Настройки Lua</string>
     <string name="settings_uninstall_title">Удалить Raid Framer</string>
     <string name="settings_name_placeholder">Выбор игрового персонажа</string>
-    <string name="settings_uninstall_description">Удаление через это меню аккуратно удаляет Lua-аддон из папки игры, также закрывает приложение и запускает обычный процесс удаления. Если вы решите отменить установку, повторное открытие raid framer позволит вам автоматически переустановить Lua-компонент.</string>
+    <string name="settings_uninstall_description">Удаляет Lua-аддон из папки игры, закрывает приложение и запускает обычную деинсталляцию.</string>
     <string name="settings_arche_rage_directory_label">Каталог документов ArcheRage:</string>
-    <string name="settings_specify_directory_hint">Пожалуйста, укажите каталог (Это папка, в которой есть файл system.cfg!)</string>
+    <string name="settings_specify_directory_hint">Каталог не указан — выберите папку, содержащую system.cfg</string>
     <string name="settings_lua_companion_options">Настройки Lua-компаньона</string>
     <string name="settings_your_current_character">Ваш текущий персонаж</string>
     <string name="settings_character_note">Переключите персонажа в игре, чтобы автоматически обновить это значение.</string>
@@ -88,27 +88,31 @@
 **ОДНАКО**
 
 Вам все равно следует завершить удаление основного приложения, удалив "Raid Framer" через Панель управления Windows. (это это приложение) Если вы не удалите и решите снова открыть приложение, Lua-аддон будет скопирован обратно в папку вашей игры, чтобы аддон все еще функционировал. (по вашему желанию) Спасибо! Выходим сейчас!</string>
-    <string name="settings_mini_graph_description">Включить мини-график DPS/HEALS/CC. Показывает производительность во времени.</string>
+    <string name="settings_mini_graph_description">Мини-график DPS/HEALS/CC</string>
     <string name="settings_show_heals_column">Показать столбец исцеления</string>
     <string name="settings_show_cc_column">Показать столбец CC</string>
     <string name="settings_show_damage_column">Показать столбец урона</string>
     <string name="settings_combat_custom_categories_title">Пользовательские категории</string>
-    <string name="settings_combat_custom_categories_description">Выберите до трех дополнительных категорий для отображения в виде столбцов на боевом оверлее. Они появятся рядом с уроном, лечением и CC.</string>
+    <string name="settings_combat_custom_categories_description">До трёх дополнительных столбцов рядом с уроном, лечением и CC.</string>
     <string name="settings_combat_custom_category_1">Пользовательская категория 1</string>
     <string name="settings_combat_custom_category_2">Пользовательская категория 2</string>
     <string name="settings_combat_custom_category_3">Пользовательская категория 3</string>
     <string name="general_none">Нет</string>
     <string name="player_card_stat_songs">Песни</string>
     <string name="settings_combat_overlay_title">Боевой оверлей</string>
+    <string name="settings_combat_overlay_description">Столбцы, элементы управления и дополнительные категории оверлея боя.</string>
     <string name="player_card_stat_coherence_render">Согласованность (Рендер &lt;120м)</string>
     <string name="player_card_stat_coherence_raid">Согласованность (Рейд &lt;60м)</string>
     <string name="player_card_stat_coherence_clump">Согласованность (Кучно &lt;15м)</string>
     <string name="settings_combat_fade_controls">Автоматически скрывать иконки управления, когда курсор покидает оверлей.</string>
     <string name="settings_combat_show_spec_icons">Показывать иконки деревьев навыков в строках игроков</string>
-    <string name="settings_item_use_overlay">Включить оверлей использования предметов. Показывает недавние использования предметов в стиле ленты убийств. [ЭКСПЕРИМЕНТАЛЬНЫЙ / ПРОТОТИП]</string>
+    <string name="settings_item_use_overlay">Оверлей использования предметов</string>
+    <string name="settings_item_use_overlay_hint">Последние использования предметов в виде ленты убийств. Экспериментально.</string>
     <string name="settings_split_chat">Включить оверлей окна раздельного чата в стиле OSRS. (Скоро)</string>
-    <string name="settings_tabbed_detection">Автоматически скрывать игровые оверлеи при переключении вкладок из игры. Не применяется к подсказкам (те, у которых есть заголовок).</string>
-    <string name="settings_combat_overlay_tooltip">Сделать боевой оверлей многоэкранной подсказкой вместо игрового оверлея. (Отображается как перетаскиваемая, всегда видимая подсказка с заголовком.)</string>
+    <string name="settings_tabbed_detection">Прятать оверлеи, когда игра не в фокусе</string>
+    <string name="settings_tabbed_detection_hint">Подсказки с заголовком остаются видимыми.</string>
+    <string name="settings_combat_overlay_tooltip">Оверлей боя в виде всплывающей подсказки</string>
+    <string name="settings_combat_overlay_tooltip_hint">Перемещаемая, всегда видимая подсказка вместо игрового оверлея.</string>
     <string name="settings_allow_pve_damage">Разрешить PvE урон засчитываться в счетчики DPS/убийств. (Полезно для одиночных игроков, которые хотят видеть свой урон по PvE целям)</string>
     <string name="settings_game_schedule_hotkey">Включить [УДЕРЖИВАТЬ TAB] для отображения официального веб-сайта расписания внутриигровых событий в качестве оверлея. (Скоро)</string>
     <string name="settings_use_sadly">Я предпочитаю использовать Sadly.io для данных о расписании внутриигровых событий. (Скоро)</string>
@@ -122,16 +126,16 @@
     <string name="settings_uninstall_button">Удалить Lua-аддон и приложение</string>
     <string name="settings_player_remappings_button">Переназначение игроков, PvP дуэли и фильтры</string>
     <string name="settings_uninstall_done_title">Удаление завершено</string>
-    <string name="settings_character_description">Ваш персонаж и фракция определяются автоматически при переключении персонажей. Raid Framer использует эту информацию, чтобы со временем определить дружественных и враждебных персонажей.</string>
+    <string name="settings_character_description">Определяется автоматически при смене персонажа. Используется, чтобы отличать своих от чужих.</string>
     <string name="settings_character_title">Текущий персонаж</string>
     <string name="settings_general_opacity_slider">Непрозрачность оверлея</string>
     <string name="settings_general_tint_slider">Цвет оверлея</string>
-    <string name="settings_general_title">Общие настройки</string>
-    <string name="settings_general_description">Переключение дополнительных функций оверлея и параметров парсинга.</string>
-    <string name="settings_general_overlay_title">Общие настройки оверлея</string>
-    <string name="settings_general_overlay_description">Некоторые друзья могут пожелать настроить прозрачность и цвет своих оверлеев.</string>
+    <string name="settings_general_title">Оверлеи</string>
+    <string name="settings_general_description">Включайте или отключайте функции оверлея.</string>
+    <string name="settings_general_overlay_title">Внешний вид оверлея</string>
+    <string name="settings_general_overlay_description">Настройте прозрачность и цвет оверлеев.</string>
     <string name="settings_language_label">Язык</string>
-    <string name="settings_language_restart_notice">Примечание: Перезапустите приложение, чтобы изменения языка вступили в силу полностью.</string>
+    <string name="settings_language_restart_notice">Перезапустите приложение, чтобы применить.</string>
 
     <!-- Recording Session Panel (shown when a session is active in Settings) -->
     <string name="settings_recording_session_title">Сессия записи</string>
@@ -145,11 +149,12 @@
     <string name="settings_crash_recovery_message">Предыдущая сессия записи была прервана и отброшена.</string>
 
     <!-- Recovery (Settings entry point, shown at the bottom next to Uninstall) -->
-    <string name="settings_recovery_description">Приложение работает нормально. Если вы хотите сбросить статистику за всё время и начать заново, пересоздайте внутреннюю базу данных в режиме восстановления. Резервная копия текущей базы сохраняется автоматически.</string>
+    <string name="settings_recovery_description">Сбросьте общую статистику и начните заново. Текущая база данных автоматически сохраняется в резервную копию.</string>
     <string name="settings_recovery_button">Восстановление</string>
     <string name="settings_recovery_confirm_title">Войти в режим восстановления?</string>
     <string name="settings_recovery_confirm_text">Raid Framer закроется и откроется в режиме восстановления, где внутреннюю базу данных можно безопасно сбросить. Ничего не удаляется — резервная копия сохраняется.</string>
     <string name="settings_recovery_confirm_button">Перезапустить</string>
+    <string name="settings_maintenance_title">Обслуживание</string>
 
     <!-- Recovery Mode (standalone window shown when the database cannot be opened) -->
     <string name="recovery_title">Режим восстановления</string>
@@ -660,8 +665,8 @@
     <string name="settings_export_open_folder">Открыть папку</string>
     <string name="settings_export_now">Экспортировать сейчас</string>
     <string name="settings_export_include_raw_json">Экспортировать необработанные логи JSON</string>
-    <string name="settings_export_hide_pirate">Автоматически скрывать колонки пиратов, если пираты не попали в топ-50</string>
-    <string name="settings_export_storage_estimate">Экспорт PNG обычно занимает 10-15 МБ на файл; необработанные логи JSON могут занимать 100-250 МБ на сессию.</string>
+    <string name="settings_export_hide_pirate">Скрывать столбцы пиратов, если среди топ-50 их нет</string>
+    <string name="settings_export_storage_estimate">PNG ~10-15 МБ каждый; сырой JSON ~100-250 МБ за сессию.</string>
     <string name="settings_export_directory_not_found">Каталог не найден</string>
 
     <!-- About / Update Strings -->
@@ -672,12 +677,12 @@
     <string name="settings_update_up_to_date">Вы используете последнюю версию</string>
     <string name="settings_update_check_failed">Не удалось проверить обновления</string>
     <string name="settings_update_checking">Проверка...</string>
-    <string name="settings_about_github_note">Проверяет github.com на наличие новых релизов. Никакие данные не отправляются ни на какой сервер.</string>
+    <string name="settings_about_github_note">Проверяет github.com на новые релизы. Никуда больше ничего не отправляется.</string>
     <string name="settings_auto_update_toggle">Проверять обновления при запуске</string>
     <string name="settings_update_download_install_button">Скачать и установить</string>
     <string name="settings_update_downloading">Загрузка… %1$d%%  (%2$s / %3$s)</string>
     <string name="settings_update_verifying">Проверка целостности загрузки…</string>
-    <string name="settings_update_installing">Установка… приложение закроется и переустановится. Возможно, потребуется перезапустить игру.</string>
+    <string name="settings_update_installing">Установка… приложение закроется и переустановится.</string>
     <string name="settings_update_download_failed">Ошибка загрузки: %1$s</string>
     <string name="settings_update_install_complete">Установка завершена! Вы можете перезапустить приложение.</string>
     <string name="settings_update_cancelled">Загрузка отменена.</string>
@@ -754,7 +759,7 @@
 
     <!-- Seed Table Strings -->
     <string name="settings_seed_table_title">Таблица сидов</string>
-    <string name="settings_seed_table_description">Экспортируйте или импортируйте таблицу сидов, чтобы поделиться данными игроков с другими установками. Это помогает предварительно заполнить статусы фракций игроков, очки снаряжения, классы и названия гильдий для повышения точности. Имена игроков хэшируются для конфиденциальности.</string>
+    <string name="settings_seed_table_description">Обмен данными игроков между установками: фракция, рейтинг снаряжения, класс и гильдия. Имена хешируются.</string>
     <string name="settings_seed_table_none">Таблица сидов не применена.</string>
     <string name="settings_seed_table_applied">Таблица сидов: %d игроков: %s</string>
     <string name="settings_seed_table_export">Экспорт</string>
@@ -1184,7 +1189,7 @@
     <!-- Export Progress -->
     <string name="settings_export_png">Экспортировать сводку сессии в PNG</string>
     <string name="settings_export_languages_label">Языки экспорта PNG</string>
-    <string name="settings_export_languages_description">Ваш текущий язык экспортируется всегда. Выберите дополнительные языки для создания PNG-файлов.</string>
+    <string name="settings_export_languages_description">Текущий язык всегда экспортируется. Дополнительные языки добавляют новые PNG-файлы.</string>
     <string name="settings_export_spell_language_notice">Названия заклинаний всегда отображаются на языке игрового клиента.</string>
     <string name="settings_export_language_current">текущий язык</string>
     <string name="combat_export_saving_session">Сохранение сессии %1$d/%2$d</string>
@@ -1196,17 +1201,17 @@
 
     <!-- Performance Settings -->
     <string name="settings_performance_title">Производительность</string>
-    <string name="settings_performance_description">Управляйте активными функциями для повышения FPS в крупных сражениях. Отключение функций уменьшает объём данных, обрабатываемых за событие боя.</string>
+    <string name="settings_performance_description">Отключайте функции, чтобы повысить FPS в больших боях.</string>
     <string name="settings_performance_tip_label">Совет:</string>
-    <string name="settings_performance_tip_text">Вы также можете настроить диапазон обнаружения событий непосредственно в игре через ESC \u2192 Опции \u2192 Игровая информация. Ползунки Боевой информации и Дальности позволяют фильтровать по СЕБЕ, ГРУППЕ, РЕЙДУ, ГИЛЬДИИ или ВСЕМ и настраивать дальность обнаружения (0\u2013100м). Эти внутриигровые фильтры влияют на поток данных в аддон и могут быть предпочтительнее отключения функций здесь. Эти настройки не управляются из приложения.</string>
+    <string name="settings_performance_tip_text">Хотите фильтровать в игре? ESC \u2192 Настройки \u2192 Информация об игре позволяет ограничить, кто записывается (SELF, PARTY, RAID, GUILD, ALL), и дальность (0-100 м). Это нельзя изменить в приложении.</string>
     <string name="settings_performance_companion_enabled">Отключить Lua-компаньон</string>
-    <string name="settings_performance_companion_enabled_desc">Останавливает всю обработку событий в Lua-аддоне. Аддон остаётся загруженным и возобновит работу при повторном включении.</string>
+    <string name="settings_performance_companion_enabled_desc">Останавливает обработку всех событий. Аддон остаётся загруженным и возобновит работу при включении.</string>
     <string name="settings_performance_impact_maximum">Максимальное</string>
     <string name="settings_performance_raid_buff_scanning">Сканирование баффов рейда</string>
-    <string name="settings_performance_raid_buff_scanning_desc">Каждые 5 секунд сканирует всех участников рейда на наличие активных баффов, расстояния и очков снаряжения. Необходимо для обнаружения лечения жизнью и проверки баффов рейда. Автоматически отключается при выключении отслеживания состава рейда.</string>
+    <string name="settings_performance_raid_buff_scanning_desc">Каждые 5 с проверяет участников рейда на баффы, дистанцию и рейтинг снаряжения. Нужно для Life Mend и проверки баффов рейда. Требует отслеживания состава рейда.</string>
     <string name="settings_performance_impact_heavy">Высокое</string>
     <string name="settings_performance_buff_debuff_tracking">Отслеживание баффов/дебаффов</string>
-    <string name="settings_performance_buff_debuff_tracking_desc">Отслеживает события SPELL_AURA_APPLIED и SPELL_AURA_REMOVED. Отключение ограничивает отслеживание только уроном и лечением.</string>
+    <string name="settings_performance_buff_debuff_tracking_desc">Отслеживает события наложения и снятия аур. При отключении остаются только урон и лечение.</string>
     <string name="settings_performance_raid_roster_tracking">Список рейда и посещаемость</string>
     <string name="settings_performance_raid_roster_tracking_desc">Отслеживает вступления, выходы, смену ролей и формирование со-рейда.</string>
     <string name="settings_performance_impact_medium">Среднее</string>
@@ -1214,14 +1219,14 @@
     <string name="settings_performance_duel_tracking_desc">Отслеживает события начала и окончания дуэли.</string>
     <string name="settings_performance_impact_very_light">Очень лёгкое</string>
     <string name="settings_performance_target_changed_tracking">Определение смены цели</string>
-    <string name="settings_performance_target_changed_tracking_desc">Определяет, когда вы нацеливаетесь на другого игрока, и считывает его фракцию, очки снаряжения и гильдию.</string>
+    <string name="settings_performance_target_changed_tracking_desc">Считывает фракцию, рейтинг снаряжения и гильдию при смене цели.</string>
     <string name="settings_performance_battle_graph">Боевой график и отслеживание связей</string>
-    <string name="settings_performance_battle_graph_desc">Вычисляет карты смежности для каждого игрока для интерактивной визуализации боевого графика.</string>
+    <string name="settings_performance_battle_graph_desc">Строит карты связей каждого игрока для боевого графика.</string>
     <string name="settings_performance_event_history_depth">Глубина истории событий</string>
-    <string name="settings_performance_event_history_depth_desc">Максимальное количество событий, хранимых для карточки игрока в таймлайне. Меньшие значения используют меньше памяти.</string>
+    <string name="settings_performance_event_history_depth_desc">Событий на игрока для ленты событий. Меньше значение — меньше памяти.</string>
     <string name="settings_performance_event_history_estimate">~%1$s событий на игрока \u00D7 %2$d отслеживается \u2248 ~%1$s всего</string>
     <string name="settings_performance_battle_graph_spell_depth">Battle Graph Spell Depth</string>
-    <string name="settings_performance_battle_graph_spell_depth_desc">Maximum targets tracked per player for spell breakdowns in the battle graph. Lower values use significantly less memory.</string>
+    <string name="settings_performance_battle_graph_spell_depth_desc">Целей на игрока для разбивки по заклинаниям. Меньше значение — заметно меньше памяти.</string>
     <string name="settings_performance_battle_graph_estimate">~%1$d targets × 10 spells × 9 maps × %2$d players ≈ ~%3$s for spell breakdowns</string>
     <string name="settings_performance_app_memory">App Memory: ~%1$dMB</string>
     <string name="settings_performance_distance_help">? Дальность</string>
@@ -1288,12 +1293,14 @@
     <string name="raid_caller_abort_discard">Прервать и отбросить</string>
     <string name="raid_caller_idle">Не записывается</string>
     <string name="raid_caller_recording">Запись</string>
-    <string name="settings_raid_caller_overlay">Включить оверлей рейд-лидера. Показывает релевантную для лидера статистику рейда в компактном формате: состав, баффы, добыча, использование дракона/ризо, когерентность и экипировка.</string>
-    <string name="settings_raid_caller_loot_threshold">Минимальный бафф добычи по умолчанию: %1$s</string>
-    <string name="settings_raid_caller_loot_note">Игроки без баффа начинают с 100% в игре!</string>
-    <string name="settings_raid_caller_buff_requirement">Минимальный бафф по умолчанию</string>
-    <string name="settings_raid_caller_grace_period">Льготный период по умолчанию</string>
-    <string name="settings_raid_caller_sync_note">Эти значения по умолчанию синхронизируются с вкладкой Рейд → Баффы.</string>
+    <string name="settings_raid_caller_overlay">Оверлей рейд-лидера</string>
+    <string name="settings_raid_caller_overlay_hint">Состав, баффы, добыча и рейтинг снаряжения для рейд-лидера.</string>
+    <string name="settings_raid_caller_loot_threshold">Мин. бафф для добычи: %1$s</string>
+    <string name="settings_raid_caller_loot_note">Игроки без баффа начинают с 100%.</string>
+    <string name="settings_raid_caller_buff_requirement">Минимальное требование по баффам</string>
+    <string name="settings_raid_caller_grace_period">Льготный период</string>
+    <string name="settings_raid_caller_defaults_title">Настройки рейд-лидера по умолчанию</string>
+    <string name="settings_raid_caller_sync_note">Повторяет вкладку Buffs оверлея рейда.</string>
     <string name="raid_buff_loot_baseline_note">Игроки без баффа начинают с 100% в игре. Порог сравнивается с этой базой.</string>
     <string name="raid_buff_loot_section">Требуются баффы добычи</string>
     <string name="raid_buff_check_loot">Проверять баффы добычи?</string>
@@ -1325,7 +1332,7 @@
     <string name="meta_specs_unknown_spec">Неизвестно / Неполное</string>
     <string name="meta_specs_accept_disabled">Выберите допустимый тип спека, чтобы включить Принять</string>
     <string name="settings_meta_specs_button">Настроить мета-спеки</string>
-    <string name="settings_meta_specs_state">Текущее состояние мета-спеков: %1$s</string>
+    <string name="settings_meta_specs_state">Мета-спеки: %1$s</string>
     <string name="settings_meta_specs_description">Переопределите, какие спеки считаются метой в составе, рейд-коллере и техническом анализе. Пользовательские спеки показаны белым и жирным.</string>
     <string name="meta_specs_edit_icon">Изменить мета-спеки</string>
 
@@ -1486,7 +1493,7 @@
     <string name="session_history_section_totals">ИТОГИ СЕССИИ</string>
     <!-- Settings -->
     <string name="settings_rendering_backend_title">Графический backend</string>
-    <string name="settings_rendering_backend_description">Выберите графический backend Skiko. Выбранный backend будет применён после перезапуска Raid Framer.</string>
+    <string name="settings_rendering_backend_description">Применится при следующем запуске Raid Framer.</string>
     <string name="settings_rendering_backend_current_format">Текущий backend: %1$s</string>
     <string name="settings_rendering_backend_label">Backend</string>
     <string name="settings_ram_graph_jvm_heap">Куча JVM</string>

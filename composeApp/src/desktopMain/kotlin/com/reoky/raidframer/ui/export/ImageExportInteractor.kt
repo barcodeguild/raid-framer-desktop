@@ -16,6 +16,7 @@ import com.reoky.raidframer.core.helpers.factionHighlightColor
 import com.reoky.raidframer.core.helpers.getDocumentsDirectory
 import com.reoky.raidframer.core.helpers.getFactionHighlightColor
 import com.reoky.raidframer.core.helpers.humanReadableAbbreviation
+import com.reoky.raidframer.core.helpers.skillTreeIconAsset
 import com.reoky.raidframer.core.helpers.AttendanceRole
 import com.reoky.raidframer.core.helpers.rankedForRole
 import com.reoky.raidframer.ui.component.ACTIVE_MIN_CC
@@ -336,7 +337,7 @@ object ImageExportInteractor {
   }
 
   // ── Skill-tree icon cache (SVG → BufferedImage via Skiko) ─────────────────
-  private val skillTreeImageCache = ConcurrentHashMap<Pair<SkillTreeType?, Int>, BufferedImage?>()
+  private val skillTreeImageCache = ConcurrentHashMap<Triple<SkillTreeType?, Int, Boolean>, BufferedImage?>()
   private val wallpaperCache = ConcurrentHashMap<String, BufferedImage?>()
   private var logoCache: BufferedImage? = null
 
@@ -403,11 +404,10 @@ object ImageExportInteractor {
     } catch (_: Exception) { null }
   }
 
-  private fun loadSkillTreeImage(tree: SkillTreeType?, size: Int = 14): BufferedImage? {
-    return skillTreeImageCache.getOrPut(tree to size) {
+  private fun loadSkillTreeImage(tree: SkillTreeType?, size: Int = 14, large: Boolean): BufferedImage? {
+    return skillTreeImageCache.getOrPut(Triple(tree, size, large)) {
       try {
-        val name = tree?.name?.lowercase() ?: "unknown"
-        val uri  = Res.getUri("drawable/$name.svg")
+        val uri = Res.getUri(skillTreeIconAsset(tree, large).resourcePath)
         val bytes = URI(uri).toURL().openStream().use { it.readBytes() }
         renderSvgToAwtImage(bytes, size)
       } catch (_: Exception) { null }
@@ -1432,7 +1432,7 @@ val coherenceRecordingMs: Long,
         listOf(null, null, null)
       }
       trees.forEach { treeType ->
-        val img = loadSkillTreeImage(treeType, iconSize * SVG_ICON_RENDER_SCALE)
+        val img = loadSkillTreeImage(treeType, iconSize * SVG_ICON_RENDER_SCALE, large = false)
         if (img != null) g2d.drawImage(img, iconX, iconY, iconSize, iconSize, null)
         iconX += iconSize + iconGap
       }

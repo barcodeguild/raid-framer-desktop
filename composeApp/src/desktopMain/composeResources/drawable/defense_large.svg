@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+  <!-- Background -->
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="#2c313c" stroke="#464d5c" stroke-width="2"/>
+  <rect x="3.5" y="3.5" width="57" height="28" rx="11" fill="#fff" opacity=".05"/>
+
+  <!-- Icon -->
+  <g transform="translate(8 8) scale(2)">
+    <!-- Shield dark base -->
+    <path
+      d="M12 1.8L20.05 4.9V11.58C20.05 16.75 16.37 20.55 12 22.2C7.63 20.55 3.95 16.75 3.95 11.58V4.9L12 1.8Z"
+      fill="#84796D"
+      stroke="#2F241C"
+      stroke-width="3.2"
+      stroke-linejoin="round"/>
+
+    <!-- Shield main face -->
+    <path
+      d="M12 1.8L20.05 4.9V11.58C20.05 16.75 16.37 20.55 12 22.2C7.63 20.55 3.95 16.75 3.95 11.58V4.9L12 1.8Z"
+      fill="#BCAF9F"
+      stroke="#6F6458"
+      stroke-width="1.55"
+      stroke-linejoin="round"/>
+
+    <!-- Highlight -->
+    <path
+      d="M7.1 5.3C8.2 4.3 9.7 3.7 11.5 3.4"
+      fill="none"
+      stroke="#DDD4C9"
+      stroke-width=".9"
+      stroke-linecap="round"/>
+
+    <!-- Cross dark under-stroke -->
+    <path
+      d="M12 5.3V17.9M7.4 9.85H16.6"
+      fill="none"
+      stroke="#2F241C"
+      stroke-width="2.5"
+      stroke-linecap="round"/>
+
+    <!-- Cross light face -->
+    <path
+      d="M12 5.3V17.9M7.4 9.85H16.6"
+      fill="none"
+      stroke="#EEE7DB"
+      stroke-width="1.2"
+      stroke-linecap="round"/>
+  </g>
+</svg>

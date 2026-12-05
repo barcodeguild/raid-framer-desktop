@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+<defs>
+  <radialGradient id="iris" cx="38%" cy="32%" r="75%"><stop stop-color="#ffd064"/><stop offset=".48" stop-color="#f58a24"/><stop offset="1" stop-color="#a62c12"/></radialGradient>
+</defs>
+
+<path d="M1 12C1 6 5.5 1.2 12 1.2S23 6 23 12 18.5 22.8 12 22.8 1 18 1 12Z" fill="#344d19" stroke="#19220e" stroke-width="1.2"/>
+<g stroke="#293710" stroke-width=".8" stroke-linejoin="round">
+<path d="M2.4 8Q2.8 4.4 6.6 3.1L8.5 6.3 5.7 9.2Z" fill="#85a83c"/>
+<path d="M6.6 3.1Q9.1 1.1 12 2L12 5.7 8.5 6.3Z" fill="#a4bf50"/>
+<path d="M12 2Q15 1.1 17.4 3.1L15.5 6.3 12 5.7Z" fill="#89a93b"/>
+<path d="M17.4 3.1Q21.2 4.4 21.6 8L18.3 9.2 15.5 6.3Z" fill="#6f9230"/>
+<path d="M2.4 8L5.7 9.2 5.1 14.8 2.4 16Q.8 12 2.4 8Z" fill="#658b2d"/>
+<path d="M21.6 8L18.3 9.2 18.9 14.8 21.6 16Q23.2 12 21.6 8Z" fill="#658b2d"/>
+<path d="M2.4 16L5.1 14.8 8.5 18 6.6 21Q3 19.5 2.4 16Z" fill="#799b35"/>
+<path d="M6.6 21L8.5 18 12 18.5 12 22Q9 23 6.6 21Z" fill="#91ad40"/>
+<path d="M12 22L12 18.5 15.5 18 17.4 21Q15 23 12 22Z" fill="#739831"/>
+<path d="M17.4 21L15.5 18 18.9 14.8 21.6 16Q21 19.5 17.4 21Z" fill="#557c25"/>
+</g>
+<path d="M3.8 12Q7.1 5.7 12 5.7T20.2 12Q16.9 18.3 12 18.3T3.8 12Z" fill="url(#iris)" stroke="#25210f" stroke-width="1.25" stroke-linejoin="round"/>
+<path d="M12 6.4Q16.4 12 12 17.6Q7.6 12 12 6.4Z" fill="#24150e"/>
+<path d="M6.9 10.2Q7.8 8.4 9.3 8.1" fill="none" stroke="#fff1b3" stroke-width="1.35" stroke-linecap="round"/>
+</svg>

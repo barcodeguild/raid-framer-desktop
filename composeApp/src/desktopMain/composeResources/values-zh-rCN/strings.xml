@@ -54,7 +54,7 @@
     <string name="settings_title">Raid Framer Desktop 设置</string>
     <string name="settings_export_background_title">导出背景</string>
     <string name="settings_export_background_description">选择 PNG 排行榜导出所使用的背景。</string>
-    <string name="settings_export_background_note">PNG 图片至少需要 2000 x 2000 像素。由于排行榜较宽且纵向较长，建议使用更大的图片。</string>
+    <string name="settings_export_background_note">至少需要 2000 x 2000 像素。越大越好 — 排行榜又宽又高。</string>
     <string name="settings_export_background_color">纯色</string>
     <string name="settings_export_background_dimness">背景暗度</string>
     <string name="settings_export_background_reoky">Reoky</string>
@@ -69,16 +69,16 @@
     <string name="settings_export_background_picker_filter">PNG 图片 (*.png)</string>
     <string name="settings_export_background_invalid_file">无法将所选文件读取为 PNG。</string>
     <string name="settings_export_background_resolution_error">PNG 背景至少需要 2000 x 2000 像素。</string>
-    <string name="settings_data_sourcing_title">数据源</string>
-    <string name="settings_data_sourcing_description">请确认您在下面看到正确的ArcheRage文档目录。您的游戏文档目录已被自动检测。如果您没有看到正确的目录，或者下面的文字是红色的，您应该报告一个bug。</string>
+    <string name="settings_data_sourcing_title">游戏数据</string>
+    <string name="settings_data_sourcing_description">已自动检测 ArcheRage 文档目录。如果它看起来不对，或下方路径显示为红色，请提交错误反馈。</string>
     <string name="settings_toggle_pvp_damage">仅显示PvP伤害</string>
     <string name="settings_toggle_show_mini_graph">启用迷你DPS/HEALS/CC图表覆盖</string>
     <string name="settings_lua_options_title">Lua选项</string>
     <string name="settings_uninstall_title">卸载Raid Framer</string>
     <string name="settings_name_placeholder">游戏角色选择</string>
-    <string name="settings_uninstall_description">通过此菜单卸载可以干净地从游戏文件夹中移除Lua插件，它还会关闭应用程序，并触发常规卸载过程。如果您决定取消安装程序，再次打开raid framer将允许您自动重新安装Lua组件。</string>
+    <string name="settings_uninstall_description">从游戏文件夹中移除 Lua 插件，关闭应用，并运行常规卸载程序。</string>
     <string name="settings_arche_rage_directory_label">ArcheRage文档目录:</string>
-    <string name="settings_specify_directory_hint">请指定目录(就是有system.cfg文件的那个文件夹!)</string>
+    <string name="settings_specify_directory_hint">尚未设置目录 — 请选择包含 system.cfg 的文件夹</string>
     <string name="settings_lua_companion_options">Lua伴侣选项</string>
     <string name="settings_your_current_character">您当前的角色</string>
     <string name="settings_character_note">在游戏中切换角色以自动更新此值。</string>
@@ -88,27 +88,31 @@
         **但是**
 
         您仍应通过Windows控制面板卸载"Raid Framer"来完成主应用程序的卸载。(就是这个应用)如果您不卸载，并决定再次打开应用程序，Lua插件将被复制回您的游戏文件夹，以便插件仍能正常工作。(随您的意愿)谢谢!现在退出!</string>
-    <string name="settings_mini_graph_description">启用DPS/HEALS/CC迷你图表。显示随时间变化的性能。</string>
+    <string name="settings_mini_graph_description">DPS/HEALS/CC 迷你图表</string>
     <string name="settings_show_heals_column">显示治疗列</string>
     <string name="settings_show_cc_column">显示控场列</string>
     <string name="settings_show_damage_column">显示伤害列</string>
     <string name="settings_combat_custom_categories_title">自定义类别</string>
-    <string name="settings_combat_custom_categories_description">选择最多三个额外的类别作为战斗覆盖层的列显示。它们将与伤害、治疗和控场一起显示。</string>
+    <string name="settings_combat_custom_categories_description">最多三个额外列，与伤害、治疗和 CC 并列显示。</string>
     <string name="settings_combat_custom_category_1">自定义类别 1</string>
     <string name="settings_combat_custom_category_2">自定义类别 2</string>
     <string name="settings_combat_custom_category_3">自定义类别 3</string>
     <string name="general_none">无</string>
     <string name="player_card_stat_songs">歌曲</string>
     <string name="settings_combat_overlay_title">战斗覆盖</string>
+    <string name="settings_combat_overlay_description">战斗覆盖层的列、控件与额外分类。</string>
     <string name="player_card_stat_coherence_render">凝聚力（渲染 &lt;120米）</string>
     <string name="player_card_stat_coherence_raid">凝聚力（团队 &lt;60米）</string>
     <string name="player_card_stat_coherence_clump">凝聚力（聚集 &lt;15米）</string>
     <string name="settings_combat_fade_controls">当光标离开覆盖层时自动淡出图标控件。</string>
     <string name="settings_combat_show_spec_icons">在玩家行中显示技能树图标</string>
-    <string name="settings_item_use_overlay">启用物品使用覆盖层。以击杀信息风格显示最近的物品使用。[实验性/原型]</string>
+    <string name="settings_item_use_overlay">物品使用覆盖层</string>
+    <string name="settings_item_use_overlay_hint">以击杀播报形式显示最近的物品使用。实验性功能。</string>
     <string name="settings_split_chat">启用OSRS风格的分割聊天窗口覆盖。(即将推出)</string>
-    <string name="settings_tabbed_detection">在标签页切换出游戏时自动隐藏游戏覆盖。不适用于工具提示(那些有标题栏的)。</string>
-    <string name="settings_combat_overlay_tooltip">将战斗覆盖作为多显示器工具提示,而非游戏覆盖。 (显示为可拖动、始终可见的带标题栏工具提示。)</string>
+    <string name="settings_tabbed_detection">游戏失焦时隐藏覆盖层</string>
+    <string name="settings_tabbed_detection_hint">带标题栏的提示框仍会显示。</string>
+    <string name="settings_combat_overlay_tooltip">将战斗覆盖层显示为提示框</string>
+    <string name="settings_combat_overlay_tooltip_hint">以可拖动、始终可见的提示框替代游戏内覆盖层。</string>
     <string name="settings_allow_pve_damage">允许PvE伤害计入DPS/击杀计数器。(对于想要查看对PvE目标伤害输出的单人玩家很有用)</string>
     <string name="settings_game_schedule_hotkey">启用[按住TAB]以将官方游戏内活动时间表网站作为覆盖层显示。(即将推出)</string>
     <string name="settings_use_sadly">我更愿意使用Sadly.io获取游戏内时间表数据。(即将推出)</string>
@@ -122,16 +126,16 @@
     <string name="settings_uninstall_button">卸载Lua插件和应用</string>
     <string name="settings_player_remappings_button">玩家重映射、PvP决斗和过滤器</string>
     <string name="settings_uninstall_done_title">卸载完成</string>
-    <string name="settings_character_description">当您切换角色时，您的角色和阵营会自动确定。Raid Framer使用此信息来推断随时间变化的友好和敌对角色。</string>
+    <string name="settings_character_description">切换角色时自动检测。用于区分敌我。</string>
     <string name="settings_character_title">当前角色</string>
     <string name="settings_general_opacity_slider">覆盖层不透明度</string>
     <string name="settings_general_tint_slider">覆盖层颜色</string>
-    <string name="settings_general_title">常规设置</string>
-    <string name="settings_general_description">切换额外的覆盖功能和解析选项。</string>
-    <string name="settings_general_overlay_title">常规覆盖设置</string>
-    <string name="settings_general_overlay_description">一些朋友可能希望调整他们覆盖层的透明度和颜色。</string>
+    <string name="settings_general_title">覆盖层</string>
+    <string name="settings_general_description">开启或关闭覆盖层功能。</string>
+    <string name="settings_general_overlay_title">覆盖层外观</string>
+    <string name="settings_general_overlay_description">调整覆盖层的透明度和颜色。</string>
     <string name="settings_language_label">语言</string>
-    <string name="settings_language_restart_notice">注意：重新启动应用程序以使语言更改完全生效。</string>
+    <string name="settings_language_restart_notice">重启应用以生效。</string>
 
     <!-- Recording Session Panel (shown when a session is active in Settings) -->
     <string name="settings_recording_session_title">录制会话中</string>
@@ -145,11 +149,12 @@
     <string name="settings_crash_recovery_message">上一个录制会话已被中断并丢弃。</string>
 
     <!-- Recovery (Settings entry point, shown at the bottom next to Uninstall) -->
-    <string name="settings_recovery_description">应用运行正常。如果想清零累计统计并重新开始，可以通过恢复模式重建内部数据库。系统会自动保留当前数据库的备份。</string>
+    <string name="settings_recovery_description">重置累计统计并重新开始。当前数据库会自动备份。</string>
     <string name="settings_recovery_button">恢复</string>
     <string name="settings_recovery_confirm_title">进入恢复模式？</string>
     <string name="settings_recovery_confirm_text">Raid Framer 将关闭并在恢复模式下重新打开，你可以在这里安全地重置内部数据库。不会删除任何数据——备份会被保留。</string>
     <string name="settings_recovery_confirm_button">重启</string>
+    <string name="settings_maintenance_title">维护</string>
 
     <!-- Recovery Mode (standalone window shown when the database cannot be opened) -->
     <string name="recovery_title">恢复模式</string>
@@ -659,8 +664,8 @@
     <string name="settings_export_open_folder">打开文件夹</string>
     <string name="settings_export_now">立即导出</string>
     <string name="settings_export_include_raw_json">导出原始 JSON 日志</string>
-    <string name="settings_export_hide_pirate">没有海盗进入前50名时自动隐藏海盗栏</string>
-    <string name="settings_export_storage_estimate">PNG 导出通常每个文件占用 10-15 MB；原始 JSON 日志每个会话可能占用 100-250 MB。</string>
+    <string name="settings_export_hide_pirate">当没有海盗进入前 50 名时隐藏海盗列</string>
+    <string name="settings_export_storage_estimate">PNG 每个约 10-15 MB；原始 JSON 每次会话约 100-250 MB。</string>
     <string name="settings_export_directory_not_found">目录未找到</string>
 
     <!-- About / Update Strings -->
@@ -671,12 +676,12 @@
     <string name="settings_update_up_to_date">您正在运行最新版本</string>
     <string name="settings_update_check_failed">检查更新失败</string>
     <string name="settings_update_checking">检查中...</string>
-    <string name="settings_about_github_note">检查github.com获取新版本。不会向任何服务器发送数据。</string>
+    <string name="settings_about_github_note">检查 github.com 上的新版本。不会向其他任何地方发送数据。</string>
     <string name="settings_auto_update_toggle">启动时检查更新</string>
     <string name="settings_update_download_install_button">下载并安装</string>
     <string name="settings_update_downloading">下载中… %1$d%%  (%2$s / %3$s)</string>
     <string name="settings_update_verifying">验证下载完整性…</string>
-    <string name="settings_update_installing">安装中… 应用将关闭并重新安装。之后您可能需要重新启动游戏。</string>
+    <string name="settings_update_installing">正在安装…应用将关闭并重新安装。</string>
     <string name="settings_update_download_failed">下载失败: %1$s</string>
     <string name="settings_update_install_complete">安装完成！您可以重启应用。</string>
     <string name="settings_update_cancelled">下载已取消。</string>
@@ -821,7 +826,7 @@
 
     <!-- Seed Table Strings -->
     <string name="settings_seed_table_title">种子表</string>
-    <string name="settings_seed_table_description">导出或导入种子表以与其他安装共享玩家数据。这有助于预先填充玩家阵营状态、装备分、职业和公会名称以提高准确性。玩家名称已哈希以保护隐私。</string>
+    <string name="settings_seed_table_description">在不同安装之间共享玩家数据：阵营、装备评分、职业与公会。玩家名称会被哈希处理。</string>
     <string name="settings_seed_table_none">未应用种子表。</string>
     <string name="settings_seed_table_applied">种子表: %d个玩家: %s</string>
     <string name="settings_seed_table_export">导出</string>
@@ -1251,7 +1256,7 @@
     <!-- Export Progress -->
     <string name="settings_export_png">将会话摘要导出为 PNG</string>
     <string name="settings_export_languages_label">PNG 导出语言</string>
-    <string name="settings_export_languages_description">始终导出当前语言。选择其他语言以创建更多 PNG 文件。</string>
+    <string name="settings_export_languages_description">当前语言始终会导出。额外语言会生成更多 PNG 文件。</string>
     <string name="settings_export_spell_language_notice">技能名称始终以游戏客户端使用的语言显示。</string>
     <string name="settings_export_language_current">当前语言</string>
     <string name="combat_export_saving_session">正在保存会话 %1$d/%2$d</string>
@@ -1263,17 +1268,17 @@
 
     <!-- Performance Settings -->
     <string name="settings_performance_title">性能</string>
-    <string name="settings_performance_description">控制哪些功能处于激活状态以提高大规模战斗中的FPS。禁用功能可以减少每个战斗事件处理的数据量。</string>
+    <string name="settings_performance_description">关闭部分功能以在大规模战斗中提升 FPS。</string>
     <string name="settings_performance_tip_label">提示：</string>
-    <string name="settings_performance_tip_text">您也可以直接在游戏中通过 ESC \u2192 选项 \u2192 游戏信息来调整事件检测范围。战斗信息和距离滑块允许您按自身、队伍、团队、公会或全部进行筛选，并调整检测范围（0\u2013100米）。这些游戏内过滤器会影响流入插件的数据，可能比在此处禁用功能更可取。这些设置无法从应用程序控制。</string>
+    <string name="settings_performance_tip_text">想在游戏内过滤？ESC \u2192 选项 \u2192 游戏信息 可限制记录对象（SELF、PARTY、RAID、GUILD、ALL）和距离（0-100 米）。这些无法在应用中更改。</string>
     <string name="settings_performance_companion_enabled">禁用 Lua 伴侣</string>
-    <string name="settings_performance_companion_enabled_desc">停止Lua插件中的所有事件处理。插件保持加载状态，重新启用后将恢复。</string>
+    <string name="settings_performance_companion_enabled_desc">停止所有事件处理。插件保持加载状态，重新启用后恢复。</string>
     <string name="settings_performance_impact_maximum">最大</string>
     <string name="settings_performance_raid_buff_scanning">团队增益扫描</string>
-    <string name="settings_performance_raid_buff_scanning_desc">每5秒扫描所有团队成员的活跃增益、距离和装备分数。生命治愈检测和团队增益检查器需要此功能。当团队名册追踪关闭时自动禁用。</string>
+    <string name="settings_performance_raid_buff_scanning_desc">每 5 秒扫描团队成员的增益、距离与装备评分。生命治愈与团队增益检查需要它。需要团队名单追踪。</string>
     <string name="settings_performance_impact_heavy">较大</string>
     <string name="settings_performance_buff_debuff_tracking">增益/减益追踪</string>
-    <string name="settings_performance_buff_debuff_tracking_desc">追踪 SPELL_AURA_APPLIED 和 SPELL_AURA_REMOVED 事件。禁用后仅限追踪伤害和治疗。</string>
+    <string name="settings_performance_buff_debuff_tracking_desc">追踪光环应用/移除事件。关闭后仅追踪伤害与治疗。</string>
     <string name="settings_performance_raid_roster_tracking">团队名册与出勤</string>
     <string name="settings_performance_raid_roster_tracking_desc">追踪团队加入、离开、角色变更和联合团队组建。</string>
     <string name="settings_performance_impact_medium">中等</string>
@@ -1281,14 +1286,14 @@
     <string name="settings_performance_duel_tracking_desc">追踪决斗开始和结束事件。</string>
     <string name="settings_performance_impact_very_light">非常轻</string>
     <string name="settings_performance_target_changed_tracking">目标切换检测</string>
-    <string name="settings_performance_target_changed_tracking_desc">检测您瞄准另一个玩家时读取其阵营、装备分数和公会。</string>
+    <string name="settings_performance_target_changed_tracking_desc">切换目标时读取阵营、装备评分与公会。</string>
     <string name="settings_performance_battle_graph">战斗图表与连线追踪</string>
-    <string name="settings_performance_battle_graph_desc">为交互式战斗图表可视化计算每个玩家的邻接图。</string>
+    <string name="settings_performance_battle_graph_desc">为战斗图表构建每名玩家的邻接映射。</string>
     <string name="settings_performance_event_history_depth">事件历史深度</string>
-    <string name="settings_performance_event_history_depth_desc">每个玩家卡片用于事件时间线的最大存储事件数。较低的值使用更少的内存。</string>
+    <string name="settings_performance_event_history_depth_desc">事件时间线中每名玩家保留的事件数。数值越低越省内存。</string>
     <string name="settings_performance_event_history_estimate">~%1$s 每玩家事件 \u00D7 %2$d 已追踪 \u2248 ~%3$s 总计</string>
     <string name="settings_performance_battle_graph_spell_depth">Battle Graph Spell Depth</string>
-    <string name="settings_performance_battle_graph_spell_depth_desc">Maximum targets tracked per player for spell breakdowns in the battle graph. Lower values use significantly less memory.</string>
+    <string name="settings_performance_battle_graph_spell_depth_desc">法术明细中每名玩家保留的目标数。数值越低越省内存。</string>
     <string name="settings_performance_battle_graph_estimate">~%1$d targets × 10 spells × 9 maps × %2$d players ≈ ~%3$s for spell breakdowns</string>
     <string name="settings_performance_app_memory">App Memory: ~%1$dMB</string>
     <string name="settings_performance_distance_help">? 距离</string>
@@ -1355,12 +1360,14 @@
     <string name="raid_caller_abort_discard">中止并丢弃</string>
     <string name="raid_caller_idle">未录制</string>
     <string name="raid_caller_recording">录制中</string>
-    <string name="settings_raid_caller_overlay">启用团队指挥/领队覆盖层。以紧凑格式显示与指挥相关的团队统计信息，涵盖阵容、增益、战利品、龙/Riso使用、凝聚力和装备评分。</string>
-    <string name="settings_raid_caller_loot_threshold">默认最低战利品增益要求：%1$s</string>
-    <string name="settings_raid_caller_loot_note">未增益玩家在游戏中从100%开始！</string>
-    <string name="settings_raid_caller_buff_requirement">默认最低增益要求</string>
-    <string name="settings_raid_caller_grace_period">默认宽限期</string>
-    <string name="settings_raid_caller_sync_note">这些默认值与团队覆盖层 → 增益选项卡保持同步。</string>
+    <string name="settings_raid_caller_overlay">团队指挥覆盖层</string>
+    <string name="settings_raid_caller_overlay_hint">为团队指挥显示构成、增益、掉落与装备评分。</string>
+    <string name="settings_raid_caller_loot_threshold">最低掉落增益：%1$s</string>
+    <string name="settings_raid_caller_loot_note">无增益的玩家从 100% 开始。</string>
+    <string name="settings_raid_caller_buff_requirement">最低增益要求</string>
+    <string name="settings_raid_caller_grace_period">宽限期</string>
+    <string name="settings_raid_caller_defaults_title">团队指挥默认设置</string>
+    <string name="settings_raid_caller_sync_note">与团队覆盖层的 Buffs 选项卡保持同步。</string>
     <string name="raid_buff_loot_baseline_note">未增益玩家在游戏中从100%开始。阈值与此基线比较。</string>
     <string name="raid_caller_loot_threshold">战利品阈值</string>
     <string name="raid_caller_buff_mode">增益模式</string>
@@ -1388,7 +1395,7 @@
     <string name="meta_specs_unknown_spec">未知 / 不完整</string>
     <string name="meta_specs_accept_disabled">选择有效的配置类型以启用接受</string>
     <string name="settings_meta_specs_button">自定义元配置</string>
-    <string name="settings_meta_specs_state">当前元配置状态：%1$s</string>
+    <string name="settings_meta_specs_state">元专精：%1$s</string>
     <string name="settings_meta_specs_description">覆盖哪些配置在阵容、团队指挥和技术分析中被视为元配置。自定义配置以白色加粗显示。</string>
     <string name="meta_specs_edit_icon">编辑元配置</string>
 
@@ -1547,7 +1554,7 @@
     <string name="session_history_section_totals">会话总计</string>
     <!-- Settings -->
     <string name="settings_rendering_backend_title">渲染后端</string>
-    <string name="settings_rendering_backend_description">选择 Skiko 图形后端。所选后端将在重启 Raid Framer 后生效。</string>
+    <string name="settings_rendering_backend_description">下次启动 Raid Framer 时生效。</string>
     <string name="settings_rendering_backend_current_format">当前后端：%1$s</string>
     <string name="settings_rendering_backend_label">后端</string>
     <string name="settings_ram_graph_jvm_heap">JVM 堆</string>
