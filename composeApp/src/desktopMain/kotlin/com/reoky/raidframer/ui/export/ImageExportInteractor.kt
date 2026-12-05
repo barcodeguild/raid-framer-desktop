@@ -364,17 +364,16 @@ object ImageExportInteractor {
   /**
    * Renders an SVG resource to a [BufferedImage] at the requested [targetSize].
    *
-   * All skill-tree icons have an intrinsic 64×64 viewBox.  Skiko's SVGDOM
-   * clips rather than scales when the render surface is smaller than the SVG's
-   * native size, so we always render at native resolution (64×64) and then
-   * scale down with bilinear interpolation using Java2D.
+   * The small skill-tree icons have an intrinsic 24×24 viewBox. Skiko's SVGDOM
+   * does not scale their artwork to fill a larger render surface, so render at
+   * the SVG's native size and then scale with Java2D.
    */
   private fun renderSvgToAwtImage(svgBytes: ByteArray, targetSize: Int): BufferedImage? {
     return try {
       val data   = Data.makeFromBytes(svgBytes)
       val svgDom = SVGDOM(data)
 
-      val nativeSize = 64   // matches every skill-tree SVG's viewBox width/height
+      val nativeSize = 24   // matches every small skill-tree SVG's viewBox width/height
       val surface    = org.jetbrains.skia.Surface.makeRasterN32Premul(nativeSize, nativeSize)
       surface.canvas.clear(0x00000000)          // start with a transparent background
       svgDom.setContainerSize(nativeSize.toFloat(), nativeSize.toFloat())
