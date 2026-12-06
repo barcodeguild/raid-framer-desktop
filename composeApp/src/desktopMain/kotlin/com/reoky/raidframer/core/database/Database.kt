@@ -101,6 +101,8 @@ fun initialize(): AppDatabase {
     .addMigrations(MIGRATION_53_54) // 10/18/26 added ODE Songcraft triplet stats (Dissonance Quake, Critical Discord AoE, Shackle, Dissonance non-AoE, Critical Discord non-AoE, Battle Hymn)
     .addMigrations(MIGRATION_54_55) // 10/28/26 added nearbyShowInRaidOnly filter toggle
     .addMigrations(MIGRATION_55_56) // 11/03/26 added Stillness tracking, kill damage tracking, Sacred Dance placeholder
+    .addMigrations(MIGRATION_56_57) // 11/28/26 added Banishment and Backdraft tracking
+    .addMigrations(MIGRATION_57_58) // 11/28/26 added Mist Retribution duration/casts and Enervated variants
     // Note: no blanket destructive fallbacks here. A missing migration path (or a
     // version downgrade) must throw instead of silently wiping the database, so the
     // failure reaches recovery mode where the data is backed up, not destroyed.

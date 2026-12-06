@@ -16,6 +16,7 @@ import com.reoky.raidframer.core.helpers.factionHighlightColor
 import com.reoky.raidframer.core.helpers.getDocumentsDirectory
 import com.reoky.raidframer.core.helpers.getFactionHighlightColor
 import com.reoky.raidframer.core.helpers.humanReadableAbbreviation
+import com.reoky.raidframer.core.helpers.skillTreeIconAsset
 import com.reoky.raidframer.core.helpers.AttendanceRole
 import com.reoky.raidframer.core.helpers.rankedForRole
 import com.reoky.raidframer.ui.component.ACTIVE_MIN_CC
@@ -107,6 +108,12 @@ import raid_framer_desktop.composeapp.generated.resources.summary_top_shackle
 import raid_framer_desktop.composeapp.generated.resources.summary_top_dissonance_non_aoe
 import raid_framer_desktop.composeapp.generated.resources.summary_top_critical_discord_non_aoe
 import raid_framer_desktop.composeapp.generated.resources.summary_top_battle_hymn
+import raid_framer_desktop.composeapp.generated.resources.summary_top_banishment
+import raid_framer_desktop.composeapp.generated.resources.summary_top_backdraft
+import raid_framer_desktop.composeapp.generated.resources.summary_top_mist_retribution
+import raid_framer_desktop.composeapp.generated.resources.summary_top_enervated
+import raid_framer_desktop.composeapp.generated.resources.summary_top_enervated_gale
+import raid_framer_desktop.composeapp.generated.resources.summary_top_enervated_lightning
 import raid_framer_desktop.composeapp.generated.resources.summary_top_stillness_cleanses
 import raid_framer_desktop.composeapp.generated.resources.summary_top_stillness_dispels
 import raid_framer_desktop.composeapp.generated.resources.summary_top_stillness_charms_cleansed
@@ -273,6 +280,12 @@ object ImageExportInteractor {
   private val DISSONANCE_NON_AOE_COLOR = toAwtColor(RFColors.dissonanceNonAoEYellow)
   private val CRITICAL_DISCORD_NON_AOE_COLOR = toAwtColor(RFColors.criticalDiscordNonAoEPink)
   private val BATTLE_HYMN_COLOR = toAwtColor(RFColors.battleHymnGold)
+  private val BANISHMENT_COLOR = toAwtColor(RFColors.banishmentPurple)
+  private val BACKDRAFT_COLOR = toAwtColor(RFColors.backdraftOrange)
+  private val MIST_RETRIBUTION_COLOR = toAwtColor(RFColors.mistRetributionTeal)
+  private val ENERVATED_COLOR = toAwtColor(RFColors.enervatedPurple)
+  private val ENERVATED_GALE_COLOR = toAwtColor(RFColors.enervatedGaleBlue)
+  private val ENERVATED_LIGHTNING_COLOR = toAwtColor(RFColors.enervatedLightningYellow)
   // Stillness tracking colors (11/03/26)
   private val STILLNESS_CLEANSSES_COLOR = toAwtColor(RFColors.stillnessCleanses)
   private val STILLNESS_DISPELS_COLOR = toAwtColor(RFColors.stillnessDispels)
@@ -324,7 +337,7 @@ object ImageExportInteractor {
   }
 
   // ── Skill-tree icon cache (SVG → BufferedImage via Skiko) ─────────────────
-  private val skillTreeImageCache = ConcurrentHashMap<Pair<SkillTreeType?, Int>, BufferedImage?>()
+  private val skillTreeImageCache = ConcurrentHashMap<Triple<SkillTreeType?, Int, Boolean>, BufferedImage?>()
   private val wallpaperCache = ConcurrentHashMap<String, BufferedImage?>()
   private var logoCache: BufferedImage? = null
 
@@ -351,17 +364,16 @@ object ImageExportInteractor {
   /**
    * Renders an SVG resource to a [BufferedImage] at the requested [targetSize].
    *
-   * All skill-tree icons have an intrinsic 64×64 viewBox.  Skiko's SVGDOM
-   * clips rather than scales when the render surface is smaller than the SVG's
-   * native size, so we always render at native resolution (64×64) and then
-   * scale down with bilinear interpolation using Java2D.
+   * The small skill-tree icons have an intrinsic 24×24 viewBox. Skiko's SVGDOM
+   * does not scale their artwork to fill a larger render surface, so render at
+   * the SVG's native size and then scale with Java2D.
    */
   private fun renderSvgToAwtImage(svgBytes: ByteArray, targetSize: Int): BufferedImage? {
     return try {
       val data   = Data.makeFromBytes(svgBytes)
       val svgDom = SVGDOM(data)
 
-      val nativeSize = 64   // matches every skill-tree SVG's viewBox width/height
+      val nativeSize = 24   // matches every small skill-tree SVG's viewBox width/height
       val surface    = org.jetbrains.skia.Surface.makeRasterN32Premul(nativeSize, nativeSize)
       surface.canvas.clear(0x00000000)          // start with a transparent background
       svgDom.setContainerSize(nativeSize.toFloat(), nativeSize.toFloat())
@@ -391,11 +403,10 @@ object ImageExportInteractor {
     } catch (_: Exception) { null }
   }
 
-  private fun loadSkillTreeImage(tree: SkillTreeType?, size: Int = 14): BufferedImage? {
-    return skillTreeImageCache.getOrPut(tree to size) {
+  private fun loadSkillTreeImage(tree: SkillTreeType?, size: Int = 14, large: Boolean): BufferedImage? {
+    return skillTreeImageCache.getOrPut(Triple(tree, size, large)) {
       try {
-        val name = tree?.name?.lowercase() ?: "unknown"
-        val uri  = Res.getUri("drawable/$name.svg")
+        val uri = Res.getUri(skillTreeIconAsset(tree, large).resourcePath)
         val bytes = URI(uri).toURL().openStream().use { it.readBytes() }
         renderSvgToAwtImage(bytes, size)
       } catch (_: Exception) { null }
@@ -496,6 +507,12 @@ object ImageExportInteractor {
       val topDissonanceNonAoE: List<PlayerCard>,
       val topCriticalDiscordNonAoE: List<PlayerCard>,
       val topBattleHymn: List<PlayerCard>,
+      val topBanishment: List<PlayerCard>,
+      val topBackdraft: List<PlayerCard>,
+      val topMistRetribution: List<PlayerCard>,
+      val topEnervated: List<PlayerCard>,
+      val topEnervatedGale: List<PlayerCard>,
+      val topEnervatedLightning: List<PlayerCard>,
       // Stillness tracking (11/03/26)
       val topStillnessCleanses: List<PlayerCard>,
       val topStillnessDispels: List<PlayerCard>,
@@ -727,6 +744,12 @@ val coherenceRecordingMs: Long,
       topDissonanceNonAoE = PlayerCacheInteractor.topDissonanceNonAoE.value.take(25),
       topCriticalDiscordNonAoE = PlayerCacheInteractor.topCriticalDiscordNonAoE.value.take(25),
       topBattleHymn = PlayerCacheInteractor.topBattleHymn.value.take(25),
+      topBanishment = PlayerCacheInteractor.topBanishment.value.take(25),
+      topBackdraft = PlayerCacheInteractor.topBackdraft.value.take(25),
+      topMistRetribution = PlayerCacheInteractor.topMistRetribution.value.take(25),
+      topEnervated = PlayerCacheInteractor.topEnervated.value.take(25),
+      topEnervatedGale = PlayerCacheInteractor.topEnervatedGale.value.take(25),
+      topEnervatedLightning = PlayerCacheInteractor.topEnervatedLightning.value.take(25),
       // Stillness tracking (11/03/26)
       topStillnessCleanses = PlayerCacheInteractor.topStillnessCleanses.value.take(25),
       topStillnessDispels = PlayerCacheInteractor.topStillnessDispels.value.take(25),
@@ -1408,7 +1431,7 @@ val coherenceRecordingMs: Long,
         listOf(null, null, null)
       }
       trees.forEach { treeType ->
-        val img = loadSkillTreeImage(treeType, iconSize * SVG_ICON_RENDER_SCALE)
+        val img = loadSkillTreeImage(treeType, iconSize * SVG_ICON_RENDER_SCALE, large = false)
         if (img != null) g2d.drawImage(img, iconX, iconY, iconSize, iconSize, null)
         iconX += iconSize + iconGap
       }
@@ -1773,6 +1796,20 @@ val coherenceRecordingMs: Long,
       Triple(getString(Res.string.summary_top_dissonance_non_aoe), "\uD83D\uDD14", ColumnData.CardData(data.topDissonanceNonAoE, { it.sessionDissonanceNonAoETotal.toString() }, DISSONANCE_NON_AOE_COLOR)),
       Triple(getString(Res.string.summary_top_critical_discord_non_aoe), "\uD83D\uDD16", ColumnData.CardData(data.topCriticalDiscordNonAoE, { it.sessionCriticalDiscordNonAoETotal.toString() }, CRITICAL_DISCORD_NON_AOE_COLOR)),
       Triple(getString(Res.string.summary_top_battle_hymn), "\uD83C\uDFB5", ColumnData.CardData(data.topBattleHymn, { it.sessionBattleHymnTotal.toString() }, BATTLE_HYMN_COLOR)),
+    )))
+
+    // Banishment, Mist Retribution, Backdraft
+    tripletBlocks.add(makeTriplet(listOf(
+      Triple(getString(Res.string.summary_top_banishment), "\uD83D\uDD2E", ColumnData.CardData(data.topBanishment, { it.sessionBanishmentTotal.toString() }, BANISHMENT_COLOR)),
+      Triple(getString(Res.string.summary_top_mist_retribution), "\uD83D\uDD2E", ColumnData.CardData(data.topMistRetribution, { "${it.sessionMistRetributionMs.toHumanDuration()} (${it.sessionMistRetributionCasts}x)" }, MIST_RETRIBUTION_COLOR)),
+      Triple(getString(Res.string.summary_top_backdraft), "\uD83D\uDD25", ColumnData.CardData(data.topBackdraft, { it.sessionBackdraftDamage.humanReadableAbbreviation() }, BACKDRAFT_COLOR)),
+    )))
+
+    // Enervated variants
+    tripletBlocks.add(makeTriplet(listOf(
+      Triple(getString(Res.string.summary_top_enervated), "\uD83D\uDD2E", ColumnData.CardData(data.topEnervated, { it.sessionEnervatedTotal.toString() }, ENERVATED_COLOR)),
+      Triple(getString(Res.string.summary_top_enervated_gale), "\uD83D\uDCA8", ColumnData.CardData(data.topEnervatedGale, { it.sessionEnervatedGaleTotal.toString() }, ENERVATED_GALE_COLOR)),
+      Triple(getString(Res.string.summary_top_enervated_lightning), "\u26A1", ColumnData.CardData(data.topEnervatedLightning, { it.sessionEnervatedLightningTotal.toString() }, ENERVATED_LIGHTNING_COLOR)),
     )))
 
     // 12. Stillness Triplet: Cleanses, Dispels, Charms Cleansed

@@ -40,10 +40,10 @@ import androidx.compose.ui.text.withStyle
 import com.reoky.raidframer.core.definitions.SKILL_TREE_DISPLAY_ORDER
 import com.reoky.raidframer.core.definitions.SkillTreeType
 import com.reoky.raidframer.core.helpers.RFColors
+import com.reoky.raidframer.core.helpers.skillTreeIconPainterFor
 import com.reoky.raidframer.core.model.PlayerCard
 import kotlin.math.cos
 import kotlin.math.sin
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import raid_framer_desktop.composeapp.generated.resources.Res
 import raid_framer_desktop.composeapp.generated.resources.*
@@ -235,7 +235,7 @@ fun CompositionChartComponent(
           val count = composition.treeCounts[tree] ?: 0
           val percentageText = percentage(count, composition.playerCount)
           Image(
-            painter = painterResource(tree.iconResource()),
+            painter = skillTreeIconPainterFor(tree),
             contentDescription = treeLabels[tree],
             contentScale = ContentScale.Fit,
             modifier = Modifier
@@ -273,7 +273,7 @@ private fun CompositionTreeBreakdownComponent(composition: FactionComposition, t
      FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(3.dp), maxItemsInEachRow = 2) {
        SKILL_TREE_DISPLAY_ORDER.forEach { tree ->
          Row(Modifier.fillMaxWidth(0.48f).padding(start = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-           Image(painterResource(tree.iconResource()), treeLabels[tree], modifier = Modifier.size(13.dp))
+           Image(skillTreeIconPainterFor(tree), treeLabels[tree], modifier = Modifier.size(13.dp))
             Text(treeLabels[tree] ?: tree.name, color = tree.compositionColorComponent(), fontSize = 10.sp, maxLines = 1, modifier = Modifier.padding(start = 4.dp).weight(1f))
           Text("${composition.treeCounts[tree] ?: 0}", color = RFColors.TextTertiary, fontSize = 10.sp)
         }
@@ -282,19 +282,3 @@ private fun CompositionTreeBreakdownComponent(composition: FactionComposition, t
   }
 }
 
-private fun SkillTreeType.iconResource() = when (this) {
-  SkillTreeType.ARCHERY -> Res.drawable.archery
-  SkillTreeType.AURAMANCY -> Res.drawable.auramancy
-  SkillTreeType.BATTLERAGE -> Res.drawable.battlerage
-  SkillTreeType.DEFENSE -> Res.drawable.defense
-  SkillTreeType.GUNSLINGER -> Res.drawable.gunslinger
-  SkillTreeType.MALEDICTION -> Res.drawable.malediction
-  SkillTreeType.OCCULTISM -> Res.drawable.occultism
-  SkillTreeType.SHADOWPLAY -> Res.drawable.shadowplay
-  SkillTreeType.SONGCRAFT -> Res.drawable.songcraft
-  SkillTreeType.SORCERY -> Res.drawable.sorcery
-  SkillTreeType.SPELLDANCE -> Res.drawable.spelldance
-  SkillTreeType.SWIFTBLADE -> Res.drawable.swiftblade
-  SkillTreeType.VITALISM -> Res.drawable.vitalism
-  SkillTreeType.WITCHCRAFT -> Res.drawable.witchcraft
-}

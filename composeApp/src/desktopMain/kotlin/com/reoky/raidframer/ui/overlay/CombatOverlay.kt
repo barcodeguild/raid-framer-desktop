@@ -104,6 +104,7 @@ import raid_framer_desktop.composeapp.generated.resources.tray_take_screenshot
 import raid_framer_desktop.composeapp.generated.resources.app_tray_reset_positions
 import raid_framer_desktop.composeapp.generated.resources.general_settings
 import raid_framer_desktop.composeapp.generated.resources.general_exit
+import raid_framer_desktop.composeapp.generated.resources.skill_breakdowns_title
 import raid_framer_desktop.composeapp.generated.resources.tray_copy_screenshot_to_clipboard
 
 @Preview
@@ -483,6 +484,7 @@ fun CombatOverlay(wm: WindowManager? = null, window: ComposeWindow? = null) {
                       add(MenuEntry("\uf02d", stringResource(Res.string.tray_pocket_journal), onClick = dismissAnd { wm?.openWindow(OverlayType.POCKET_JOURNAL) }))
                       add(MenuEntry("\uf2bd", stringResource(Res.string.tray_player_browser), onClick = dismissAnd { wm?.openWindow(OverlayType.PLAYER_BROWSER) }))
                       add(MenuEntry("\uf1da", stringResource(Res.string.tray_session_history), onClick = dismissAnd { wm?.openWindow(OverlayType.SESSION_HISTORY) }))
+                      add(MenuEntry("\uf0e7", stringResource(Res.string.skill_breakdowns_title), onClick = dismissAnd { wm?.openWindow(OverlayType.SKILL_BREAKDOWNS) }))
                       if (config.performanceBattleGraphEnabled) {
                         add(MenuEntry("\uf1e0", stringResource(Res.string.tray_battle_graph), onClick = dismissAnd { wm?.openWindow(OverlayType.BATTLE_GRAPH) }))
                       }
@@ -633,7 +635,7 @@ fun CombatOverlay(wm: WindowManager? = null, window: ComposeWindow? = null) {
                       card = card,
                       valueText = card.sessionDamageTotal.humanReadableAbbreviation(),
                       valueColor = RFColors.dpsOrange,
-                      isRetribution = card.isBuildingAggression,
+                      isRetribution = card.mistRetributionActiveSince > 0L,
                       flashingColor = flashingColorState.value,
                       isOwnCharacter = card.name == config.playerName,
                       onClick = { togglePlayerCard(wm, card.name, GraphMetricType.DAMAGE) }
@@ -663,7 +665,7 @@ fun CombatOverlay(wm: WindowManager? = null, window: ComposeWindow? = null) {
                       card = card,
                       valueText = card.sessionHealTotal.humanReadableAbbreviation(),
                       valueColor = RFColors.healsGreen,
-                      isRetribution = card.isBuildingAggression,
+                      isRetribution = card.mistRetributionActiveSince > 0L,
                       flashingColor = flashingColorState.value,
                       isOwnCharacter = card.name == config.playerName,
                       onClick = { togglePlayerCard(wm, card.name, GraphMetricType.HEALING) }
@@ -693,7 +695,7 @@ fun CombatOverlay(wm: WindowManager? = null, window: ComposeWindow? = null) {
                       card = card,
                       valueText = card.sessionCCTotal.toString(),
                       valueColor = RFColors.ccCyan,
-                      isRetribution = card.isBuildingAggression,
+                      isRetribution = card.mistRetributionActiveSince > 0L,
                       flashingColor = flashingColorState.value,
                       isOwnCharacter = card.name == config.playerName,
                       onClick = { togglePlayerCard(wm, card.name, GraphMetricType.CC) }
@@ -831,9 +833,16 @@ fun CombatOverlay(wm: WindowManager? = null, window: ComposeWindow? = null) {
                           CombatRankingCategory.DISSONANCE_NON_AOE -> card.sessionDissonanceNonAoETotal.toString()
                           CombatRankingCategory.CRITICAL_DISCORD_NON_AOE -> card.sessionCriticalDiscordNonAoETotal.toString()
                           CombatRankingCategory.BATTLE_HYMN -> card.sessionBattleHymnTotal.toString()
+                          CombatRankingCategory.BANISHMENT -> card.sessionBanishmentTotal.toString()
+                          CombatRankingCategory.BACKDRAFT -> card.sessionBackdraftDamage.humanReadableAbbreviation()
+                          CombatRankingCategory.MIST_RETRIBUTION ->
+                            "${card.sessionMistRetributionMs.toHumanDuration()} (${card.sessionMistRetributionCasts}x)"
+                          CombatRankingCategory.ENERVATED -> card.sessionEnervatedTotal.toString()
+                          CombatRankingCategory.ENERVATED_GALE -> card.sessionEnervatedGaleTotal.toString()
+                          CombatRankingCategory.ENERVATED_LIGHTNING -> card.sessionEnervatedLightningTotal.toString()
                         },
                         valueColor = category.valueColor,
-                        isRetribution = card.isBuildingAggression,
+                        isRetribution = card.mistRetributionActiveSince > 0L,
                         flashingColor = flashingColorState.value,
                         isOwnCharacter = card.name == config.playerName,
                         onClick = { togglePlayerCard(wm, card.name) }

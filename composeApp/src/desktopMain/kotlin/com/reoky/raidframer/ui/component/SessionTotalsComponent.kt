@@ -67,6 +67,13 @@ import raid_framer_desktop.composeapp.generated.resources.player_card_stat_shack
 import raid_framer_desktop.composeapp.generated.resources.player_card_stat_dissonance_non_aoe
 import raid_framer_desktop.composeapp.generated.resources.player_card_stat_critical_discord_non_aoe
 import raid_framer_desktop.composeapp.generated.resources.player_card_stat_battle_hymn
+import raid_framer_desktop.composeapp.generated.resources.player_card_stat_banishment
+import raid_framer_desktop.composeapp.generated.resources.player_card_stat_backdraft
+import raid_framer_desktop.composeapp.generated.resources.player_card_stat_mist_retribution_casts
+import raid_framer_desktop.composeapp.generated.resources.player_card_stat_mist_retribution_seconds
+import raid_framer_desktop.composeapp.generated.resources.player_card_stat_enervated
+import raid_framer_desktop.composeapp.generated.resources.player_card_stat_enervated_gale
+import raid_framer_desktop.composeapp.generated.resources.player_card_stat_enervated_lightning
 import raid_framer_desktop.composeapp.generated.resources.player_card_stat_mist_sunder
 import raid_framer_desktop.composeapp.generated.resources.player_card_stat_regular_sunder
 import raid_framer_desktop.composeapp.generated.resources.player_card_stat_impales
@@ -188,7 +195,15 @@ data class SessionTotals(
   val damageTowardsKillsMD: Long = 0L,
   val damageTowardsKillsKB: Long = 0L,
   // Sacred Dance placeholder (11/03/26)
-  val sacDanceLivesSaved: Int = 0
+  val sacDanceLivesSaved: Int = 0,
+  // Banishment / backdraft (11/28/26)
+  val banishment: Int = 0,
+  val backdraftDamage: Long = 0L,
+  val mistRetributionCasts: Int = 0,
+  val mistRetributionSeconds: Long = 0L,
+  val enervated: Int = 0,
+  val enervatedGale: Int = 0,
+  val enervatedLightning: Int = 0
 ) {
   companion object {
     fun fromPlayerCard(card: PlayerCard) = SessionTotals(
@@ -271,7 +286,14 @@ data class SessionTotals(
         stillnessLeastAffected = card.sessionStillnessLeastAffectedEnemies,
         damageTowardsKillsMD = card.sessionDamageTowardsKillsMD,
         damageTowardsKillsKB = card.sessionDamageTowardsKillsKB,
-        sacDanceLivesSaved = card.sessionSacDanceLivesSaved
+        sacDanceLivesSaved = card.sessionSacDanceLivesSaved,
+        banishment = card.sessionBanishmentTotal,
+        backdraftDamage = card.sessionBackdraftDamage,
+        mistRetributionCasts = card.sessionMistRetributionCasts,
+        mistRetributionSeconds = card.sessionMistRetributionMs / 1000L,
+        enervated = card.sessionEnervatedTotal,
+        enervatedGale = card.sessionEnervatedGaleTotal,
+        enervatedLightning = card.sessionEnervatedLightningTotal
        )
 
     fun fromEntity(entity: PlayerSessionTotalsEntity) = SessionTotals(
@@ -354,7 +376,14 @@ data class SessionTotals(
         stillnessLeastAffected = entity.totalStillnessLeastAffectedEnemies,
         damageTowardsKillsMD = entity.totalDamageTowardsKillsMD,
         damageTowardsKillsKB = entity.totalDamageTowardsKillsKB,
-        sacDanceLivesSaved = entity.totalSacDanceLivesSaved
+        sacDanceLivesSaved = entity.totalSacDanceLivesSaved,
+        banishment = entity.totalBanishment,
+        backdraftDamage = entity.totalBackdraftDamage,
+        mistRetributionCasts = entity.totalMistRetributionCasts,
+        mistRetributionSeconds = entity.totalMistRetributionMs / 1000L,
+        enervated = entity.totalEnervated,
+        enervatedGale = entity.totalEnervatedGale,
+        enervatedLightning = entity.totalEnervatedLightning
     )
 
     fun fromCache(cache: PlayerCacheEntity) = SessionTotals(
@@ -437,7 +466,14 @@ data class SessionTotals(
       stillnessLeastAffected = cache.lifetimeStillness.lifetimeStillnessLeastAffectedEnemies,
       damageTowardsKillsMD = cache.lifetimeCombat.lifetimeDamageTowardsKillsMD,
       damageTowardsKillsKB = cache.lifetimeCombat.lifetimeDamageTowardsKillsKB,
-      sacDanceLivesSaved = cache.lifetimeStillness.lifetimeSacDanceLivesSaved
+      sacDanceLivesSaved = cache.lifetimeStillness.lifetimeSacDanceLivesSaved,
+      banishment = cache.lifetimeCombat.lifetimeTotalBanishment.toInt(),
+      backdraftDamage = cache.lifetimeCombat.lifetimeTotalBackdraftDamage,
+      mistRetributionCasts = cache.lifetimeCombat.lifetimeTotalMistRetributionCasts.toInt(),
+      mistRetributionSeconds = cache.lifetimeCombat.lifetimeTotalMistRetributionMs / 1000L,
+      enervated = cache.lifetimeCombat.lifetimeTotalEnervated.toInt(),
+      enervatedGale = cache.lifetimeCombat.lifetimeTotalEnervatedGale.toInt(),
+      enervatedLightning = cache.lifetimeCombat.lifetimeTotalEnervatedLightning.toInt()
     )
   }
 }
@@ -489,6 +525,7 @@ private fun getStatSections(totals: SessionTotals): List<Pair<String, List<Tripl
       Triple(Res.string.player_card_stat_kills_killing_blow, totals.killsKB.toLong(), RFColors.killsHaranyaGreen),
       Triple(Res.string.player_card_stat_total_damage_taken, totals.damageTaken.toLong(), RFColors.killsRed),
       Triple(Res.string.player_card_stat_total_heals_received, totals.healsReceived.toLong(), RFColors.healsGreen),
+      Triple(Res.string.player_card_stat_backdraft, totals.backdraftDamage, RFColors.backdraftOrange),
       Triple(Res.string.player_card_stat_glider, totals.glider.toLong(), RFColors.gliderBlue),
       Triple(Res.string.player_card_stat_items, totals.items.toLong(), RFColors.itemSkillYellow),
       Triple(Res.string.player_card_stat_potions, totals.potions.toLong(), RFColors.potionTeal)
@@ -525,7 +562,8 @@ private fun getStatSections(totals: SessionTotals): List<Pair<String, List<Tripl
       Triple(Res.string.player_card_stat_petrification, totals.petrification.toLong(), RFColors.petrificationGray),
       Triple(Res.string.player_card_stat_absorb_lifeforce, totals.absorbLifeforce.toLong(), RFColors.absorbLifeforceMagenta),
       Triple(Res.string.player_card_stat_corrosive_barrage, totals.corrosiveBarrage.toLong(), RFColors.corrosiveBarrageLime),
-      Triple(Res.string.player_card_stat_blinded_by_crows, totals.blindedByCrows.toLong(), RFColors.blindedByCrowsDark)
+      Triple(Res.string.player_card_stat_blinded_by_crows, totals.blindedByCrows.toLong(), RFColors.blindedByCrowsDark),
+      Triple(Res.string.player_card_stat_banishment, totals.banishment.toLong(), RFColors.banishmentPurple)
     ),
     "Songcraft" to listOf(
       Triple(Res.string.player_card_stat_dissonance_quake, totals.dissonanceQuake.toLong(), RFColors.dissonanceQuakeRed),
@@ -542,7 +580,14 @@ private fun getStatSections(totals: SessionTotals): List<Pair<String, List<Tripl
       Triple(Res.string.player_card_stat_protective_wings, totals.protectiveWings.toLong(), RFColors.protectiveWingsGold),
       Triple(Res.string.player_card_stat_courageous_action, totals.courageousAction.toLong(), RFColors.courageousActionBright),
       Triple(Res.string.player_card_stat_mana_barrier, totals.manaBarrier.toLong(), RFColors.manaBarrierBlue),
-      Triple(Res.string.player_card_stat_revive, totals.revive.toLong(), RFColors.reviveGhostWhite)
+      Triple(Res.string.player_card_stat_revive, totals.revive.toLong(), RFColors.reviveGhostWhite),
+      Triple(Res.string.player_card_stat_mist_retribution_casts, totals.mistRetributionCasts.toLong(), RFColors.mistRetributionTeal),
+      Triple(Res.string.player_card_stat_mist_retribution_seconds, totals.mistRetributionSeconds, RFColors.mistRetributionTeal)
+    ),
+    "Enervated" to listOf(
+      Triple(Res.string.player_card_stat_enervated, totals.enervated.toLong(), RFColors.enervatedPurple),
+      Triple(Res.string.player_card_stat_enervated_gale, totals.enervatedGale.toLong(), RFColors.enervatedGaleBlue),
+      Triple(Res.string.player_card_stat_enervated_lightning, totals.enervatedLightning.toLong(), RFColors.enervatedLightningYellow)
     ),
     "Avoidance" to listOf(
       Triple(Res.string.player_card_stat_blocks, totals.blocks.toLong(), RFColors.avoidanceBlockBlue),
@@ -631,6 +676,8 @@ private fun sessionStatEntries(totals: SessionTotals): List<Triple<org.jetbrains
   Triple(Res.string.player_card_stat_absorb_lifeforce, totals.absorbLifeforce.toLong(), RFColors.absorbLifeforceMagenta),
   Triple(Res.string.player_card_stat_corrosive_barrage, totals.corrosiveBarrage.toLong(), RFColors.corrosiveBarrageLime),
   Triple(Res.string.player_card_stat_blinded_by_crows, totals.blindedByCrows.toLong(), RFColors.blindedByCrowsDark),
+  Triple(Res.string.player_card_stat_banishment, totals.banishment.toLong(), RFColors.banishmentPurple),
+  Triple(Res.string.player_card_stat_backdraft, totals.backdraftDamage, RFColors.backdraftOrange),
   Triple(Res.string.player_card_stat_dissonance_quake, totals.dissonanceQuake.toLong(), RFColors.dissonanceQuakeRed),
   Triple(Res.string.player_card_stat_critical_discord_aoe, totals.criticalDiscordAoE.toLong(), RFColors.criticalDiscordAoEPurple),
   Triple(Res.string.player_card_stat_shackle, totals.shackle.toLong(), RFColors.shackleOrange),
@@ -644,6 +691,11 @@ private fun sessionStatEntries(totals: SessionTotals): List<Triple<org.jetbrains
   Triple(Res.string.player_card_stat_courageous_action, totals.courageousAction.toLong(), RFColors.courageousActionBright),
   Triple(Res.string.player_card_stat_mana_barrier, totals.manaBarrier.toLong(), RFColors.manaBarrierBlue),
   Triple(Res.string.player_card_stat_revive, totals.revive.toLong(), RFColors.reviveGhostWhite),
+  Triple(Res.string.player_card_stat_mist_retribution_casts, totals.mistRetributionCasts.toLong(), RFColors.mistRetributionTeal),
+  Triple(Res.string.player_card_stat_mist_retribution_seconds, totals.mistRetributionSeconds, RFColors.mistRetributionTeal),
+  Triple(Res.string.player_card_stat_enervated, totals.enervated.toLong(), RFColors.enervatedPurple),
+  Triple(Res.string.player_card_stat_enervated_gale, totals.enervatedGale.toLong(), RFColors.enervatedGaleBlue),
+  Triple(Res.string.player_card_stat_enervated_lightning, totals.enervatedLightning.toLong(), RFColors.enervatedLightningYellow),
   Triple(Res.string.player_card_stat_blocks, totals.blocks.toLong(), RFColors.avoidanceBlockBlue),
   Triple(Res.string.player_card_stat_damage_blocked, totals.blockMitigated, RFColors.avoidanceBlockBlue),
   Triple(Res.string.player_card_stat_parries, totals.parries.toLong(), RFColors.avoidanceParryAmber),

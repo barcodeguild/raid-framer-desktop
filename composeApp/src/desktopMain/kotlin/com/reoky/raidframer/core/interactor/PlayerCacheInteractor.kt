@@ -236,6 +236,7 @@ object PlayerCacheInteractor : Interactor() {
   // (even with ConcurrentHashMap/MutableStateMap) can be risky with heavy logic,
   // and we want to perform calculations without holding a lock. Ok friends!?
   override suspend fun interact() {
+    flushActiveBuffDurations(System.currentTimeMillis())
     val snapshot = cards.values.toList()
     val now = System.currentTimeMillis()
     if (snapshot.isNotEmpty() && now - lastMemoryCensusAt >= 300_000L) {
@@ -733,12 +734,32 @@ object PlayerCacheInteractor : Interactor() {
     createOrUpdatePetCard(petName = petName, owner = owner, petType = petType)
   }
 
+  /**
+   * Claims elapsed time for active timed buffs (currently Mist Retribution) so rankings update
+   * during the buff, not only when an end event happens to arrive.
+   */
+  private suspend fun flushActiveBuffDurations(now: Long) {
+    mutex.withLock {
+      cards.keys.toList().forEach { name ->
+        val card = cards[name] ?: return@forEach
+        if (card.mistRetributionActiveSince > 0L) {
+          cards[name] = card.accumulateMistRetributionDuration(now)
+        }
+      }
+    }
+  }
+
+  private fun flushActiveBuffDurationsSync() {
+    runBlocking { flushActiveBuffDurations(System.currentTimeMillis()) }
+  }
+
   fun startNewSession(sessionType: String, allowPvE: Boolean) {
     // Capture snapshot synchronously so the archive step sees the in-memory session totals
     // that exist *before* we clear `cards` below. Reading `RFConfig.state.value` is a direct
     // StateFlow read (no suspend), and `cards.values.toList()` is a snapshot copy.
     val previousConfig = RFConfig.state.value
     val previousSessionStart = previousConfig.lastSessionStart
+    if (previousSessionStart > 0L) flushActiveBuffDurationsSync()
     val snapshot = if (previousSessionStart > 0L) cards.values.toList() else emptyList()
 
     scope.launch {
@@ -792,9 +813,9 @@ object PlayerCacheInteractor : Interactor() {
     // Snapshot the in-memory session totals so they survive a hard close of the app later.
     val currentConfig = RFConfig.state.value
     val previousSessionStart = currentConfig.lastSessionStart
-    val snapshot = if (previousSessionStart > 0L) cards.values.toList() else emptyList()
-
     CombatLogInteractor.stopRecording()
+    if (previousSessionStart > 0L) flushActiveBuffDurationsSync()
+    val snapshot = if (previousSessionStart > 0L) cards.values.toList() else emptyList()
 
     if (snapshot.isNotEmpty()) {
       archiveJob = archiveSessionSnapshot(
@@ -957,6 +978,13 @@ object PlayerCacheInteractor : Interactor() {
           totalDissonanceNonAoE = card.sessionDissonanceNonAoETotal,
           totalCriticalDiscordNonAoE = card.sessionCriticalDiscordNonAoETotal,
           totalBattleHymn = card.sessionBattleHymnTotal,
+          totalBanishment = card.sessionBanishmentTotal,
+          totalBackdraftDamage = card.sessionBackdraftDamage,
+          totalMistRetributionCasts = card.sessionMistRetributionCasts,
+          totalMistRetributionMs = card.sessionMistRetributionMs,
+          totalEnervated = card.sessionEnervatedTotal,
+          totalEnervatedGale = card.sessionEnervatedGaleTotal,
+          totalEnervatedLightning = card.sessionEnervatedLightningTotal,
           totalStillnessCleanses = card.sessionStillnessCleanses,
           totalStillnessDispels = card.sessionStillnessDispels,
           totalStillnessCharmsCleansed = card.sessionStillnessCharmsCleansed,
@@ -1075,6 +1103,13 @@ object PlayerCacheInteractor : Interactor() {
         || card.sessionDissonanceNonAoETotal != 0
         || card.sessionCriticalDiscordNonAoETotal != 0
         || card.sessionBattleHymnTotal != 0
+        || card.sessionBanishmentTotal != 0
+        || card.sessionBackdraftDamage != 0L
+        || card.sessionMistRetributionCasts != 0
+        || card.sessionMistRetributionMs != 0L
+        || card.sessionEnervatedTotal != 0
+        || card.sessionEnervatedGaleTotal != 0
+        || card.sessionEnervatedLightningTotal != 0
         || card.sessionStillnessCleanses != 0
         || card.sessionStillnessDispels != 0
         || card.sessionStillnessCharmsCleansed != 0
@@ -1187,6 +1222,13 @@ object PlayerCacheInteractor : Interactor() {
       totalDissonanceNonAoE = sessions.sumOf { it.totalDissonanceNonAoE },
       totalCriticalDiscordNonAoE = sessions.sumOf { it.totalCriticalDiscordNonAoE },
       totalBattleHymn = sessions.sumOf { it.totalBattleHymn },
+      totalBanishment = sessions.sumOf { it.totalBanishment },
+      totalBackdraftDamage = sessions.sumOf { it.totalBackdraftDamage },
+      totalMistRetributionCasts = sessions.sumOf { it.totalMistRetributionCasts },
+      totalMistRetributionMs = sessions.sumOf { it.totalMistRetributionMs },
+      totalEnervated = sessions.sumOf { it.totalEnervated },
+      totalEnervatedGale = sessions.sumOf { it.totalEnervatedGale },
+      totalEnervatedLightning = sessions.sumOf { it.totalEnervatedLightning },
       // Stillness session totals
       totalStillnessCleanses = sessions.sumOf { it.totalStillnessCleanses },
       totalStillnessDispels = sessions.sumOf { it.totalStillnessDispels },
@@ -2132,6 +2174,69 @@ object PlayerCacheInteractor : Interactor() {
       .stateIn(scope, SharingStarted.WhileSubscribed(5000), cards[name])
   }
 
+  data class SkillFactionTotals(
+    val spell: String,
+    val haranya: Long,
+    val nuia: Long,
+    val pirate: Long,
+    val playerCount: Int = 0
+  )
+
+  enum class SkillBreakdownMetric { DAMAGE, HEALS, CC }
+
+  val skillBreakdownPlayers: StateFlow<List<PlayerCard>> = cardSnapshots
+    .map { cards ->
+      cards.filter { it.isRealPlayer && (it.sessionDamageTotal > 0 || it.sessionHealTotal > 0 || it.sessionCCTotal > 0) }
+        .sortedByDescending { it.pvpPerformancePoints() }
+        .take(100)
+    }
+    .distinctUntilChanged()
+    .stateIn(scope, SharingStarted.Eagerly, emptyList())
+
+  /** Aggregate spell totals only when the faction breakdown view is requested. */
+  suspend fun getSkillFactionTotals(metric: SkillBreakdownMetric): List<SkillFactionTotals> {
+    val playerSnapshot = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+      cards.values.asSequence()
+        .filter { it.isRealPlayer }
+        .map { card ->
+          Pair(
+            Faction.fromString(card.lastKnownFaction),
+            when (metric) {
+              SkillBreakdownMetric.DAMAGE -> card.sessionSpellDamageMap.toMap()
+              SkillBreakdownMetric.HEALS -> card.sessionSpellHealMap.toMap()
+              SkillBreakdownMetric.CC -> card.sessionSpellCCMap.mapValues { it.value.toLong() }
+            }
+          )
+        }
+        .toList()
+    }
+    return kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+      val mapsByFaction = mutableMapOf(
+        Faction.HARANYA to mutableMapOf<String, Long>(),
+        Faction.NUIA to mutableMapOf<String, Long>(),
+        Faction.PIRATE to mutableMapOf<String, Long>()
+      )
+      val playerCounts = mutableMapOf<String, Int>()
+      playerSnapshot.forEach { (faction, spellMap) ->
+        val destination = mapsByFaction[faction] ?: return@forEach
+        spellMap.forEach { (spell, value) ->
+          destination[spell] = (destination[spell] ?: 0L) + value
+          if (value > 0) playerCounts[spell] = (playerCounts[spell] ?: 0) + 1
+        }
+      }
+      val allSpells = mapsByFaction.values.flatMap { it.keys }.toSet()
+      allSpells.map { spell ->
+        SkillFactionTotals(
+          spell = spell,
+          haranya = mapsByFaction[Faction.HARANYA]?.get(spell) ?: 0L,
+          nuia = mapsByFaction[Faction.NUIA]?.get(spell) ?: 0L,
+          pirate = mapsByFaction[Faction.PIRATE]?.get(spell) ?: 0L,
+          playerCount = playerCounts[spell] ?: 0
+        )
+      }.sortedWith(compareByDescending<SkillFactionTotals> { it.playerCount }.thenByDescending { it.haranya + it.nuia + it.pirate })
+    }
+  }
+
   var topDamage: StateFlow<List<PlayerCard>> = cardSnapshots
     .map { cards ->
       cards.filter { it.isRealPlayer && it.sessionDamageTotal > 0 }.sortedByDescending { it.sessionDamageTotal }
@@ -2253,6 +2358,61 @@ object PlayerCacheInteractor : Interactor() {
   val topBattleHymn: StateFlow<List<PlayerCard>> = cardSnapshots
     .map { cards ->
       cards.filter { it.isRealPlayer && it.sessionBattleHymnTotal > 0 }.sortedByDescending { it.sessionBattleHymnTotal }
+        .take(100)
+    }
+    .distinctUntilChanged()
+    .stateIn(scope, SharingStarted.Eagerly, emptyList())
+
+  // Banishment / backdraft tracking (11/28/26)
+  val topBanishment: StateFlow<List<PlayerCard>> = cardSnapshots
+    .map { cards ->
+      cards.filter { it.isRealPlayer && it.sessionBanishmentTotal > 0 }
+        .sortedByDescending { it.sessionBanishmentTotal }
+        .take(100)
+    }
+    .distinctUntilChanged()
+    .stateIn(scope, SharingStarted.Eagerly, emptyList())
+  val topBackdraft: StateFlow<List<PlayerCard>> = cardSnapshots
+    .map { cards ->
+      cards.filter { it.isRealPlayer && it.sessionBackdraftDamage > 0L }
+        .sortedByDescending { it.sessionBackdraftDamage }
+        .take(100)
+    }
+    .distinctUntilChanged()
+    .stateIn(scope, SharingStarted.Eagerly, emptyList())
+
+  val topMistRetribution: StateFlow<List<PlayerCard>> = cardSnapshots
+    .map { cards ->
+      cards.filter { it.isRealPlayer && (it.sessionMistRetributionCasts > 0 || it.sessionMistRetributionMs > 0L) }
+        .sortedWith(
+          compareByDescending<PlayerCard> { it.sessionMistRetributionMs }
+            .thenByDescending { it.sessionMistRetributionCasts }
+        )
+        .take(100)
+    }
+    .distinctUntilChanged()
+    .stateIn(scope, SharingStarted.Eagerly, emptyList())
+
+  val topEnervated: StateFlow<List<PlayerCard>> = cardSnapshots
+    .map { cards ->
+      cards.filter { it.isRealPlayer && it.sessionEnervatedTotal > 0 }
+        .sortedByDescending { it.sessionEnervatedTotal }
+        .take(100)
+    }
+    .distinctUntilChanged()
+    .stateIn(scope, SharingStarted.Eagerly, emptyList())
+  val topEnervatedGale: StateFlow<List<PlayerCard>> = cardSnapshots
+    .map { cards ->
+      cards.filter { it.isRealPlayer && it.sessionEnervatedGaleTotal > 0 }
+        .sortedByDescending { it.sessionEnervatedGaleTotal }
+        .take(100)
+    }
+    .distinctUntilChanged()
+    .stateIn(scope, SharingStarted.Eagerly, emptyList())
+  val topEnervatedLightning: StateFlow<List<PlayerCard>> = cardSnapshots
+    .map { cards ->
+      cards.filter { it.isRealPlayer && it.sessionEnervatedLightningTotal > 0 }
+        .sortedByDescending { it.sessionEnervatedLightningTotal }
         .take(100)
     }
     .distinctUntilChanged()
@@ -3395,6 +3555,12 @@ object PlayerCacheInteractor : Interactor() {
       CombatRankingCategory.DISSONANCE_NON_AOE -> topDissonanceNonAoE
       CombatRankingCategory.CRITICAL_DISCORD_NON_AOE -> topCriticalDiscordNonAoE
       CombatRankingCategory.BATTLE_HYMN -> topBattleHymn
+      CombatRankingCategory.BANISHMENT -> topBanishment
+      CombatRankingCategory.BACKDRAFT -> topBackdraft
+      CombatRankingCategory.MIST_RETRIBUTION -> topMistRetribution
+      CombatRankingCategory.ENERVATED -> topEnervated
+      CombatRankingCategory.ENERVATED_GALE -> topEnervatedGale
+      CombatRankingCategory.ENERVATED_LIGHTNING -> topEnervatedLightning
     }
   }
 

@@ -95,27 +95,40 @@ fun renderDebuffThumbnailGrid(thumbnails: List<String>) {
  * We use this for the skill-tree icons.
  * Migrated to compile-time safe lookup via SkillTreeType
  */
-@Composable
-fun skillTreeIconPainterFor(tree: SkillTreeType?): Painter {
-  val resource = when (tree) {
-    SkillTreeType.ARCHERY -> Res.drawable.archery
-    SkillTreeType.AURAMANCY -> Res.drawable.auramancy
-    SkillTreeType.BATTLERAGE -> Res.drawable.battlerage
-    SkillTreeType.DEFENSE -> Res.drawable.defense
-    SkillTreeType.OCCULTISM -> Res.drawable.occultism
-    SkillTreeType.SHADOWPLAY -> Res.drawable.shadowplay
-    SkillTreeType.SONGCRAFT -> Res.drawable.songcraft
-    SkillTreeType.SORCERY -> Res.drawable.sorcery
-    SkillTreeType.VITALISM -> Res.drawable.vitalism
-    SkillTreeType.WITCHCRAFT -> Res.drawable.witchcraft
-    SkillTreeType.MALEDICTION -> Res.drawable.malediction
-    SkillTreeType.SWIFTBLADE -> Res.drawable.swiftblade
-    SkillTreeType.GUNSLINGER -> Res.drawable.gunslinger
-    SkillTreeType.SPELLDANCE -> Res.drawable.spelldance
-    else -> Res.drawable.unknown
+data class SkillTreeIconAsset(val drawable: DrawableResource, val resourcePath: String)
+
+private data class SkillTreeIconVariants(
+  val name: String,
+  val small: DrawableResource,
+  val large: DrawableResource
+)
+
+fun skillTreeIconAsset(tree: SkillTreeType?, large: Boolean = false): SkillTreeIconAsset {
+  val variants = when (tree) {
+    SkillTreeType.ARCHERY -> SkillTreeIconVariants("archery", Res.drawable.archery_small, Res.drawable.archery_large)
+    SkillTreeType.AURAMANCY -> SkillTreeIconVariants("auramancy", Res.drawable.auramancy_small, Res.drawable.auramancy_large)
+    SkillTreeType.BATTLERAGE -> SkillTreeIconVariants("battlerage", Res.drawable.battlerage_small, Res.drawable.battlerage_large)
+    SkillTreeType.DEFENSE -> SkillTreeIconVariants("defense", Res.drawable.defense_small, Res.drawable.defense_large)
+    SkillTreeType.OCCULTISM -> SkillTreeIconVariants("occultism", Res.drawable.occultism_small, Res.drawable.occultism_large)
+    SkillTreeType.SHADOWPLAY -> SkillTreeIconVariants("shadowplay", Res.drawable.shadowplay_small, Res.drawable.shadowplay_large)
+    SkillTreeType.SONGCRAFT -> SkillTreeIconVariants("songcraft", Res.drawable.songcraft_small, Res.drawable.songcraft_large)
+    SkillTreeType.SORCERY -> SkillTreeIconVariants("sorcery", Res.drawable.sorcery_small, Res.drawable.sorcery_large)
+    SkillTreeType.VITALISM -> SkillTreeIconVariants("vitalism", Res.drawable.vitalism_small, Res.drawable.vitalism_large)
+    SkillTreeType.WITCHCRAFT -> SkillTreeIconVariants("witchcraft", Res.drawable.witchcraft_small, Res.drawable.witchcraft_large)
+    SkillTreeType.MALEDICTION -> SkillTreeIconVariants("malediction", Res.drawable.malediction_small, Res.drawable.malediction_large)
+    SkillTreeType.SWIFTBLADE -> SkillTreeIconVariants("swiftblade", Res.drawable.swiftblade_small, Res.drawable.swiftblade_large)
+    SkillTreeType.GUNSLINGER -> SkillTreeIconVariants("gunslinger", Res.drawable.gunslinger_small, Res.drawable.gunslinger_large)
+    SkillTreeType.SPELLDANCE -> SkillTreeIconVariants("spelldance", Res.drawable.spelldance_small, Res.drawable.spelldance_large)
+    else -> SkillTreeIconVariants("unknown", Res.drawable.unknown_small, Res.drawable.unknown_large)
   }
-  return painterResource(resource)
+  val variant = if (large) "large" else "small"
+  val drawable = if (large) variants.large else variants.small
+  return SkillTreeIconAsset(drawable, "drawable/${variants.name}_$variant.svg")
 }
+
+@Composable
+fun skillTreeIconPainterFor(tree: SkillTreeType?, large: Boolean = false): Painter =
+  painterResource(skillTreeIconAsset(tree, large).drawable)
 
 /*
  * Function to get pet thumbnails based on pet type.
@@ -187,7 +200,7 @@ fun getPetIcon(petType: String): Painter {
     "Moloch" -> Res.drawable.moloch
 
 
-    else -> Res.drawable.unknown
+    else -> Res.drawable.unknown_large
   }
   return painterResource(resource)
 }

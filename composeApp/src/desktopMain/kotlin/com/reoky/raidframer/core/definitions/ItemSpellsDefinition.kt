@@ -72,7 +72,6 @@ import raid_framer_desktop.composeapp.generated.resources.snake_scepter
 import raid_framer_desktop.composeapp.generated.resources.snake_shield
 import raid_framer_desktop.composeapp.generated.resources.snake_sword
 import raid_framer_desktop.composeapp.generated.resources.soul_neck
-import raid_framer_desktop.composeapp.generated.resources.unknown
 
 /**
  * Special overloaded enum to identify when a utility skill/item is used by players. We're talking about items like kraken scepter, lib shield, etc that can

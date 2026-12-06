@@ -133,6 +133,9 @@ data class PlayerCard(
   val sessionSpellDamageMap: Map<String, Long> = mapOf(), // spell name -> total damage dealt this session (never capped, used for accurate spell breakdown)
   val sessionSpellHealMap: Map<String, Long> = mapOf(), // spell name -> total healing done this session
   val sessionSpellCCMap: Map<String, Int> = mapOf(), // debuff name -> count of CC applied this session
+  val sessionActivityStartTimestamp: Long = 0L,
+  val sessionActivityEndTimestamp: Long = 0L,
+  val sessionActivityByMinute: Map<Long, Long> = mapOf(),
   val sessionDamageTotal: Long = 0L,
   val sessionHealTotal: Long = 0L,
   val sessionCCTotal: Int = 0, // only crowd control effects (Snare, Stun, Silence, Trip, etc)
@@ -192,6 +195,18 @@ data class PlayerCard(
   val sessionDissonanceNonAoETotal: Int = 0,
   val sessionCriticalDiscordNonAoETotal: Int = 0,
   val sessionBattleHymnTotal: Int = 0,
+  // Banishment / shackle / backdraft (11/28/26)
+  val sessionBanishmentTotal: Int = 0,
+  val sessionBackdraftDamage: Long = 0L,
+  // Mist Retribution buff duration + casts (11/28/26)
+  val sessionMistRetributionCasts: Int = 0,
+  val sessionMistRetributionMs: Long = 0L,
+  val mistRetributionActiveSince: Long = 0L,
+  val mistRetributionActiveClaimedMs: Long = 0L,
+  // Enervated variants (11/28/26)
+  val sessionEnervatedTotal: Int = 0,
+  val sessionEnervatedGaleTotal: Int = 0,
+  val sessionEnervatedLightningTotal: Int = 0,
   // Stillness tracking (11/03/26) — cleanses, dispels, charms, and affected enemy counts
   val sessionStillnessCleanses: Int = 0,
   val sessionStillnessDispels: Int = 0,

@@ -1,5 +1,10 @@
 package com.reoky.raidframer.core.definitions
 
+val backdraftSpellNames = listOf("Backdraft", "爆炸射击", "폭발 사격")
+
+fun isBackdraftSpell(spell: String): Boolean =
+  backdraftSpellNames.any { it.equals(spell.trim(), ignoreCase = true) }
+
 object GunslingerDefinition : SkillTreeDefinition {
   override val gameId = 13
   override val tree = SkillTreeType.GUNSLINGER

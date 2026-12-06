@@ -54,7 +54,7 @@
     <string name="settings_title">Raid Framer Desktop Einstellungen</string>
     <string name="settings_export_background_title">Export-Hintergrund</string>
     <string name="settings_export_background_description">Wählen Sie den Hintergrund für PNG-Ranglistenexporte.</string>
-    <string name="settings_export_background_note">PNG-Bilder müssen mindestens 2000 x 2000 Pixel groß sein. Größere Bilder werden empfohlen, da Ranglisten breit und sehr hoch sind.</string>
+    <string name="settings_export_background_note">Muss mindestens 2000 x 2000 px groß sein. Größer ist besser — Ranglisten sind breit und hoch.</string>
     <string name="settings_export_background_color">Einfarbig</string>
     <string name="settings_export_background_dimness">Hintergrundabdunklung</string>
     <string name="settings_export_background_reoky">Reoky</string>
@@ -69,16 +69,16 @@
     <string name="settings_export_background_picker_filter">PNG-Bilder (*.png)</string>
     <string name="settings_export_background_invalid_file">Die ausgewählte Datei konnte nicht als PNG gelesen werden.</string>
     <string name="settings_export_background_resolution_error">PNG-Hintergründe müssen mindestens 2000 x 2000 Pixel groß sein.</string>
-    <string name="settings_data_sourcing_title">Datenquelle</string>
-    <string name="settings_data_sourcing_description">Bitte bestätigen Sie, dass Sie unten das richtige ArcheRage-Dokumentenverzeichnis sehen. Ihr Spiel-Dokumentenverzeichnis wurde automatisch erkannt. Wenn Sie nicht das richtige Verzeichnis sehen oder der Text unten rot ist, sollten Sie einen Fehler melden.</string>
+    <string name="settings_data_sourcing_title">Spieldaten</string>
+    <string name="settings_data_sourcing_description">Ihr ArcheRage-Dokumentenordner, automatisch erkannt. Wenn er falsch aussieht oder der Pfad unten rot ist, melden Sie bitte einen Fehler.</string>
     <string name="settings_toggle_pvp_damage">Nur PvP-Schaden anzeigen</string>
     <string name="settings_toggle_show_mini_graph">Mini-DPS/HEALS/CC-Diagramm-Overlay aktivieren</string>
     <string name="settings_lua_options_title">Lua-Optionen</string>
     <string name="settings_uninstall_title">Raid Framer deinstallieren</string>
     <string name="settings_name_placeholder">Spielcharakter auswählen</string>
-    <string name="settings_uninstall_description">Das Deinstallieren über dieses Menü entfernt das Lua-Addon sauber aus dem Spielordner, schließt die App und löst den regulären Deinstallationsprozess aus. Wenn Sie den Installer abbrechen, ermöglicht das erneute Öffnen von Raid Framer die automatische Neuinstallation der Lua-Komponente.</string>
+    <string name="settings_uninstall_description">Entfernt das Lua-Addon aus Ihrem Spielfordner, schließt die App und startet den normalen Deinstaller.</string>
     <string name="settings_arche_rage_directory_label">ArcheRage-Dokumentenverzeichnis:</string>
-    <string name="settings_specify_directory_hint">Bitte Verzeichnis angeben (Es ist der Ordner, der eine system.cfg-Datei enthält!)</string>
+    <string name="settings_specify_directory_hint">Kein Ordner festgelegt — wählen Sie den Ordner, der system.cfg enthält</string>
     <string name="settings_lua_companion_options">Lua-Begleiter-Optionen</string>
     <string name="settings_your_current_character">Ihr aktueller Charakter</string>
     <string name="settings_character_note">Wechseln Sie im Spiel den Charakter, um diesen Wert automatisch zu aktualisieren.</string>
@@ -88,27 +88,31 @@
 **ABER**
 
 Sie sollten immer noch die Deinstallation der Hauptanwendung abschließen, indem Sie "Raid Framer" über die Windows-Systemsteuerung deinstallieren. (das ist diese App) Wenn Sie nicht deinstallieren und sich entscheiden, die App erneut zu öffnen, wird das Lua-Addon wieder in Ihren Spielordner kopiert, damit das Addon weiterhin funktioniert. (auf Ihren Wunsch) Danke! Wird jetzt beendet!</string>
-    <string name="settings_mini_graph_description">DPS/HEALS/CC-Mini-Diagramm aktivieren. Zeigt Leistung über die Zeit.</string>
+    <string name="settings_mini_graph_description">DPS/HEALS/CC-Minidiagramm</string>
     <string name="settings_show_heals_column">Heilungsspalte anzeigen</string>
     <string name="settings_show_cc_column">CC-Spalte anzeigen</string>
     <string name="settings_show_damage_column">Schadensspalte anzeigen</string>
     <string name="settings_combat_custom_categories_title">Benutzerdefinierte Kategorien</string>
-    <string name="settings_combat_custom_categories_description">Wählen Sie bis zu drei zusätzliche Kategorien, die als Spalten im Kampf-Overlay angezeigt werden. Diese erscheinen neben Schaden, Heilung und CC.</string>
+    <string name="settings_combat_custom_categories_description">Bis zu drei zusätzliche Spalten, angezeigt neben Schaden, Heilung und CC.</string>
     <string name="settings_combat_custom_category_1">Benutzerdefinierte Kategorie 1</string>
     <string name="settings_combat_custom_category_2">Benutzerdefinierte Kategorie 2</string>
     <string name="settings_combat_custom_category_3">Benutzerdefinierte Kategorie 3</string>
     <string name="general_none">Keine</string>
     <string name="player_card_stat_songs">Lieder</string>
     <string name="settings_combat_overlay_title">Kampf-Overlay</string>
+    <string name="settings_combat_overlay_description">Spalten, Steuerungen und zusätzliche Kategorien für das Combat-Overlay.</string>
     <string name="player_card_stat_coherence_render">Kohärenz (Render &lt;120m)</string>
     <string name="player_card_stat_coherence_raid">Kohärenz (Raid &lt;60m)</string>
     <string name="player_card_stat_coherence_clump">Kohärenz (Clump &lt;15m)</string>
     <string name="settings_combat_fade_controls">Symbolsteuerungen automatisch ausblenden, wenn der Cursor das Overlay verlässt.</string>
     <string name="settings_combat_show_spec_icons">Fertigkeitsbaum-Symbole in Spielerzeilen anzeigen</string>
-    <string name="settings_item_use_overlay">Gegenstandsverwendungs-Overlay aktivieren. Zeigt letzte Gegenstandsverwendungen im Kill-Feed-Stil. [EXPERIMENTELL / PROTOTYP]</string>
+    <string name="settings_item_use_overlay">Item-Use-Overlay</string>
+    <string name="settings_item_use_overlay_hint">Letzte Item-Nutzungen im Killfeed-Stil. Experimentell.</string>
     <string name="settings_split_chat">OSRS-artiges Split-Chat-Fenster-Overlay aktivieren. (Demnächst)</string>
-    <string name="settings_tabbed_detection">Spiel-Overlays automatisch ausblenden, während aus dem Spiel herausgetabbt. Gilt nicht für Tooltips (die mit Titelleiste).</string>
-    <string name="settings_combat_overlay_tooltip">Kampf-Overlay stattdessen als Multi-Monitor-Tooltip statt als Spiel-Overlay darstellen. (Als verschiebbarer, stets sichtbarer Tooltip mit Titelleiste angezeigt.)</string>
+    <string name="settings_tabbed_detection">Overlays ausblenden, wenn das Spiel nicht im Fokus ist</string>
+    <string name="settings_tabbed_detection_hint">Tooltips mit Titelleiste bleiben sichtbar.</string>
+    <string name="settings_combat_overlay_tooltip">Combat-Overlay als Tooltip</string>
+    <string name="settings_combat_overlay_tooltip_hint">Ein verschiebbarer, immer sichtbarer Tooltip statt eines Spiel-Overlays.</string>
     <string name="settings_allow_pve_damage">PvE-Schaden zu DPS/Kill-Zählern zählen lassen. (Nützlich für Einzelspieler, die ihre Schadensausgabe gegen PvE-Ziele sehen möchten)</string>
     <string name="settings_game_schedule_hotkey">[TAB HALTEN] aktivieren, um die offizielle In-Game-Eventplan-Website als Overlay anzuzeigen. (Demnächst)</string>
     <string name="settings_use_sadly">Ich würde lieber Sadly.io für In-Game-Eventplandaten verwenden. (Demnächst)</string>
@@ -122,16 +126,16 @@ Die App wird das In-Game-Addon benachrichtigen, sich vor dem Entfernen der Datei
     <string name="settings_uninstall_button">Lua-Addon &amp; App deinstallieren</string>
     <string name="settings_player_remappings_button">Spieler-Neuzuordnungen, PvP-Duelle &amp; Filter</string>
     <string name="settings_uninstall_done_title">Deinstallation abgeschlossen</string>
-    <string name="settings_character_description">Ihr Charakter und Ihre Fraktion werden automatisch bestimmt, wenn Sie den Charakter wechseln. Raid Framer verwendet diese Information, um freundliche und feindliche Charaktere im Laufe der Zeit abzuleiten.</string>
+    <string name="settings_character_description">Wird beim Charakterwechsel automatisch erkannt. Dient zur Unterscheidung von Freunden und Feinden.</string>
     <string name="settings_character_title">Aktueller Charakter</string>
     <string name="settings_general_opacity_slider">Overlay-Deckkraft</string>
     <string name="settings_general_tint_slider">Overlay-Farbe</string>
-    <string name="settings_general_title">Allgemeine Einstellungen</string>
-    <string name="settings_general_description">Zusätzliche Overlay-Funktionen und Parseroptionen umschalten.</string>
-    <string name="settings_general_overlay_title">Allgemeine Overlay-Einstellungen</string>
-    <string name="settings_general_overlay_description">Manche Freunde möchten vielleicht die Transparenz und Farbe ihrer Overlays anpassen.</string>
+    <string name="settings_general_title">Overlays</string>
+    <string name="settings_general_description">Overlay-Funktionen ein- oder ausschalten.</string>
+    <string name="settings_general_overlay_title">Overlay-Darstellung</string>
+    <string name="settings_general_overlay_description">Transparenz und Farbe der Overlays anpassen.</string>
     <string name="settings_language_label">Sprache</string>
-    <string name="settings_language_restart_notice">Hinweis: Starte die App neu, damit die Sprachänderungen vollständig wirksam werden.</string>
+    <string name="settings_language_restart_notice">Starten Sie die App neu, um die Änderung zu übernehmen.</string>
 
     <!-- Recording Session Panel (shown when a session is active in Settings) -->
     <string name="settings_recording_session_title">Aufnahmesitzung</string>
@@ -145,11 +149,12 @@ Die App wird das In-Game-Addon benachrichtigen, sich vor dem Entfernen der Datei
     <string name="settings_crash_recovery_message">Eine vorherige Aufnahmesitzung wurde unterbrochen und verworfen.</string>
 
     <!-- Recovery (Settings entry point, shown at the bottom next to Uninstall) -->
-    <string name="settings_recovery_description">Die App funktioniert normal. Wenn Sie die Statistiken über die gesamte Spielzeit zurücksetzen und neu beginnen möchten, können Sie die interne Datenbank im Wiederherstellungsmodus neu erstellen. Ein Backup der aktuellen Datenbank wird automatisch angelegt.</string>
+    <string name="settings_recovery_description">Setzen Sie die Statistiken über die gesamte Spielzeit zurück und beginnen Sie neu. Die aktuelle Datenbank wird automatisch gesichert.</string>
     <string name="settings_recovery_button">Wiederherstellung</string>
     <string name="settings_recovery_confirm_title">Wiederherstellungsmodus starten?</string>
     <string name="settings_recovery_confirm_text">Raid Framer wird geschlossen und im Wiederherstellungsmodus neu geöffnet, wo die interne Datenbank sicher zurückgesetzt werden kann. Nichts wird gelöscht — ein Backup bleibt erhalten.</string>
     <string name="settings_recovery_confirm_button">Neu starten</string>
+    <string name="settings_maintenance_title">Wartung</string>
 
     <!-- Recovery Mode (standalone window shown when the database cannot be opened) -->
     <string name="recovery_title">Wiederherstellungsmodus</string>
@@ -660,8 +665,8 @@ Die Live-Überwachung ist während der Wiedergabe deaktiviert.</string>
     <string name="settings_export_open_folder">Ordner öffnen</string>
     <string name="settings_export_now">Jetzt exportieren</string>
     <string name="settings_export_include_raw_json">Rohe JSON-Logs exportieren</string>
-    <string name="settings_export_hide_pirate">Piratenspalten ausblenden, wenn keine Piraten unter den Top 50 sind</string>
-    <string name="settings_export_storage_estimate">PNG-Exporte benötigen normalerweise 10-15 MB pro Datei; rohe JSON-Protokolle können 100-250 MB pro Sitzung benötigen.</string>
+    <string name="settings_export_hide_pirate">Piratenspalten ausblenden, wenn keine Piraten in den Top 50 stehen</string>
+    <string name="settings_export_storage_estimate">PNG je ~10-15 MB; rohes JSON ~100-250 MB pro Sitzung.</string>
     <string name="settings_export_directory_not_found">Verzeichnis nicht gefunden</string>
 
     <!-- About / Update Strings -->
@@ -672,12 +677,12 @@ Die Live-Überwachung ist während der Wiedergabe deaktiviert.</string>
     <string name="settings_update_up_to_date">Sie führen die neueste Version aus</string>
     <string name="settings_update_check_failed">Update-Prüfung fehlgeschlagen</string>
     <string name="settings_update_checking">Prüfe...</string>
-    <string name="settings_about_github_note">Prüft github.com auf neue Versionen. Keine Daten werden an einen Server gesendet.</string>
+    <string name="settings_about_github_note">Prüft github.com auf neue Releases. Es wird nichts an andere Stellen gesendet.</string>
     <string name="settings_auto_update_toggle">Beim Start nach Updates suchen</string>
     <string name="settings_update_download_install_button">Herunterladen &amp; installieren</string>
     <string name="settings_update_downloading">Herunterladen… %1$d%%  (%2$s / %3$s)</string>
     <string name="settings_update_verifying">Download-Integrität wird überprüft…</string>
-    <string name="settings_update_installing">Installation… Die App wird geschlossen und neu installiert. Möglicherweise müssen Sie das Spiel danach neu starten.</string>
+    <string name="settings_update_installing">Wird installiert… die App wird geschlossen und neu installiert.</string>
     <string name="settings_update_download_failed">Download fehlgeschlagen: %1$s</string>
     <string name="settings_update_install_complete">Installation abgeschlossen! Sie können die App neu starten.</string>
     <string name="settings_update_cancelled">Download abgebrochen.</string>
@@ -754,7 +759,7 @@ Die Live-Überwachung ist während der Wiedergabe deaktiviert.</string>
 
     <!-- Seed Table Strings -->
     <string name="settings_seed_table_title">Seed-Tabelle</string>
-    <string name="settings_seed_table_description">Exportieren oder importieren Sie eine Seed-Tabelle, um Spielerdaten mit anderen Installationen zu teilen. Dies hilft, Spielerfraktionsstatus, Ausrüstungswerte, Klassen und Gildennamen für verbesserte Genauigkeit vorab zu füllen. Spielernamen werden aus Datenschutzgründen gehasht.</string>
+    <string name="settings_seed_table_description">Teilen Sie Spielerdaten zwischen Installationen: Fraktion, Gear-Score, Klasse und Gilde. Spielernamen werden gehasht.</string>
     <string name="settings_seed_table_none">Keine Seed-Tabelle angewendet.</string>
     <string name="settings_seed_table_applied">Seed-Tabelle: %d Spieler: %s</string>
     <string name="settings_seed_table_export">Exportieren</string>
@@ -1184,7 +1189,7 @@ anwenden? Dies ermöglicht der App, diese Seed-Tabelle als Referenz für Spieler
     <!-- Export Progress -->
     <string name="settings_export_png">Sitzungszusammenfassung als PNG exportieren</string>
     <string name="settings_export_languages_label">PNG-Exportsprachen</string>
-    <string name="settings_export_languages_description">Ihre aktuelle Sprache wird immer exportiert. Wählen Sie weitere Sprachen für zusätzliche PNG-Dateien.</string>
+    <string name="settings_export_languages_description">Ihre aktuelle Sprache wird immer exportiert. Weitere Sprachen erzeugen weitere PNG-Dateien.</string>
     <string name="settings_export_spell_language_notice">Zaubernamen werden immer in der Sprache des Spielclients angezeigt.</string>
     <string name="settings_export_language_current">aktuelle Sprache</string>
     <string name="combat_export_saving_session">Sitzung wird gespeichert %1$d/%2$d</string>
@@ -1196,17 +1201,17 @@ anwenden? Dies ermöglicht der App, diese Seed-Tabelle als Referenz für Spieler
 
     <!-- Performance Settings -->
     <string name="settings_performance_title">Leistung</string>
-    <string name="settings_performance_description">Steuern Sie, welche Funktionen aktiv sind, um die FPS in groß angelegten Schlachten zu verbessern. Das Deaktivieren von Funktionen reduziert die Menge der pro Kampfereignis verarbeiteten Daten.</string>
+    <string name="settings_performance_description">Deaktivieren Sie Funktionen, um die FPS in großen Schlachten zu verbessern.</string>
     <string name="settings_performance_tip_label">Tipp:</string>
-    <string name="settings_performance_tip_text">Sie können den Ereigniserkennungsbereich auch direkt im Spiel über ESC \u2192 Optionen \u2192 Spielinfo anpassen. Die Regler für Kampfinformationen und Entfernung ermöglichen die Filterung nach SELF, PARTY, RAID, GUILD oder ALL und die Anpassung des Erkennungsbereichs (0\u2013100m). Diese Spielinternen Filter beeinflussen die Daten, die in das Addon fließen, und können dem Deaktivieren von Funktionen hier vorzuziehen sein. Diese Einstellungen können nicht aus der App gesteuert werden.</string>
+    <string name="settings_performance_tip_text">Lieber im Spiel filtern? Über ESC \u2192 Optionen \u2192 Spielinfo schränken Sie ein, wer aufgezeichnet wird (SELF, PARTY, RAID, GUILD, ALL) und wie weit (0-100 m). Diese Einstellungen lassen sich nicht in der App ändern.</string>
     <string name="settings_performance_companion_enabled">Lua-Begleiter deaktivieren</string>
-    <string name="settings_performance_companion_enabled_desc">Stoppt die gesamte Ereignisverarbeitung im Lua-Addon. Das Addon bleibt geladen und wird bei erneuter Aktivierung fortgesetzt.</string>
+    <string name="settings_performance_companion_enabled_desc">Stoppt die gesamte Ereignisverarbeitung. Das Addon bleibt geladen und wird beim erneuten Aktivieren fortgesetzt.</string>
     <string name="settings_performance_impact_maximum">Maximal</string>
     <string name="settings_performance_raid_buff_scanning">Raid-Buff-Scannung</string>
-    <string name="settings_performance_raid_buff_scanning_desc">Scannt alle Raid-Mitglieder alle 5 Sekunden auf aktive Buffs, Entfernung und Ausrüstungswert. Erforderlich für Life-Mend-Erkennung und den Raid-Buff-Checker. Wird automatisch deaktiviert, wenn das Raid-Roster-Tracking deaktiviert ist.</string>
+    <string name="settings_performance_raid_buff_scanning_desc">Prüft alle 5 s Raidmitglieder auf Buffs, Entfernung und Gear-Score. Nötig für Life Mend und den Raid-Buff-Checker. Voraussetzung: Raid-Roster-Tracking.</string>
     <string name="settings_performance_impact_heavy">Hoch</string>
     <string name="settings_performance_buff_debuff_tracking">Buffs/Debuffs-Tracking</string>
-    <string name="settings_performance_buff_debuff_tracking_desc">Verfolgt SPELL_AURA_APPLIED- und SPELL_AURA_REMOVED-Ereignisse. Das Deaktivieren begrenzt das Tracking auf Schaden und Heilung.</string>
+    <string name="settings_performance_buff_debuff_tracking_desc">Erfasst Aura-aktiviert- und Aura-entfernt-Ereignisse. Deaktiviert bleibt nur Schaden und Heilung im Tracking.</string>
     <string name="settings_performance_raid_roster_tracking">Raid-Roster &amp; Anwesenheit</string>
     <string name="settings_performance_raid_roster_tracking_desc">Verfolgt Raid-Beitritte, Austritte, Rollenänderungen und Co-Raid-Bildung.</string>
     <string name="settings_performance_impact_medium">Mittel</string>
@@ -1214,14 +1219,14 @@ anwenden? Dies ermöglicht der App, diese Seed-Tabelle als Referenz für Spieler
     <string name="settings_performance_duel_tracking_desc">Verfolgt Duel-Start- und -Endereignisse.</string>
     <string name="settings_performance_impact_very_light">Sehr leicht</string>
     <string name="settings_performance_target_changed_tracking">Zielwechsel-Erkennung</string>
-    <string name="settings_performance_target_changed_tracking_desc">Erkennt, wenn Sie ein anderes Ziel anvisieren, und liest deren Fraktion, Ausrüstungswert und Gilde.</string>
+    <string name="settings_performance_target_changed_tracking_desc">Liest Fraktion, Gear-Score und Gilde, wenn Sie das Ziel wechseln.</string>
     <string name="settings_performance_battle_graph">Kampfgrafik &amp; Kanten-Tracking</string>
-    <string name="settings_performance_battle_graph_desc">Berechnet pro Spieler Adjazenzkarten für die interaktive Kampfgrafik-Visualisierung.</string>
+    <string name="settings_performance_battle_graph_desc">Erstellt Adjazenzmatrizen pro Spieler für das Schlachtgraph-Werkzeug.</string>
     <string name="settings_performance_event_history_depth">Ereignisverlaufstiefe</string>
-    <string name="settings_performance_event_history_depth_desc">Maximale Ereignisse pro Spielerkarte für die Ereigniszeitachse. Niedrigere Werte verwenden weniger Speicher.</string>
+    <string name="settings_performance_event_history_depth_desc">Ereignisse pro Spieler für die Ereigniszeitachse. Weniger verbraucht weniger Speicher.</string>
     <string name="settings_performance_event_history_estimate">~%1$s Ereignisse pro Spieler \u00D7 %2$d verfolgt \u2248 ~%3$s gesamt</string>
     <string name="settings_performance_battle_graph_spell_depth">Battle Graph Spell Depth</string>
-    <string name="settings_performance_battle_graph_spell_depth_desc">Maximum targets tracked per player for spell breakdowns in the battle graph. Lower values use significantly less memory.</string>
+    <string name="settings_performance_battle_graph_spell_depth_desc">Ziele pro Spieler für die Zauber-Aufschlüsselung. Weniger verbraucht deutlich weniger Speicher.</string>
     <string name="settings_performance_battle_graph_estimate">~%1$d targets × 10 spells × 9 maps × %2$d players ≈ ~%3$s for spell breakdowns</string>
     <string name="settings_performance_app_memory">App Memory: ~%1$dMB</string>
     <string name="settings_performance_distance_help">? Entfernung</string>
@@ -1288,12 +1293,14 @@ anwenden? Dies ermöglicht der App, diese Seed-Tabelle als Referenz für Spieler
     <string name="raid_caller_abort_discard">Abbrechen &amp; Verwerfen</string>
     <string name="raid_caller_idle">Keine Aufnahme</string>
     <string name="raid_caller_recording">Aufnahme</string>
-    <string name="settings_raid_caller_overlay">Raid-Anführer-Overlay aktivieren. Zeigt anführerrelevante Raid-Statistiken in kompakter Form zu Komposition, Buffs, Beute, Drachen/Riso-Nutzung, Kohärenz und Ausrüstungswert.</string>
-    <string name="settings_raid_caller_loot_threshold">Standard-Mindest-Beute-Buff: %1$s</string>
-    <string name="settings_raid_caller_loot_note">Ungebuffte Spieler starten im Spiel bei 100%!</string>
-    <string name="settings_raid_caller_buff_requirement">Standard-Mindest-Buff-Anforderung</string>
-    <string name="settings_raid_caller_grace_period">Standard-Gnadenfrist</string>
-    <string name="settings_raid_caller_sync_note">Diese Standardwerte bleiben mit dem Tab Raid-Overlay → Buffs synchron.</string>
+    <string name="settings_raid_caller_overlay">Raid-Caller-Overlay</string>
+    <string name="settings_raid_caller_overlay_hint">Zusammensetzung, Buffs, Beute und Gear-Score für den Raid-Leader.</string>
+    <string name="settings_raid_caller_loot_threshold">Mindest-Loot-Buff: %1$s</string>
+    <string name="settings_raid_caller_loot_note">Spieler ohne Buff starten bei 100 %.</string>
+    <string name="settings_raid_caller_buff_requirement">Mindest-Buff-Anforderung</string>
+    <string name="settings_raid_caller_grace_period">Schonfrist</string>
+    <string name="settings_raid_caller_defaults_title">Raid-Caller-Standardwerte</string>
+    <string name="settings_raid_caller_sync_note">Entspricht dem Tab Buffs im Raid-Overlay.</string>
     <string name="raid_buff_loot_baseline_note">Ungebuffte Spieler starten im Spiel bei 100%. Der Schwellenwert vergleicht mit dieser Basis.</string>
     <string name="raid_buff_loot_section">Beute-Buffs erforderlich</string>
     <string name="raid_buff_check_loot">Auf Beute-Buffs prüfen?</string>
@@ -1325,7 +1332,7 @@ anwenden? Dies ermöglicht der App, diese Seed-Tabelle als Referenz für Spieler
     <string name="meta_specs_unknown_spec">Unbekannt / Unvollständig</string>
     <string name="meta_specs_accept_disabled">Wählen Sie einen gültigen Spec-Typ, um Übernehmen zu aktivieren</string>
     <string name="settings_meta_specs_button">Meta-Specs anpassen</string>
-    <string name="settings_meta_specs_state">Aktueller Meta-Spec-Status: %1$s</string>
+    <string name="settings_meta_specs_state">Meta-Specs: %1$s</string>
     <string name="settings_meta_specs_description">Überschreiben Sie, welche Specs in Komposition, Raid-Anführer und technischer Analyse als Meta behandelt werden. Benutzerdefinierte Specs werden weiß und fett angezeigt.</string>
     <string name="meta_specs_edit_icon">Meta-Specs bearbeiten</string>
 
@@ -1486,7 +1493,7 @@ anwenden? Dies ermöglicht der App, diese Seed-Tabelle als Referenz für Spieler
     <string name="session_history_section_totals">SITZUNGSWERTE</string>
     <!-- Settings -->
     <string name="settings_rendering_backend_title">Rendering-Backend</string>
-    <string name="settings_rendering_backend_description">Wähle das Skiko-Grafik-Backend. Das gewählte Backend wird nach einem Neustart von Raid Framer übernommen.</string>
+    <string name="settings_rendering_backend_description">Wird beim nächsten Start von Raid Framer übernommen.</string>
     <string name="settings_rendering_backend_current_format">Aktuelles Backend: %1$s</string>
     <string name="settings_rendering_backend_label">Backend</string>
     <string name="settings_ram_graph_jvm_heap">JVM-Heap</string>

@@ -17,7 +17,7 @@ import raid_framer_desktop.composeapp.generated.resources.leadership_none
 import raid_framer_desktop.composeapp.generated.resources.leadership_raid_lead
 import raid_framer_desktop.composeapp.generated.resources.leadership_shot_caller
 
-const val SCHEMA_VERSION = 56
+const val SCHEMA_VERSION = 58
 
 const val MAX_EXPORT_BACKGROUND_DIMNESS = 0.70f
 
@@ -325,6 +325,14 @@ data class PlayerCacheLifetimeCombat(
   val lifetimeTotalDissonanceNonAoE: Long = 0L,
   val lifetimeTotalCriticalDiscordNonAoE: Long = 0L,
   val lifetimeTotalBattleHymn: Long = 0L,
+  // Banishment / backdraft (11/28/26)
+  val lifetimeTotalBanishment: Long = 0L,
+  val lifetimeTotalBackdraftDamage: Long = 0L,
+  val lifetimeTotalMistRetributionCasts: Long = 0L,
+  val lifetimeTotalMistRetributionMs: Long = 0L,
+  val lifetimeTotalEnervated: Long = 0L,
+  val lifetimeTotalEnervatedGale: Long = 0L,
+  val lifetimeTotalEnervatedLightning: Long = 0L,
   // Kill damage tracking (11/03/26)
   val lifetimeDamageTowardsKillsMD: Long = 0L,
   val lifetimeDamageTowardsKillsKB: Long = 0L
@@ -486,6 +494,14 @@ data class PlayerSessionTotalsEntity(
   val totalDissonanceNonAoE: Int = 0,
   val totalCriticalDiscordNonAoE: Int = 0,
   val totalBattleHymn: Int = 0,
+  // Banishment / backdraft (11/28/26)
+  val totalBanishment: Int = 0,
+  val totalBackdraftDamage: Long = 0L,
+  val totalMistRetributionCasts: Int = 0,
+  val totalMistRetributionMs: Long = 0L,
+  val totalEnervated: Int = 0,
+  val totalEnervatedGale: Int = 0,
+  val totalEnervatedLightning: Int = 0,
   // Stillness session totals (11/03/26)
   val totalStillnessCleanses: Int = 0,
   val totalStillnessDispels: Int = 0,

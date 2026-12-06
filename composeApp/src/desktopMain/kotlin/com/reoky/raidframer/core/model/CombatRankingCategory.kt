@@ -74,6 +74,12 @@ import raid_framer_desktop.composeapp.generated.resources.player_card_stat_shack
 import raid_framer_desktop.composeapp.generated.resources.player_card_stat_dissonance_non_aoe
 import raid_framer_desktop.composeapp.generated.resources.player_card_stat_critical_discord_non_aoe
 import raid_framer_desktop.composeapp.generated.resources.player_card_stat_battle_hymn
+import raid_framer_desktop.composeapp.generated.resources.player_card_stat_banishment
+import raid_framer_desktop.composeapp.generated.resources.player_card_stat_backdraft
+import raid_framer_desktop.composeapp.generated.resources.player_card_stat_mist_retribution
+import raid_framer_desktop.composeapp.generated.resources.player_card_stat_enervated
+import raid_framer_desktop.composeapp.generated.resources.player_card_stat_enervated_gale
+import raid_framer_desktop.composeapp.generated.resources.player_card_stat_enervated_lightning
 
 enum class CombatRankingCategory(
   val displayNameRes: StringResource,
@@ -444,6 +450,36 @@ enum class CombatRankingCategory(
     displayNameRes = Res.string.player_card_stat_battle_hymn,
     valueColor = RFColors.battleHymnGold,
     icon = "\uD83C\uDFB5"
+  ),
+  BANISHMENT(
+    displayNameRes = Res.string.player_card_stat_banishment,
+    valueColor = RFColors.banishmentPurple,
+    icon = "\uD83D\uDD2E"
+  ),
+  BACKDRAFT(
+    displayNameRes = Res.string.player_card_stat_backdraft,
+    valueColor = RFColors.backdraftOrange,
+    icon = "\uD83D\uDD25"
+  ),
+  MIST_RETRIBUTION(
+    displayNameRes = Res.string.player_card_stat_mist_retribution,
+    valueColor = RFColors.mistRetributionTeal,
+    icon = "\uD83D\uDD2E"
+  ),
+  ENERVATED(
+    displayNameRes = Res.string.player_card_stat_enervated,
+    valueColor = RFColors.enervatedPurple,
+    icon = "\uD83D\uDD2E"
+  ),
+  ENERVATED_GALE(
+    displayNameRes = Res.string.player_card_stat_enervated_gale,
+    valueColor = RFColors.enervatedGaleBlue,
+    icon = "\uD83D\uDCA8"
+  ),
+  ENERVATED_LIGHTNING(
+    displayNameRes = Res.string.player_card_stat_enervated_lightning,
+    valueColor = RFColors.enervatedLightningYellow,
+    icon = "\u26A1"
   );
 
   companion object {

@@ -78,6 +78,15 @@ val reviveSpellIds = listOf(10546, 15066, 25518, 36745, 36748, 8002318)
 val stunDebuffIds = listOf(243, 416, 501, 1786, 2510, 2846, 3127, 3601, 4825, 4827, 6873, 6892, 18470, 20815, 20825, 20936, 22519, 22532, 23958, 23961, 24196, 24411, 26964, 27707, 29273, 8000340, 8000344, 21361, 27279, 27575, 31372)
 val staggerDebuffIds = listOf(26097, 1449, 22900, 26351, 22375, 29903)
 val petrificationDebuffIds = listOf(24391, 23198, 27124, 23061)
+val banishmentDebuffIds = listOf(21977)
+val enervatedDebuffIds = listOf(101)
+val enervatedGaleDebuffIds = listOf(26454)
+val enervatedLightningDebuffIds = listOf(32646)
+
+// Mist Retribution is a 60s buff. Accumulate duration per application, capped at one full
+// duration in case the out-of-range buff-ended event is missed.
+const val MIST_RETRIBUTION_BUFF_ID = 24066
+const val MIST_RETRIBUTION_DURATION_MS = 60_000L
 
 // ODE (Offensive Debuff Enhancement) stats — Songcraft triplet tracking (10/18/26)
 // AoE triplet: Dissonance Quake, Critical Discord AoE, Shackle

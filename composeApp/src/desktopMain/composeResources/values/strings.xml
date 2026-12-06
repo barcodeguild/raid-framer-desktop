@@ -56,7 +56,7 @@
     <string name="help_performance_body">A 100-meter message distance can reduce performance when many players are nearby. Lowering the distance slider can reduce the hit, but also reduces the maximum distance of recorded events. If performance is still poor, choose a narrower message range such as SELF, PARTY, RAID, or GUILD instead of ALL to limit the events the game sends.</string>
     <string name="settings_export_background_title">Export Background</string>
     <string name="settings_export_background_description">Choose the background used for PNG leaderboard exports.</string>
-    <string name="settings_export_background_note">PNG images must be at least 2000 x 2000 pixels. Larger images are recommended because leaderboards are wide and vertically tall.</string>
+    <string name="settings_export_background_note">Must be at least 2000 x 2000 px. Bigger is better — leaderboards are wide and tall.</string>
     <string name="settings_export_background_color">Solid Color</string>
     <string name="settings_export_background_dimness">Background Dimness</string>
     <string name="settings_export_background_reoky">Reoky</string>
@@ -71,16 +71,16 @@
     <string name="settings_export_background_picker_filter">PNG images (*.png)</string>
     <string name="settings_export_background_invalid_file">The selected file could not be read as a PNG.</string>
     <string name="settings_export_background_resolution_error">PNG backgrounds must be at least 2000 x 2000 pixels.</string>
-    <string name="settings_data_sourcing_title">Data Sourcing</string>
-    <string name="settings_data_sourcing_description">Please confirm that you see the correct ArcheRage documents directory below. Your game's documents directory was detected automatically. If you don't see the correct directory, or the text below is red, you should report a bug.</string>
+    <string name="settings_data_sourcing_title">Game Data</string>
+    <string name="settings_data_sourcing_description">Your ArcheRage documents folder, detected automatically. If it looks wrong, or the path below is red, please report a bug.</string>
     <string name="settings_toggle_pvp_damage">Show only PvP damage</string>
     <string name="settings_toggle_show_mini_graph">Enable mini DPS/HEALS/CC graph overlay</string>
     <string name="settings_lua_options_title">Lua Options</string>
     <string name="settings_uninstall_title">Uninstall Raid Framer</string>
     <string name="settings_name_placeholder">Game Character Select</string>
-    <string name="settings_uninstall_description">Uninstalling via this menu cleanly removes the Lua addon from the game folder, it also closes the app, and triggers the regular un-installation process. If you decide to cancel the installer, opening raid framer again will allow you to re-install the Lua component automatically.</string>
+    <string name="settings_uninstall_description">Removes the Lua addon from your game folder, closes the app, and runs the normal uninstaller.</string>
     <string name="settings_arche_rage_directory_label">ArcheRage Documents Directory:</string>
-    <string name="settings_specify_directory_hint">Please Specify Directory (It's the folder that has a system.cfg file inside it!)</string>
+    <string name="settings_specify_directory_hint">Directory not set — pick the folder that contains system.cfg</string>
     <string name="settings_lua_companion_options">Lua Companion Options</string>
     <string name="settings_your_current_character">Your Current Character</string>
     <string name="settings_character_note">Switch characters in-game to update this value automatically.</string>
@@ -90,12 +90,12 @@
 **HOWEVER**
 
 You should still complete the uninstallation of the main application by uninstalling "Raid Framer" via the Windows Control Panel. (that's this app) If you don't uninstall, and decide to open the app again, the Lua addon will be copied back to your game folder in the interest of the addon still functioning. (at your desire) Thanks! Exiting now!</string>
-    <string name="settings_mini_graph_description">Enable DPS/HEALS/CC Mini-Graph. Shows performance over time.</string>
+    <string name="settings_mini_graph_description">DPS/HEALS/CC mini-graph</string>
     <string name="settings_show_heals_column">Show Heals Column</string>
     <string name="settings_show_cc_column">Show CC Column</string>
     <string name="settings_show_damage_column">Show Damage Column</string>
     <string name="settings_combat_custom_categories_title">Custom Categories</string>
-    <string name="settings_combat_custom_categories_description">Choose up to three additional categories to display as columns on the combat overlay. These appear alongside Damage, Heals, and CC.</string>
+    <string name="settings_combat_custom_categories_description">Up to three extra columns, shown alongside Damage, Heals and CC.</string>
     <string name="settings_combat_custom_category_1">Custom Category 1</string>
     <string name="settings_combat_custom_category_2">Custom Category 2</string>
     <string name="settings_combat_custom_category_3">Custom Category 3</string>
@@ -105,12 +105,16 @@ You should still complete the uninstallation of the main application by uninstal
     <string name="player_card_stat_coherence_raid">Coherence (Raid &lt;60m)</string>
     <string name="player_card_stat_coherence_clump">Coherence (Clump &lt;15m)</string>
     <string name="settings_combat_overlay_title">Combat Overlay</string>
+    <string name="settings_combat_overlay_description">Columns, controls and extra categories for the combat overlay.</string>
     <string name="settings_combat_fade_controls">Auto-fade icon controls when the cursor leaves the overlay.</string>
     <string name="settings_combat_show_spec_icons">Show skill-tree icons in player rows</string>
-    <string name="settings_item_use_overlay">Enable Item Use Overlay. Shows recent item uses in a kill-feed style. [EXPERIMENTAL / PROTOTYPE]</string>
+    <string name="settings_item_use_overlay">Item Use overlay</string>
+    <string name="settings_item_use_overlay_hint">Recent item uses in a kill-feed style. Experimental.</string>
     <string name="settings_split_chat">Enable OSRS-style split-chat window overlay. (Coming Soon)</string>
-    <string name="settings_tabbed_detection">Automatically hide game overlay's while tabbed-out of the game. Doesn't apply to tool-tips (those with a title-bar).</string>
-    <string name="settings_combat_overlay_tooltip">Make Combat Overlay a Multi-Monitor Tool-Tip instead of a Game Overlay. (Shows as a draggable, always-visible tool-tip with a title-bar.)</string>
+    <string name="settings_tabbed_detection">Hide overlays while tabbed out</string>
+    <string name="settings_tabbed_detection_hint">Title-bar tooltips stay visible.</string>
+    <string name="settings_combat_overlay_tooltip">Combat Overlay as a tooltip</string>
+    <string name="settings_combat_overlay_tooltip_hint">A draggable, always-visible tooltip instead of a game overlay.</string>
     <string name="settings_allow_pve_damage">Allow PvE Damage to be counted towards DPS/Kill Counters. (Useful for solo players who want to see their damage output against PvE targets)</string>
     <string name="settings_game_schedule_hotkey">Enable [HOLD TAB] to bring-up the official in-game event schedule website as an overlay. (Coming Soon)</string>
     <string name="settings_use_sadly">I'd prefer to use Sadly.io for in-game schedule data. (Coming Soon)</string>
@@ -124,16 +128,16 @@ The app will notify the in-game addon to shut down before removing files.</strin
     <string name="settings_uninstall_button">Uninstall Lua Addon &amp; App</string>
     <string name="settings_player_remappings_button">Player Re-mappings, PvP Duels &amp; Filters</string>
     <string name="settings_uninstall_done_title">Uninstall Complete</string>
-    <string name="settings_character_description">Your character and faction are determined automatically when you switch characters. Raid Framer uses this information to deduce friendly and hostile characters over time.</string>
+    <string name="settings_character_description">Detected automatically when you switch characters. Used to tell friend from foe.</string>
     <string name="settings_character_title">Current Character</string>
     <string name="settings_general_opacity_slider">Overlay Opacity</string>
     <string name="settings_general_tint_slider">Overlay Color</string>
-    <string name="settings_general_title">General Settings</string>
-    <string name="settings_general_description">Toggle additional overlay features and parsing options.</string>
-    <string name="settings_general_overlay_title">General Overlay Settings</string>
-    <string name="settings_general_overlay_description">Some friends may wish to adjust the transparency and color of their overlays.</string>
+    <string name="settings_general_title">Overlays</string>
+    <string name="settings_general_description">Turn overlay features on or off.</string>
+    <string name="settings_general_overlay_title">Overlay Appearance</string>
+    <string name="settings_general_overlay_description">Adjust overlay transparency and color.</string>
     <string name="settings_language_label">Language</string>
-    <string name="settings_language_restart_notice">Note: Restart the app for language changes to take full effect.</string>
+    <string name="settings_language_restart_notice">Restart the app to apply.</string>
 
     <!-- Recording Session Panel (shown when a session is active in Settings) -->
     <string name="settings_recording_session_title">Recording Session</string>
@@ -147,11 +151,12 @@ The app will notify the in-game addon to shut down before removing files.</strin
     <string name="settings_crash_recovery_message">A previous recording session was interrupted and has been discarded.</string>
 
     <!-- Recovery (Settings entry point, shown at the bottom next to Uninstall) -->
-    <string name="settings_recovery_description">The app is working normally. If you ever want to reset lifetime stats and start fresh, you can repartition the internal database from recovery mode. A backup of the current database is kept automatically.</string>
+    <string name="settings_recovery_description">Reset lifetime stats and start fresh. The current database is backed up automatically.</string>
     <string name="settings_recovery_button">Recovery</string>
     <string name="settings_recovery_confirm_title">Enter Recovery Mode?</string>
     <string name="settings_recovery_confirm_text">Raid Framer will close and reopen in recovery mode, where the internal database can be reset safely. Nothing is deleted — a backup is kept.</string>
     <string name="settings_recovery_confirm_button">Restart</string>
+    <string name="settings_maintenance_title">Maintenance</string>
 
     <!-- Recovery Mode (standalone window shown when the database cannot be opened) -->
     <string name="recovery_title">Recovery Mode</string>
@@ -231,6 +236,44 @@ The app will notify the in-game addon to shut down before removing files.</strin
     <string name="player_card_damage_by_skill">Damage by Skill</string>
     <string name="player_card_heals_by_skill">Heals by Skill</string>
     <string name="player_card_cc_by_skill">CC by Skill</string>
+    <string name="skill_breakdowns_title">Skill Breakdowns</string>
+    <string name="skill_breakdowns_players">Players</string>
+    <string name="skill_breakdowns_factions">Faction vs Faction</string>
+    <string name="skill_breakdowns_damage">Damage</string>
+    <string name="skill_breakdowns_heals">Heals</string>
+    <string name="skill_breakdowns_cc">CC</string>
+    <string name="skill_breakdowns_search">Search players…</string>
+    <string name="skill_breakdowns_empty">No player skill data is available for this session.</string>
+    <string name="skill_breakdowns_empty_title">Waiting for combat data</string>
+    <string name="skill_breakdowns_no_players_match">No players match your search.</string>
+    <string name="skill_breakdowns_dashboard">Player dashboard</string>
+    <string name="skill_breakdowns_selected_share">Selected player’s share of session totals</string>
+    <string name="skill_breakdowns_comparison">Compared with session leader</string>
+    <string name="skill_breakdowns_others">Other players</string>
+    <string name="skill_breakdowns_previous_player">Previous player</string>
+    <string name="skill_breakdowns_next_player">Next player</string>
+    <string name="skill_breakdowns_previous_page">Previous stats page</string>
+    <string name="skill_breakdowns_next_page">Next stats page</string>
+    <string name="skill_breakdowns_page_format">Page %1$d / %2$d</string>
+    <string name="skill_breakdowns_gear_score">GS</string>
+    <string name="skill_breakdowns_unknown_spec">Unknown spec</string>
+    <string name="skill_breakdowns_stat_session">Session</string>
+    <string name="skill_breakdowns_stat_lifetime">Lifetime</string>
+    <string name="skill_breakdowns_activity_normalize">Normalize by activity</string>
+    <string name="skill_breakdowns_activity_normalize_on">Activity normalized</string>
+    <string name="skill_breakdowns_activity_normalize_hint">Damage and healing per active minute, estimated from each player’s first and last recorded damage/heal events (minimum 1 minute); this is a rate, not raw session output.</string>
+    <string name="skill_breakdowns_raw_values">Session totals</string>
+    <string name="skill_breakdowns_per_minute">/ min</string>
+    <string name="skill_breakdowns_prior_sessions">Prior session comparison</string>
+    <string name="skill_breakdowns_previous">Search an exact player name to compare their previous session.</string>
+    <string name="skill_breakdowns_performance">Ranked by performance score</string>
+    <string name="skill_breakdowns_haranya">Haranya</string>
+    <string name="skill_breakdowns_nuia">Nuia</string>
+    <string name="skill_breakdowns_pirates">Pirates</string>
+    <string name="skill_breakdowns_search_hint">Faction spell totals · CC is measured in stacks</string>
+    <string name="skill_breakdowns_search_spells">Search spells…</string>
+    <string name="skill_breakdowns_refresh_in">Refresh in %1$ds</string>
+    <string name="skill_breakdowns_no_spells">No spells match your search.</string>
     <string name="player_card_session_totals">Session Totals</string>
     <string name="player_card_lifetime_totals">Lifetime Totals</string>
     <string name="player_card_lifetime_totals_sessions">Lifetime Totals (%1$d Sessions)</string>
@@ -545,6 +588,14 @@ To reduce bias, the recorder must try to stay in range of the raid at all times.
     <string name="player_card_stat_dissonance_non_aoe">Dissonance</string>
     <string name="player_card_stat_critical_discord_non_aoe">Critical Discord</string>
     <string name="player_card_stat_battle_hymn">Battle Hymn</string>
+    <string name="player_card_stat_banishment">Banishment</string>
+    <string name="player_card_stat_backdraft">Backdraft Damage</string>
+    <string name="player_card_stat_mist_retribution">Mist Retribution</string>
+    <string name="player_card_stat_mist_retribution_casts">Mist Retribution Casts</string>
+    <string name="player_card_stat_mist_retribution_seconds">Mist Retribution Seconds</string>
+    <string name="player_card_stat_enervated">Enervated</string>
+    <string name="player_card_stat_enervated_gale">Enervated Gale</string>
+    <string name="player_card_stat_enervated_lightning">Enervated Lightning</string>
     <string name="player_card_stat_stillness_cleanses">Stillness Cleanses</string>
     <string name="player_card_stat_stillness_dispels">Stillness Dispels</string>
     <string name="player_card_stat_stillness_charms_cleansed">Charms Cleansed</string>
@@ -575,6 +626,12 @@ To reduce bias, the recorder must try to stay in range of the raid at all times.
     <string name="summary_top_dissonance_non_aoe">Top Dissonance</string>
     <string name="summary_top_critical_discord_non_aoe">Top Critical Discord</string>
     <string name="summary_top_battle_hymn">Top Battle Hymn</string>
+    <string name="summary_top_banishment">Top Banishment</string>
+    <string name="summary_top_backdraft">Top Backdraft</string>
+    <string name="summary_top_mist_retribution">Top Mist Retribution</string>
+    <string name="summary_top_enervated">Top Enervated</string>
+    <string name="summary_top_enervated_gale">Top Enervated Gale</string>
+    <string name="summary_top_enervated_lightning">Top Enervated Lightning</string>
     <string name="summary_top_stillness_cleanses">Top Stillness Cleanses</string>
     <string name="summary_top_stillness_dispels">Top Stillness Dispels</string>
     <string name="summary_top_stillness_charms_cleansed">Top Charms Cleansed</string>
@@ -613,6 +670,8 @@ To reduce bias, the recorder must try to stay in range of the raid at all times.
     <string name="summary_tab_debuffs_continued">Debuffs Continued</string>
     <string name="summary_tab_debuffs_extended">Debuffs Extended</string>
     <string name="summary_tab_songs">Special Songcraft</string>
+    <string name="summary_tab_banishment">Banishment</string>
+    <string name="summary_tab_enervated">Enervated</string>
     <string name="summary_tab_special_buffs_continued">Special Buffs Continued</string>
     <string name="summary_tab_special_heals">Special Heals</string>
     <string name="summary_tab_special_melee">Special Melee</string>
@@ -753,8 +812,8 @@ Live monitoring is disabled while viewing replays.</string>
     <string name="settings_export_open_folder">Open Folder</string>
     <string name="settings_export_now">Export Now</string>
     <string name="settings_export_include_raw_json">Export raw JSON logs</string>
-    <string name="settings_export_hide_pirate">Auto-hide pirate columns when no pirates rank in the top 50</string>
-    <string name="settings_export_storage_estimate">PNG exports are typically 10-15 MB each; raw JSON logs may use 100-250 MB per session.</string>
+    <string name="settings_export_hide_pirate">Hide pirate columns when no pirates rank in the top 50</string>
+    <string name="settings_export_storage_estimate">PNG ~10-15 MB each; raw JSON ~100-250 MB per session.</string>
     <string name="settings_export_directory_not_found">Directory not found</string>
 
     <!-- About / Update Strings -->
@@ -765,12 +824,12 @@ Live monitoring is disabled while viewing replays.</string>
     <string name="settings_update_up_to_date">You are running the latest version</string>
     <string name="settings_update_check_failed">Failed to check for updates</string>
     <string name="settings_update_checking">Checking…</string>
-    <string name="settings_about_github_note">Checks github.com for new releases. No data is sent to any server.</string>
+    <string name="settings_about_github_note">Checks github.com for new releases. Nothing is sent anywhere else.</string>
     <string name="settings_auto_update_toggle">Check for updates on startup</string>
     <string name="settings_update_download_install_button">Download &amp; Install</string>
     <string name="settings_update_downloading">Downloading… %1$d%%  (%2$s / %3$s)</string>
     <string name="settings_update_verifying">Verifying download integrity…</string>
-    <string name="settings_update_installing">Installing… the app will close and reinstall. You may need to relaunch the game afterwards.</string>
+    <string name="settings_update_installing">Installing… the app will close and reinstall.</string>
     <string name="settings_update_download_failed">Download failed: %1$s</string>
     <string name="settings_update_install_complete">Install complete! You can restart the app.</string>
     <string name="settings_update_cancelled">Download cancelled.</string>
@@ -965,7 +1024,7 @@ Live monitoring is disabled while viewing replays.</string>
 
     <!-- Seed Table Strings -->
     <string name="settings_seed_table_title">Seed Table</string>
-    <string name="settings_seed_table_description">Export or import a seed table to share player data with other installations. This helps pre-populate player faction statuses, gear-scores, classes, and guild names for improved accuracy. Player names are hashed for privacy.</string>
+    <string name="settings_seed_table_description">Share player data between installations: faction, gear score, class and guild. Player names are hashed.</string>
     <string name="settings_seed_table_none">No seed table applied.</string>
     <string name="settings_seed_table_applied">Seed table: %d players: %s</string>
     <string name="settings_seed_table_export">Export</string>
@@ -1367,7 +1426,7 @@ This will allow the app to use this seed table as a reference for player data.</
     <!-- Export Progress -->
     <string name="settings_export_png">Export session summary to PNG</string>
     <string name="settings_export_languages_label">PNG Export Languages</string>
-    <string name="settings_export_languages_description">Your current language is always exported. Select additional languages to create more PNG files.</string>
+    <string name="settings_export_languages_description">Your current language is always exported. Extra languages add more PNG files.</string>
     <string name="settings_export_spell_language_notice">Spell names are always displayed in the language used by the game client.</string>
     <string name="settings_export_language_current">current language</string>
     <string name="combat_export_saving_session">Saving session %1$d/%2$d</string>
@@ -1379,23 +1438,23 @@ This will allow the app to use this seed table as a reference for player data.</
 
     <!-- Rendering Backend -->
     <string name="settings_rendering_backend_title">Rendering Backend</string>
-    <string name="settings_rendering_backend_description">Choose the Skiko graphics backend. The selected backend is applied after restarting Raid Framer.</string>
+    <string name="settings_rendering_backend_description">Applied the next time Raid Framer starts.</string>
     <string name="settings_rendering_backend_current_format">Current backend: %1$s</string>
     <string name="settings_rendering_backend_label">Backend</string>
 
     <!-- Performance Settings -->
     <string name="settings_performance_title">Performance</string>
-    <string name="settings_performance_description">Control which features are active to improve FPS in large-scale battles. Disabling features reduces the amount of data processed per combat event.</string>
+    <string name="settings_performance_description">Turn features off to improve FPS in large battles.</string>
     <string name="settings_performance_tip_label">Tip:</string>
-    <string name="settings_performance_tip_text">You can also adjust event detection range directly in-game via ESC \u2192 Options \u2192 Game Info. The Combat Info and Distance sliders let you filter by SELF, PARTY, RAID, GUILD, or ALL, and adjust detection range (0\u2013100m). These in-game filters affect data flowing into the addon and may be preferable to disabling features here. These settings cannot be controlled from the app.</string>
+    <string name="settings_performance_tip_text">Prefer to filter in-game? ESC \u2192 Options \u2192 Game Info lets you limit who is recorded (SELF, PARTY, RAID, GUILD, ALL) and how far (0-100 m). These cannot be changed from the app.</string>
     <string name="settings_performance_companion_enabled">Disable Lua Companion</string>
-    <string name="settings_performance_companion_enabled_desc">Stops all event processing in the Lua addon. The addon remains loaded and will resume when re-enabled.</string>
+    <string name="settings_performance_companion_enabled_desc">Stops all event processing. The addon stays loaded and resumes when re-enabled.</string>
     <string name="settings_performance_impact_maximum">Maximum</string>
     <string name="settings_performance_raid_buff_scanning">Raid Buff Scanning</string>
-    <string name="settings_performance_raid_buff_scanning_desc">Scans all raid members for active buffs, distance, and gear score every 5 seconds. Required for Life Mend detection and the raid buff checker. Automatically disabled when Raid Roster tracking is off.</string>
+    <string name="settings_performance_raid_buff_scanning_desc">Scans raid members for buffs, distance and gear score every 5 s. Needed for Life Mend and the raid buff checker. Requires Raid Roster tracking.</string>
     <string name="settings_performance_impact_heavy">Heavy</string>
     <string name="settings_performance_buff_debuff_tracking">Buffs / Debuffs Tracking</string>
-    <string name="settings_performance_buff_debuff_tracking_desc">Tracks SPELL_AURA_APPLIED and SPELL_AURA_REMOVED events. Disabling this limits tracking to damage and heals only.</string>
+    <string name="settings_performance_buff_debuff_tracking_desc">Tracks aura applied and removed events. Turning it off limits tracking to damage and heals.</string>
     <string name="settings_performance_raid_roster_tracking">Raid Roster &amp; Attendance</string>
     <string name="settings_performance_raid_roster_tracking_desc">Tracks raid joins, leaves, role changes, and co-raid formation.</string>
     <string name="settings_performance_impact_medium">Medium</string>
@@ -1403,14 +1462,14 @@ This will allow the app to use this seed table as a reference for player data.</
     <string name="settings_performance_duel_tracking_desc">Tracks duel start and end events.</string>
     <string name="settings_performance_impact_very_light">Very Light</string>
     <string name="settings_performance_target_changed_tracking">Target Changed Detection</string>
-    <string name="settings_performance_target_changed_tracking_desc">Detects when you target another player and reads their faction, gear score, and guild.</string>
+    <string name="settings_performance_target_changed_tracking_desc">Reads faction, gear score and guild when you change target.</string>
     <string name="settings_performance_battle_graph">Battle Graph &amp; Edge Tracking</string>
-    <string name="settings_performance_battle_graph_desc">Computes per-player adjacency maps for the interactive battle graph visualization.</string>
+    <string name="settings_performance_battle_graph_desc">Builds per-player adjacency maps for the battle graph.</string>
     <string name="settings_performance_event_history_depth">Event History Depth</string>
-    <string name="settings_performance_event_history_depth_desc">Maximum events stored per player card for the event timeline. Lower values use less memory.</string>
+    <string name="settings_performance_event_history_depth_desc">Events kept per player for the event timeline. Lower uses less memory.</string>
     <string name="settings_performance_event_history_estimate">~%1$s events per player \u00D7 %2$d tracked \u2248 ~%3$s total</string>
     <string name="settings_performance_battle_graph_spell_depth">Battle Graph Spell Depth</string>
-    <string name="settings_performance_battle_graph_spell_depth_desc">Maximum targets tracked per player for spell breakdowns in the battle graph. Lower values use significantly less memory.</string>
+    <string name="settings_performance_battle_graph_spell_depth_desc">Targets kept per player for spell breakdowns. Lower uses much less memory.</string>
     <string name="settings_performance_battle_graph_estimate">~%1$d targets \u00D7 10 spells \u00D7 9 maps \u00D7 %2$d players \u2248 ~%3$s for spell breakdowns</string>
     <string name="settings_performance_app_memory">App Memory: ~%1$dMB</string>
     <string name="settings_performance_distance_help">? Distance</string>
@@ -1496,12 +1555,14 @@ This will allow the app to use this seed table as a reference for player data.</
     <string name="raid_caller_buff_grace">Buff Grace</string>
 
     <!-- Raid Caller Settings -->
-    <string name="settings_raid_caller_overlay">Enable Raid Caller/Leader Overlay. Shows caller-relevant raid statistics in a compact format covering composition, buffs, loot, dragon/riso usage, coherence, and gear score.</string>
-    <string name="settings_raid_caller_loot_threshold">Default Minimum Loot Buff Requirement: %1$s</string>
-    <string name="settings_raid_caller_loot_note">Unbuffed players start at 100% in-game!</string>
-    <string name="settings_raid_caller_buff_requirement">Default Minimum Buff Requirement</string>
-    <string name="settings_raid_caller_grace_period">Default Grace Period</string>
-    <string name="settings_raid_caller_sync_note">These defaults stay in sync with the Raid Overlay → Buffs tab.</string>
+    <string name="settings_raid_caller_overlay">Raid Caller overlay</string>
+    <string name="settings_raid_caller_overlay_hint">Composition, buffs, loot and gear score for the raid leader.</string>
+    <string name="settings_raid_caller_loot_threshold">Minimum loot buff: %1$s</string>
+    <string name="settings_raid_caller_loot_note">Unbuffed players start at 100%.</string>
+    <string name="settings_raid_caller_buff_requirement">Minimum buff requirement</string>
+    <string name="settings_raid_caller_grace_period">Grace period</string>
+    <string name="settings_raid_caller_defaults_title">Raid Caller Defaults</string>
+    <string name="settings_raid_caller_sync_note">Mirrors the Raid Overlay \u2192 Buffs tab.</string>
 
     <!-- Raid Buffs tab loot baseline note -->
     <string name="raid_buff_loot_baseline_note">Unbuffed players start at 100% in-game. The threshold compares against this baseline.</string>
@@ -1528,7 +1589,7 @@ This will allow the app to use this seed table as a reference for player data.</
     <string name="meta_specs_unknown_spec">Unknown / Incomplete</string>
     <string name="meta_specs_accept_disabled">Pick a valid spec type to enable Accept</string>
     <string name="settings_meta_specs_button">Customize Meta Specs</string>
-    <string name="settings_meta_specs_state">Current Meta Spec State: %1$s</string>
+    <string name="settings_meta_specs_state">Meta specs: %1$s</string>
     <string name="settings_meta_specs_description">Override which specs are treated as meta in the composition, raid caller, and technical analysis. Custom specs are shown white and bold.</string>
     <string name="meta_specs_edit_icon">Edit meta specs</string>
 
