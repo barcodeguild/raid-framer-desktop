@@ -1,15 +1,75 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
-  <rect x="1" y="1" width="62" height="62" rx="14" fill="#2c313c" stroke="#464d5c" stroke-width="2"/>
-  <rect x="3.5" y="3.5" width="57" height="28" rx="11" fill="#fff" opacity=".05"/>
-  <g transform="translate(8 8) scale(2)">
-  <circle cx="12" cy="12" r="10.3" fill="#254c86" stroke="#172338" stroke-width="1.5"/>
-  <circle cx="12" cy="12" r="8.8" fill="#397ac0" stroke="#9bdcff" stroke-width="1.1"/>
-  <circle cx="12" cy="12" r="6.1" fill="#69b9ed" stroke="#2865a3" stroke-width="1"/>
-  <circle cx="12" cy="12" r="3.8" fill="#b5efff"/>
-  <path d="M12 7.5Q12.8 11.2 16.5 12Q12.8 12.8 12 16.5Q11.2 12.8 7.5 12Q11.2 11.2 12 7.5Z" fill="#f0ffff"/>
-  <path d="M4.5 10Q5.5 5.5 10 4.5M14 19.5Q18.5 18.5 19.5 14" fill="none" stroke="#e0f7ff" stroke-width="1.2" stroke-linecap="round"/>
-  <path d="M6.2 15.8Q8 18.8 11 19.1M15 5.8Q17.5 7 18.4 9" fill="none" stroke="#67b7ed" stroke-width=".65" stroke-linecap="round"/>
-  <circle cx="7.1" cy="7.3" r=".65" fill="#fff"/>
-  <circle cx="17.1" cy="16.8" r=".55" fill="#fff"/>
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="64"
+   height="64"
+   viewBox="0 0 64 64"
+   version="1.1"
+   id="svg16"
+   sodipodi:docname="auramancy-large.svg"
+   inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs20" />
+  <sodipodi:namedview
+     id="namedview18"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     showgrid="false"
+     inkscape:zoom="3.6875"
+     inkscape:cx="32"
+     inkscape:cy="32"
+     inkscape:window-width="1560"
+     inkscape:window-height="968"
+     inkscape:window-x="0"
+     inkscape:window-y="0"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg16" />
+  <rect
+     x="1"
+     y="1"
+     width="62"
+     height="62"
+     rx="14"
+     fill="#2c313c"
+     stroke="#464d5c"
+     stroke-width="2"
+     id="rect2" />
+  <rect
+     x="3.5"
+     y="3.5"
+     width="57"
+     height="28"
+     rx="11"
+     fill="#fff"
+     opacity=".05"
+     id="rect4" />
+  <g
+     transform="translate(8 8) scale(2)"
+     id="g14">
+    <path
+       d="M14.5 1L5 13.2H10.8L8.8 23L19 9.8H13Z"
+       fill="#ffd531"
+       stroke="#22160f"
+       stroke-width="0.85"
+       stroke-linejoin="round"
+       stroke-linecap="round"
+       id="path6" />
+    <path
+       d="M3 5l1 2 2 1-2 1-1 2-1-2-2-1 2-1z"
+       transform="translate(1 -1) scale(.8)"
+       fill="#ffe98a"
+       id="path10" />
+    <path
+       d="M20 15l.8 1.6 1.6.8-1.6.8-.8 1.6-.8-1.6-1.6-.8 1.6-.8z"
+       fill="#ffe98a"
+       id="path12" />
   </g>
 </svg>

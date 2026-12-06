@@ -2174,6 +2174,69 @@ object PlayerCacheInteractor : Interactor() {
       .stateIn(scope, SharingStarted.WhileSubscribed(5000), cards[name])
   }
 
+  data class SkillFactionTotals(
+    val spell: String,
+    val haranya: Long,
+    val nuia: Long,
+    val pirate: Long,
+    val playerCount: Int = 0
+  )
+
+  enum class SkillBreakdownMetric { DAMAGE, HEALS, CC }
+
+  val skillBreakdownPlayers: StateFlow<List<PlayerCard>> = cardSnapshots
+    .map { cards ->
+      cards.filter { it.isRealPlayer && (it.sessionDamageTotal > 0 || it.sessionHealTotal > 0 || it.sessionCCTotal > 0) }
+        .sortedByDescending { it.pvpPerformancePoints() }
+        .take(100)
+    }
+    .distinctUntilChanged()
+    .stateIn(scope, SharingStarted.Eagerly, emptyList())
+
+  /** Aggregate spell totals only when the faction breakdown view is requested. */
+  suspend fun getSkillFactionTotals(metric: SkillBreakdownMetric): List<SkillFactionTotals> {
+    val playerSnapshot = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
+      cards.values.asSequence()
+        .filter { it.isRealPlayer }
+        .map { card ->
+          Pair(
+            Faction.fromString(card.lastKnownFaction),
+            when (metric) {
+              SkillBreakdownMetric.DAMAGE -> card.sessionSpellDamageMap.toMap()
+              SkillBreakdownMetric.HEALS -> card.sessionSpellHealMap.toMap()
+              SkillBreakdownMetric.CC -> card.sessionSpellCCMap.mapValues { it.value.toLong() }
+            }
+          )
+        }
+        .toList()
+    }
+    return kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+      val mapsByFaction = mutableMapOf(
+        Faction.HARANYA to mutableMapOf<String, Long>(),
+        Faction.NUIA to mutableMapOf<String, Long>(),
+        Faction.PIRATE to mutableMapOf<String, Long>()
+      )
+      val playerCounts = mutableMapOf<String, Int>()
+      playerSnapshot.forEach { (faction, spellMap) ->
+        val destination = mapsByFaction[faction] ?: return@forEach
+        spellMap.forEach { (spell, value) ->
+          destination[spell] = (destination[spell] ?: 0L) + value
+          if (value > 0) playerCounts[spell] = (playerCounts[spell] ?: 0) + 1
+        }
+      }
+      val allSpells = mapsByFaction.values.flatMap { it.keys }.toSet()
+      allSpells.map { spell ->
+        SkillFactionTotals(
+          spell = spell,
+          haranya = mapsByFaction[Faction.HARANYA]?.get(spell) ?: 0L,
+          nuia = mapsByFaction[Faction.NUIA]?.get(spell) ?: 0L,
+          pirate = mapsByFaction[Faction.PIRATE]?.get(spell) ?: 0L,
+          playerCount = playerCounts[spell] ?: 0
+        )
+      }.sortedWith(compareByDescending<SkillFactionTotals> { it.playerCount }.thenByDescending { it.haranya + it.nuia + it.pirate })
+    }
+  }
+
   var topDamage: StateFlow<List<PlayerCard>> = cardSnapshots
     .map { cards ->
       cards.filter { it.isRealPlayer && it.sessionDamageTotal > 0 }.sortedByDescending { it.sessionDamageTotal }

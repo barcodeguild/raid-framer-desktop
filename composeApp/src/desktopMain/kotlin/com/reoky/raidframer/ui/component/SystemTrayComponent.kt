@@ -62,6 +62,7 @@ import raid_framer_desktop.composeapp.generated.resources.tray_dragon_breaths
 import raid_framer_desktop.composeapp.generated.resources.tray_pocket_journal
 import raid_framer_desktop.composeapp.generated.resources.tray_player_browser
 import raid_framer_desktop.composeapp.generated.resources.tray_session_history
+import raid_framer_desktop.composeapp.generated.resources.skill_breakdowns_title
 import raid_framer_desktop.composeapp.generated.resources.tray_lua_options
 import raid_framer_desktop.composeapp.generated.resources.tray_help
 import raid_framer_desktop.composeapp.generated.resources.tray_copy_screenshot_to_clipboard
@@ -97,6 +98,7 @@ fun ApplicationScope.SystemTrayComponent(
   val pocketJournalStr = stringResource(Res.string.tray_pocket_journal)
   val playerBrowserStr = stringResource(Res.string.tray_player_browser)
   val sessionHistoryStr = stringResource(Res.string.tray_session_history)
+  val skillBreakdownsStr = stringResource(Res.string.skill_breakdowns_title)
   val raidManagementStr = stringResource(Res.string.tray_raid_management)
   val battleSummaryStr = stringResource(Res.string.tray_battle_summary)
   val battleGraphStr = stringResource(Res.string.tray_battle_graph)
@@ -133,7 +135,7 @@ fun ApplicationScope.SystemTrayComponent(
     val mouseY = pointer?.y ?: (screen.y + screen.height)
 
     // Dynamic height based on items shown
-    var itemCount = 13 // Take Screenshot, Copy Screenshot, Pocket Journal, Player Browser, Session History, Settings, Lua Options, About, Help, Reset, Corner, Exit, Close
+    var itemCount = 14 // Take Screenshot, Copy Screenshot, Pocket Journal, Player Browser, Session History, Skill Breakdowns, Settings, Lua Options, About, Help, Reset, Corner, Exit, Close
     if (isRecording) itemCount += 2 else itemCount += 1 // Save+Abort or New
     itemCount += 3 // Dragon Breaths, Raid Mgmt, Battle Summary
     if (config.performanceBattleGraphEnabled) itemCount += 1
@@ -220,6 +222,10 @@ fun ApplicationScope.SystemTrayComponent(
         TrayMenuItem(iconCode = "\uf1da", text = sessionHistoryStr) {
           menuVisible = false
           wm.openWindow(OverlayType.SESSION_HISTORY)
+        }
+        TrayMenuItem(iconCode = "\uf0e7", text = skillBreakdownsStr) {
+          menuVisible = false
+          wm.openWindow(OverlayType.SKILL_BREAKDOWNS)
         }
         TrayMenuItem(iconCode = "\uf030", text = takeScreenshotStr) {
           menuVisible = false

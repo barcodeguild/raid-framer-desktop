@@ -2065,7 +2065,7 @@ private fun DamageTakenHealsReceived(
       .sortedByDescending { it.sessionDamageTakenTotal }
       .map { card ->
         val ratio = if (card.sessionDamageTakenTotal > 0) {
-          card.sessionHealsReceivedTotal.toFloat() / card.sessionDamageTakenTotal.toFloat()
+          (card.sessionHealsReceivedTotal.toFloat() / card.sessionDamageTakenTotal.toFloat()).coerceIn(0f, 100f)
         } else 0f
         card to ratio
       }

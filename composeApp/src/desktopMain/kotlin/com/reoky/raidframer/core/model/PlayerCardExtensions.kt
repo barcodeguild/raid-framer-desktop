@@ -190,6 +190,8 @@ fun PlayerCard.postDamageEvent(event: DamageEvent): PlayerCard {
       )
     },
     recentDamageEvents = (this.recentDamageEvents + event).takeLast(eventHistoryDepth),
+    sessionActivityStartTimestamp = if (sessionActivityStartTimestamp == 0L) event.timestamp else minOf(sessionActivityStartTimestamp, event.timestamp),
+    sessionActivityEndTimestamp = maxOf(sessionActivityEndTimestamp, event.timestamp),
     sessionSpellDamageMap = run {
       val spellKey = event.spell.ifBlank { "Unknown" }
       this.sessionSpellDamageMap + (spellKey to ((this.sessionSpellDamageMap[spellKey] ?: 0L) + event.damage))
@@ -261,6 +263,8 @@ fun PlayerCard.postHealEvent(event: HealEvent): PlayerCard {
       )
     },
     recentHealEvents = (this.recentHealEvents + event).takeLast(eventHistoryDepth),
+    sessionActivityStartTimestamp = if (sessionActivityStartTimestamp == 0L) event.timestamp else minOf(sessionActivityStartTimestamp, event.timestamp),
+    sessionActivityEndTimestamp = maxOf(sessionActivityEndTimestamp, event.timestamp),
     sessionHealTotal = if (isOde && !allowOdeAsHeal) this.sessionHealTotal else this.sessionHealTotal + event.amount,
     sessionOdeHealsTotal = if (isOde) this.sessionOdeHealsTotal + event.amount else this.sessionOdeHealsTotal,
     sessionSpellHealMap = run {

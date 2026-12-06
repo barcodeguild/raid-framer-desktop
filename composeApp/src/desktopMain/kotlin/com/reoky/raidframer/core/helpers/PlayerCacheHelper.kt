@@ -74,6 +74,10 @@ fun PlayerCard.resetSession(): PlayerCard {
 
     // Session totals
     sessionSpellDamageMap = mapOf(),
+    sessionSpellHealMap = mapOf(),
+    sessionSpellCCMap = mapOf(),
+    sessionActivityStartTimestamp = 0L,
+    sessionActivityEndTimestamp = 0L,
     sessionDamageTotal = 0L,
     sessionHealTotal = 0L,
     sessionCCTotal = 0,
@@ -214,8 +218,6 @@ fun PlayerCard.resetSession(): PlayerCard {
     sessionDistressToPlayerBySpell = mapOf(),
     sessionSilenceToPlayer = mapOf(),
     sessionSilenceToPlayerBySpell = mapOf(),
-    sessionSpellHealMap = mapOf(),
-    sessionSpellCCMap = mapOf(),
     sessionSpellBuffMap = mapOf(),
     sessionSpellDebuffMap = mapOf(),
     recentKills = mapOf(),

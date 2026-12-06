@@ -133,6 +133,8 @@ data class PlayerCard(
   val sessionSpellDamageMap: Map<String, Long> = mapOf(), // spell name -> total damage dealt this session (never capped, used for accurate spell breakdown)
   val sessionSpellHealMap: Map<String, Long> = mapOf(), // spell name -> total healing done this session
   val sessionSpellCCMap: Map<String, Int> = mapOf(), // debuff name -> count of CC applied this session
+  val sessionActivityStartTimestamp: Long = 0L,
+  val sessionActivityEndTimestamp: Long = 0L,
   val sessionDamageTotal: Long = 0L,
   val sessionHealTotal: Long = 0L,
   val sessionCCTotal: Int = 0, // only crowd control effects (Snare, Stun, Silence, Trip, etc)
