@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.RadioButton
 import androidx.compose.material.RadioButtonDefaults
@@ -20,6 +19,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -77,27 +77,34 @@ fun PlayerDetailsSection(card: PlayerCard, onLeadershipChange: (Int) -> Unit) {
           if (gearScore <= 0) "Please Click on Player" else gearScore.toString(),
           valueColor = gearScoreColor
         )
-        DetailRow("Current Role", stringResource(LeadershipRole.fromInt(card.leaderships).friendlyNameRes), verticalPadding = 0.dp)
-        Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        DetailRow("Current Role", stringResource(LeadershipRole.fromInt(card.leaderships).friendlyNameRes))
+        Row(
+          modifier = Modifier.fillMaxWidth().padding(vertical = 2.dp),
+          verticalAlignment = Alignment.CenterVertically
+        ) {
           Text(text = "Build:", color = Color.LightGray, fontSize = 13.sp)
           Column(
-            modifier = Modifier.weight(1f).wrapContentWidth(Alignment.End),
-            horizontalAlignment = Alignment.CenterHorizontally
+            modifier = Modifier.weight(1f),
+            horizontalAlignment = Alignment.End
           ) {
-            Text(
-              text = spec?.takeUnless { it == SpecType.UNKNOWN }?.let { stringResource(it.localizedDisplayNameRes) } ?: card.currentBuild,
-              color = Color.White,
-              fontSize = 13.sp,
-              fontWeight = FontWeight.SemiBold
-            )
-            if (skillTrees.isNotEmpty()) {
-              Row(horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
-                skillTrees.forEach { tree ->
-                  Image(
-                    painter = skillTreeIconPainterFor(tree),
-                    contentDescription = stringResource(tree.localizedDisplayNameRes),
-                    modifier = Modifier.size(24.dp)
-                  )
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+              Text(
+                text = spec?.takeUnless { it == SpecType.UNKNOWN }?.let { stringResource(it.localizedDisplayNameRes) } ?: card.currentBuild,
+                color = Color.White,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                textAlign = TextAlign.Center,
+                maxLines = 1
+              )
+              if (skillTrees.isNotEmpty()) {
+                Row(horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
+                  skillTrees.forEach { tree ->
+                    Image(
+                      painter = skillTreeIconPainterFor(tree),
+                      contentDescription = stringResource(tree.localizedDisplayNameRes),
+                      modifier = Modifier.size(18.dp)
+                    )
+                  }
                 }
               }
             }
