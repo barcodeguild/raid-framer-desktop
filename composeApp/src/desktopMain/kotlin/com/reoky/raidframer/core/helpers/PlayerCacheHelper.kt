@@ -78,6 +78,7 @@ fun PlayerCard.resetSession(): PlayerCard {
     sessionSpellCCMap = mapOf(),
     sessionActivityStartTimestamp = 0L,
     sessionActivityEndTimestamp = 0L,
+    sessionActivityByMinute = mapOf(),
     sessionDamageTotal = 0L,
     sessionHealTotal = 0L,
     sessionCCTotal = 0,

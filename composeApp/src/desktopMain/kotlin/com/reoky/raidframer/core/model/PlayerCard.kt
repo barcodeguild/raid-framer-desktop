@@ -135,6 +135,7 @@ data class PlayerCard(
   val sessionSpellCCMap: Map<String, Int> = mapOf(), // debuff name -> count of CC applied this session
   val sessionActivityStartTimestamp: Long = 0L,
   val sessionActivityEndTimestamp: Long = 0L,
+  val sessionActivityByMinute: Map<Long, Long> = mapOf(),
   val sessionDamageTotal: Long = 0L,
   val sessionHealTotal: Long = 0L,
   val sessionCCTotal: Int = 0, // only crowd control effects (Snare, Stun, Silence, Trip, etc)

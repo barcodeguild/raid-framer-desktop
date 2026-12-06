@@ -75,6 +75,21 @@ private val eventHistoryDepth: Int get() = RFConfig.state.value.performanceEvent
 // Performance: configurable battle graph spell depth (max targets per player for BySpell maps)
 private val battleGraphSpellDepth: Int get() = RFConfig.state.value.performanceBattleGraphSpellDepth.coerceIn(10, 200)
 private const val MAX_SPELLS_PER_TARGET = 10
+private const val ACTIVITY_BUCKET_MILLIS = 60_000L
+private const val MAX_ACTIVITY_BUCKETS = 24 * 60
+
+private fun Map<Long, Long>.withActivity(timestamp: Long, amount: Long): Map<Long, Long> {
+  if (amount <= 0L) return this
+  val minute = timestamp / ACTIVITY_BUCKET_MILLIS
+  val previousLatestMinute = keys.maxOrNull() ?: minute
+  val latestMinute = maxOf(minute, previousLatestMinute)
+  if (minute < latestMinute - MAX_ACTIVITY_BUCKETS + 1) return this
+  val updated = this + (minute to ((this[minute] ?: 0L) + amount))
+  val oldestAllowedMinute = latestMinute - MAX_ACTIVITY_BUCKETS + 1
+  return if (latestMinute > previousLatestMinute && updated.keys.any { it < oldestAllowedMinute }) {
+    updated.filterKeys { it >= oldestAllowedMinute }
+  } else updated
+}
 
 /**
  * Caps a nested target→(spell→value) map to keep only the top [maxTargets] targets
@@ -190,6 +205,7 @@ fun PlayerCard.postDamageEvent(event: DamageEvent): PlayerCard {
       )
     },
     recentDamageEvents = (this.recentDamageEvents + event).takeLast(eventHistoryDepth),
+    sessionActivityByMinute = sessionActivityByMinute.withActivity(event.timestamp, event.damage.toLong()),
     sessionActivityStartTimestamp = if (sessionActivityStartTimestamp == 0L) event.timestamp else minOf(sessionActivityStartTimestamp, event.timestamp),
     sessionActivityEndTimestamp = maxOf(sessionActivityEndTimestamp, event.timestamp),
     sessionSpellDamageMap = run {
@@ -263,6 +279,10 @@ fun PlayerCard.postHealEvent(event: HealEvent): PlayerCard {
       )
     },
     recentHealEvents = (this.recentHealEvents + event).takeLast(eventHistoryDepth),
+    sessionActivityByMinute = sessionActivityByMinute.withActivity(
+      event.timestamp,
+      if (isOde && !allowOdeAsHeal) 0L else event.amount.toLong()
+    ),
     sessionActivityStartTimestamp = if (sessionActivityStartTimestamp == 0L) event.timestamp else minOf(sessionActivityStartTimestamp, event.timestamp),
     sessionActivityEndTimestamp = maxOf(sessionActivityEndTimestamp, event.timestamp),
     sessionHealTotal = if (isOde && !allowOdeAsHeal) this.sessionHealTotal else this.sessionHealTotal + event.amount,
@@ -666,6 +686,11 @@ fun PlayerCard.postDebuffAppliedEvent(event: DebuffAppliedEvent): PlayerCard {
       )
     ),
     recentDebuffAppliedEvents = (this.recentDebuffAppliedEvents + event).takeLast(eventHistoryDepth),
+    sessionActivityByMinute = if (isCC) sessionActivityByMinute.withActivity(event.timestamp, 1L) else sessionActivityByMinute,
+    sessionActivityStartTimestamp = if (isCC) {
+      if (sessionActivityStartTimestamp == 0L) event.timestamp else minOf(sessionActivityStartTimestamp, event.timestamp)
+    } else sessionActivityStartTimestamp,
+    sessionActivityEndTimestamp = if (isCC) maxOf(sessionActivityEndTimestamp, event.timestamp) else sessionActivityEndTimestamp,
     sessionDebuffTotal = this.sessionDebuffTotal + 1,
     sessionCharmTotal = if (isCharm) sessionCharmTotal + 1 else sessionCharmTotal,
     sessionSongsTotal = if (isSongs) this.sessionSongsTotal + 1 else this.sessionSongsTotal,

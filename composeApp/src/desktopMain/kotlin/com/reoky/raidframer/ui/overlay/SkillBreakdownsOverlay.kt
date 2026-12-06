@@ -25,6 +25,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.Text
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -46,8 +48,12 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.key.Key
@@ -212,7 +218,14 @@ fun SkillBreakdownsOverlay(wm: WindowManager?, window: androidx.compose.ui.awt.C
   val scope = rememberCoroutineScope()
   val focusManager = LocalFocusManager.current
   val playerListState = rememberLazyListState()
+  var currentTimeMillis by remember { mutableStateOf(System.currentTimeMillis()) }
 
+  LaunchedEffect(Unit) {
+    while (true) {
+      delay(15_000)
+      currentTimeMillis = System.currentTimeMillis()
+    }
+  }
   LaunchedEffect(Unit) {
     while (true) {
       delay(15_000)
@@ -466,7 +479,9 @@ fun SkillBreakdownsOverlay(wm: WindowManager?, window: androidx.compose.ui.awt.C
                 normalizeByActivity = normalizeByActivity,
                 rotatingStatIndex = rotatingStatIndex,
                 page = dashboardPage,
-                onPageChange = { dashboardPage = it }
+                onPageChange = { dashboardPage = it },
+                sessionStartTimestamp = displayedPlayers.minOfOrNull { it.sessionActivityStartTimestamp.takeIf { timestamp -> timestamp > 0L } ?: Long.MAX_VALUE }?.takeIf { it != Long.MAX_VALUE } ?: 0L,
+                currentTimeMillis = currentTimeMillis
               )
             }
             item(key = "detail-heading") { SectionHeading(stringResource(Res.string.skill_breakdowns_players)) }
@@ -632,7 +647,9 @@ private fun DashboardSection(
   normalizeByActivity: Boolean,
   rotatingStatIndex: Int,
   page: Int,
-  onPageChange: (Int) -> Unit
+  onPageChange: (Int) -> Unit,
+  sessionStartTimestamp: Long,
+  currentTimeMillis: Long
 ) {
   val damageLabel = stringResource(Res.string.skill_breakdowns_damage)
   val healsLabel = stringResource(Res.string.skill_breakdowns_heals)
@@ -728,11 +745,59 @@ private fun DashboardSection(
     val randomizedOrder = remember(player.name) { stats.indices.shuffled() }
     stats[randomizedOrder[rotatingStatIndex % randomizedOrder.size]]
   }
-  Column(
+  val activityPoints = remember(selectedPlayer?.name, selectedPlayer?.sessionActivityByMinute, sessionStartTimestamp, currentTimeMillis / 60_000L) {
+    selectedPlayer?.takeIf { sessionStartTimestamp > 0L }?.let { player ->
+      val startMinute = sessionStartTimestamp / 60_000L
+      val endMinute = (currentTimeMillis / 60_000L).coerceAtLeast(startMinute)
+      val duration = (endMinute - startMinute + 1).coerceAtLeast(1L)
+      val sampleCount = 120
+      val samples = FloatArray(sampleCount)
+      player.sessionActivityByMinute.forEach { (minute, amount) ->
+        if (minute in startMinute..endMinute) {
+          val index = (((minute - startMinute) * sampleCount) / duration).toInt().coerceIn(0, sampleCount - 1)
+          samples[index] += amount.toFloat()
+        }
+      }
+      samples.toList()
+    } ?: emptyList()
+  }
+  val latestActivityPoints = rememberUpdatedState(activityPoints)
+  val activityFrom = remember(selectedPlayer?.name) { mutableStateOf(activityPoints) }
+  val activityTarget = remember(selectedPlayer?.name) { mutableStateOf(activityPoints) }
+  val activityAnimation = remember(selectedPlayer?.name) { Animatable(1f) }
+  LaunchedEffect(selectedPlayer?.name) {
+    while (true) {
+      delay(1_500)
+      val progress = activityAnimation.value
+      val previousFrom = activityFrom.value
+      val previousTarget = activityTarget.value
+      val count = maxOf(previousFrom.size, previousTarget.size, latestActivityPoints.value.size)
+      activityFrom.value = List(count) { index ->
+        val from = previousFrom.getOrElse(index) { 0f }
+        val to = previousTarget.getOrElse(index) { 0f }
+        from + (to - from) * progress
+      }
+      activityTarget.value = latestActivityPoints.value
+      activityAnimation.snapTo(0f)
+      activityAnimation.animateTo(1f, animationSpec = tween(durationMillis = 1_200))
+    }
+  }
+  Box(
     Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 6.dp).clip(RoundedCornerShape(12.dp))
-      .background(Color(0xFF141414)).border(1.dp, RFColors.CardBorder, RoundedCornerShape(12.dp)).padding(14.dp),
-    verticalArrangement = Arrangement.spacedBy(10.dp)
+      .background(Color(0xFF141414)).border(1.dp, RFColors.CardBorder, RoundedCornerShape(12.dp))
   ) {
+    if (activityPoints.any { it > 0f }) {
+      ActivityBackdrop(
+        previous = activityFrom.value,
+        target = activityTarget.value,
+        progress = activityAnimation.value,
+        modifier = Modifier.matchParentSize()
+      )
+    }
+    Column(
+      Modifier.fillMaxWidth().padding(14.dp),
+      verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
       Column(Modifier.weight(1f)) {
         Text(stringResource(Res.string.skill_breakdowns_dashboard), color = RFColors.TextPrimary, fontSize = 17.sp, fontWeight = FontWeight.Bold)
@@ -801,6 +866,61 @@ private fun DashboardSection(
     } else {
       Text(stringResource(Res.string.skill_breakdowns_empty), color = RFColors.TextTertiary, fontSize = 11.sp)
     }
+    }
+  }
+}
+
+@Composable
+private fun ActivityBackdrop(previous: List<Float>, target: List<Float>, progress: Float, modifier: Modifier = Modifier) {
+  val count = maxOf(previous.size, target.size)
+  if (count < 2) return
+  val values = List(count) { index ->
+    val from = previous.getOrElse(index) { 0f }
+    val to = target.getOrElse(index) { 0f }
+    from + (to - from) * progress
+  }
+  val maxValue = values.maxOrNull()?.coerceAtLeast(1f) ?: 1f
+  Canvas(modifier) {
+    if (size.width <= 0f || size.height <= 0f) return@Canvas
+    val inset = 2.dp.toPx()
+    val graphHeight = size.height * 0.72f
+    val points = values.mapIndexed { index, value ->
+      Offset(
+        x = size.width * index / (count - 1),
+        y = size.height - inset - (value / maxValue) * graphHeight
+      )
+    }
+    val line = Path().apply {
+      moveTo(points.first().x, points.first().y)
+      for (index in 1 until points.size) {
+        val previousPoint = points[index - 1]
+        val point = points[index]
+        val middleX = (previousPoint.x + point.x) / 2f
+        quadraticTo(previousPoint.x, previousPoint.y, middleX, (previousPoint.y + point.y) / 2f)
+      }
+      val last = points.last()
+      lineTo(last.x, last.y)
+    }
+    val area = Path().apply {
+      addPath(line)
+      lineTo(size.width, size.height)
+      lineTo(0f, size.height)
+      close()
+    }
+    drawPath(
+      path = area,
+      brush = Brush.verticalGradient(
+        0f to Color.White.copy(alpha = 0.16f),
+        1f to Color.White.copy(alpha = 0.005f),
+        startY = 0f,
+        endY = size.height
+      )
+    )
+    drawPath(
+      path = line,
+      color = Color.White.copy(alpha = 0.28f),
+      style = Stroke(width = 1.5.dp.toPx(), cap = StrokeCap.Round)
+    )
   }
 }
 

@@ -417,10 +417,10 @@ val META_HEALER_SPECS = setOf<SpecType>(
   SpecType.ATHAME
 )
 val META_MAGE_SPECS = setOf<SpecType>(
-  SpecType.INSTIGATOR, SpecType.EQUALIZER, SpecType.REVENANT, SpecType.ARCANIST, SpecType.ENIGMATIST
+  SpecType.INSTIGATOR, SpecType.EQUALIZER, SpecType.REVENANT, SpecType.ARCANIST, SpecType.ENIGMATIST, SpecType.ENFORCER, SpecType.SPELLSINGER
 )
 val META_DANCER_SPECS = setOf<SpecType>(
-  SpecType.COMEDIAN, SpecType.SEAL_RESOLVER, SpecType.TOUGH_DANCER
+  SpecType.COMEDIAN, SpecType.SEAL_RESOLVER, SpecType.TOUGH_DANCER, SpecType.DARKNESS_SAVIOR
 )
 val META_RANGED_SPEC = setOf<SpecType>(
   SpecType.EBONSONG,
@@ -429,7 +429,10 @@ val META_RANGED_SPEC = setOf<SpecType>(
   SpecType.PRIVATEER,
   SpecType.LEADBITER,
   SpecType.TEMPEST,
-  SpecType.DEATHTRIGGER
+  SpecType.DEATHTRIGGER,
+  SpecType.BULWARK,
+  SpecType.SKULL_WARDEN,
+  SpecType.WRATHSLAYER
 )
 
 /*
