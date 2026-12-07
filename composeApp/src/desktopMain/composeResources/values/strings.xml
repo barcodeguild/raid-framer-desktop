@@ -261,7 +261,10 @@ The app will notify the in-game addon to shut down before removing files.</strin
     <string name="skill_breakdowns_stat_lifetime">Lifetime</string>
     <string name="skill_breakdowns_activity_normalize">Normalize by activity</string>
     <string name="skill_breakdowns_activity_normalize_on">Activity normalized</string>
-    <string name="skill_breakdowns_activity_normalize_hint">Damage and healing per active minute, estimated from each player’s first and last recorded damage/heal events (minimum 1 minute); this is a rate, not raw session output.</string>
+    <string name="skill_breakdowns_activity_normalize_hint">Damage and healing are converted to per-active-minute rates using each player’s first and last recorded damage/heal events (minimum 1 minute). Dashboard shares and leader comparisons use all displayed players, not just the selected player’s faction.</string>
+    <string name="skill_breakdowns_filter_all">All</string>
+    <string name="skill_breakdowns_filter_faction">Faction</string>
+    <string name="skill_breakdowns_filter_guild">Guild</string>
     <string name="skill_breakdowns_raw_values">Session totals</string>
     <string name="skill_breakdowns_per_minute">/ min</string>
     <string name="skill_breakdowns_prior_sessions">Prior session comparison</string>
