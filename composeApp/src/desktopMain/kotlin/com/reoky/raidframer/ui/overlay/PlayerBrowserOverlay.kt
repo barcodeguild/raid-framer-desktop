@@ -15,6 +15,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.Button
 import androidx.compose.material.ButtonDefaults
+import androidx.compose.material.AlertDialog
 import androidx.compose.material.Checkbox
 import androidx.compose.material.CheckboxDefaults
 import androidx.compose.material.DropdownMenu
@@ -59,6 +60,7 @@ import com.reoky.raidframer.core.helpers.getFactionHighlightColor
 import com.reoky.raidframer.core.helpers.humanReadableAbbreviation
 import com.reoky.raidframer.core.helpers.showCsvSaveChooser
 import com.reoky.raidframer.core.helpers.skillTreeIconPainterFor
+import com.reoky.raidframer.core.interactor.PlayerCacheInteractor
 import com.reoky.raidframer.core.model.Faction
 import com.reoky.raidframer.core.pocket.PocketDraftCoordinator
 import com.reoky.raidframer.ui.LocalDragLock
@@ -143,6 +145,7 @@ fun PlayerBrowserOverlay(wm: WindowManager?) {
   var activeIndex by remember { mutableStateOf(-1) }
   var selected by remember { mutableStateOf<PlayerCacheEntity?>(null) }
   var flyout by remember { mutableStateOf<PlayerCacheEntity?>(null) }
+  var deleteConfirmation by remember { mutableStateOf<PlayerCacheEntity?>(null) }
   var sortKey by remember { mutableStateOf("damage") }
   var descending by remember { mutableStateOf(true) }
   var factionFilter by remember { mutableStateOf("All") }
@@ -277,6 +280,14 @@ fun PlayerBrowserOverlay(wm: WindowManager?) {
     searchFocused = false
     focusManager.clearFocus()
     syncBrowserDragLock()
+  }
+
+  fun updateFaction(player: PlayerCacheEntity, faction: Faction) {
+    PlayerCacheInteractor.updatePlayerFactionFor(player.playerName, faction)
+    val updated = player.copy(identity = player.identity.copy(lastKnownFaction = faction.value))
+    allPlayers = allPlayers.map { if (it.playerName == player.playerName) updated else it }
+    selected = updated
+    flyout = updated
   }
 
   fun openJournalFor(name: String) {
@@ -580,17 +591,76 @@ fun PlayerBrowserOverlay(wm: WindowManager?) {
                 "${fp.lastKnownGuild} • ${fp.lastKnownSpec} • GS ${fp.lastKnownGearScore} • ${stringResource(roleLabelRes(fp.leaderships))}",
                 color = RFColors.TextSecondary, fontSize = 11.sp)
               Spacer(Modifier.height(8.dp))
+              Text("Faction", color = RFColors.TextTertiary, fontSize = 10.sp, fontWeight = FontWeight.Bold)
+              Spacer(Modifier.height(4.dp))
+              MiniDropdown(
+                "Faction: ${fp.lastKnownFaction}",
+                listOf(Faction.NUIA.value, Faction.HARANYA.value, Faction.PIRATE.value, Faction.UNKNOWN.value)
+              ) { value -> updateFaction(fp, Faction.fromString(value)) }
+              Spacer(Modifier.height(8.dp))
               Text(lifetimeTotalsText, color = RFColors.TextTertiary, fontSize = 10.sp, fontWeight = FontWeight.Bold)
               Spacer(Modifier.height(4.dp))
-              BROWSER_STATS.forEach { def ->
-                Row(Modifier.fillMaxWidth().padding(vertical = 1.dp), verticalAlignment = Alignment.CenterVertically) {
-                  Text(def.label, color = RFColors.TextSecondary, fontSize = 11.sp, modifier = Modifier.weight(1f))
-                  Text(def.extract(fp).humanReadableAbbreviation(), color = def.color, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+              val statsPerColumn = (BROWSER_STATS.size + 2) / 3
+              Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                for (column in 0 until 3) {
+                  Column(Modifier.weight(1f)) {
+                    BROWSER_STATS.drop(column * statsPerColumn).take(statsPerColumn).forEach { def ->
+                      Row(
+                        Modifier.fillMaxWidth().padding(vertical = 1.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                      ) {
+                        Text(
+                          def.label,
+                          color = RFColors.TextSecondary,
+                          fontSize = 8.sp,
+                          maxLines = 1,
+                          overflow = TextOverflow.Ellipsis,
+                          modifier = Modifier.weight(1f)
+                        )
+                        Text(
+                          def.extract(fp).humanReadableAbbreviation(),
+                          color = def.color,
+                          fontSize = 8.sp,
+                          fontWeight = FontWeight.Bold
+                        )
+                      }
+                    }
+                  }
                 }
+              }
+              Spacer(Modifier.weight(1f))
+              Button(
+                onClick = { deleteConfirmation = fp },
+                colors = ButtonDefaults.buttonColors(backgroundColor = RFColors.AccentRed),
+                modifier = Modifier.fillMaxWidth()
+              ) {
+                Text("Delete from Player Cache", color = Color.White, fontSize = 12.sp)
               }
             }
           }
         }
+      }
+      deleteConfirmation?.let { player ->
+        AlertDialog(
+          onDismissRequest = { deleteConfirmation = null },
+          title = { Text("Delete player cache?") },
+          text = { Text("Remove ${player.playerName} and their cached lifetime data? This cannot be undone.") },
+          confirmButton = {
+            Button(onClick = {
+              PlayerCacheInteractor.deletePlayerFromCache(player.playerName)
+              allPlayers = allPlayers.filterNot { it.playerName == player.playerName }
+              checked = checked - player.playerName
+              selected = null
+              flyout = null
+              deleteConfirmation = null
+            }, colors = ButtonDefaults.buttonColors(backgroundColor = RFColors.AccentRed)) {
+              Text("Delete", color = Color.White)
+            }
+          },
+          dismissButton = {
+            Button(onClick = { deleteConfirmation = null }) { Text("Cancel") }
+          }
+        )
       }
     }
   }

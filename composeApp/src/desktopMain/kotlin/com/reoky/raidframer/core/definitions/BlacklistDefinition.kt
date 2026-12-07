@@ -74,6 +74,14 @@ val blacklistedBuffIds: Set<Int> = setOf(
   6851, // Battle Hymn
 )
 
+// Player names that should never have a player card created or persisted.
+val blacklistedPlayerNames: Set<String> = setOf(
+  "Thunderbolt" // Spell area effect that can be misidentified as a player
+)
+
+fun isBlacklistedPlayerName(playerName: String): Boolean =
+  blacklistedPlayerNames.any { it.equals(playerName.trim(), ignoreCase = true) }
+
 // Names of debuffs to blacklist (fallback for when IDs aren't available)
 val blacklistedDebuffNames: Set<String> = setOf(
   "Unknown",

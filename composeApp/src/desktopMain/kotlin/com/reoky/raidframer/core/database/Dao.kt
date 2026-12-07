@@ -69,6 +69,9 @@ interface PlayerCacheDao {
   @Insert(onConflict = OnConflictStrategy.REPLACE)
   suspend fun insert(cache: PlayerCacheEntity)
 
+  @Query("DELETE FROM player_cache WHERE playerName = :name")
+  suspend fun deletePlayerCache(name: String)
+
   @Query("SELECT COUNT(*) FROM player_cache")
   suspend fun getPlayerCount(): Int
 }

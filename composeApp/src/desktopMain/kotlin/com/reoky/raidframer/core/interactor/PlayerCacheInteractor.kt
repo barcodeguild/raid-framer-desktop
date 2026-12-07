@@ -11,6 +11,7 @@ import com.reoky.raidframer.core.calc.RaidOrganizer
 import com.reoky.raidframer.core.config.RFConfig
 import com.reoky.raidframer.core.database.*
 import com.reoky.raidframer.core.definitions.SkillTreeType
+import com.reoky.raidframer.core.definitions.isBlacklistedPlayerName
 import com.reoky.raidframer.core.definitions.SpecType
 import com.reoky.raidframer.core.definitions.findSkillTreeForSpell
 import com.reoky.raidframer.core.definitions.petSkillWhitelist
@@ -565,6 +566,7 @@ object PlayerCacheInteractor : Interactor() {
    * NOTE: This method must be called within a mutex.withLock block as it is not thread-safe on its own.
    */
   private fun createCardIfNoneExists(cid: String? = null, playerName: String) {
+    if (isBlacklistedPlayerName(playerName)) return
     if (!cards.containsKey(playerName)) {
       var cached = runBlocking {
         RFDao.playerCacheDao.getPlayerCacheFor(playerName)
@@ -635,6 +637,7 @@ object PlayerCacheInteractor : Interactor() {
    *         was already cached or has no database row.
    */
   suspend fun loadPlayerFromDbIfExists(playerName: String): Boolean {
+    if (isBlacklistedPlayerName(playerName)) return false
     if (cards.containsKey(playerName)) return false
     val cached = RFDao.playerCacheDao.getPlayerCacheFor(playerName) ?: return false
     val previousSpec = cached.lastKnownSpec.ifBlank { SpecType.UNKNOWN.name }
@@ -1357,6 +1360,19 @@ object PlayerCacheInteractor : Interactor() {
             RFDao.playerCacheDao.insert(it)
           }
         }
+      }
+    }
+  }
+
+  /**
+   * Removes a player's cached card and persisted cache entry.
+   */
+  fun deletePlayerFromCache(playerName: String) {
+    scope.launch {
+      mutex.withLock {
+        cards.remove(playerName)
+        preSessionCacheSnapshot.remove(playerName)
+        RFDao.playerCacheDao.deletePlayerCache(playerName)
       }
     }
   }
