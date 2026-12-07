@@ -1,3 +1,5 @@
+@file:OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
+
 package com.reoky.raidframer.ui.overlay
 
 import androidx.compose.foundation.Image
@@ -24,8 +26,16 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.material.DropdownMenu
+import androidx.compose.material.DropdownMenuItem
+import androidx.compose.material.MaterialTheme
 import androidx.compose.material.Text
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.LinearEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -64,6 +74,7 @@ import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.onPointerEvent
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -73,6 +84,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.StringResource
 import com.reoky.raidframer.core.definitions.SpecType
+import com.reoky.raidframer.core.definitions.findDebuffById
+import com.reoky.raidframer.core.definitions.findDebuffByName
 import com.reoky.raidframer.core.definitions.localizedDisplayNameRes
 import com.reoky.raidframer.core.definitions.sortedByDisplayOrder
 import com.reoky.raidframer.core.database.lifetimeTotalCCDelivered
@@ -114,6 +127,9 @@ import raid_framer_desktop.composeapp.generated.resources.skill_breakdowns_stat_
 import raid_framer_desktop.composeapp.generated.resources.skill_breakdowns_activity_normalize
 import raid_framer_desktop.composeapp.generated.resources.skill_breakdowns_activity_normalize_hint
 import raid_framer_desktop.composeapp.generated.resources.skill_breakdowns_activity_normalize_on
+import raid_framer_desktop.composeapp.generated.resources.skill_breakdowns_filter_all
+import raid_framer_desktop.composeapp.generated.resources.skill_breakdowns_filter_faction
+import raid_framer_desktop.composeapp.generated.resources.skill_breakdowns_filter_guild
 import raid_framer_desktop.composeapp.generated.resources.skill_breakdowns_per_minute
 import raid_framer_desktop.composeapp.generated.resources.skill_breakdowns_empty
 import raid_framer_desktop.composeapp.generated.resources.skill_breakdowns_empty_title
@@ -204,6 +220,10 @@ fun SkillBreakdownsOverlay(wm: WindowManager?, window: androidx.compose.ui.awt.C
   var metric by remember { mutableStateOf(PlayerCacheInteractor.SkillBreakdownMetric.DAMAGE) }
   var query by remember { mutableStateOf("") }
   var factionQuery by remember { mutableStateOf("") }
+  var guildFilter by remember { mutableStateOf("") }
+  var factionFilter by remember { mutableStateOf("") }
+  var guildFilterExpanded by remember { mutableStateOf(false) }
+  var factionFilterExpanded by remember { mutableStateOf(false) }
   var searchFocused by remember { mutableStateOf(false) }
   var dropdownVisible by remember { mutableStateOf(false) }
   var selectionHold by remember { mutableStateOf(false) }
@@ -282,8 +302,12 @@ fun SkillBreakdownsOverlay(wm: WindowManager?, window: androidx.compose.ui.awt.C
     scope.launch { playerListState.animateScrollToItem(0) }
   }
 
-  val visiblePlayers = remember(displayedPlayers, query) {
-    displayedPlayers.filter { it.name.contains(query.trim(), ignoreCase = true) }
+  val visiblePlayers = remember(displayedPlayers, query, guildFilter, factionFilter) {
+    displayedPlayers.filter { player ->
+      player.name.contains(query.trim(), ignoreCase = true) &&
+        (guildFilter.isBlank() || player.lastKnownGuild.equals(guildFilter, ignoreCase = true)) &&
+        (factionFilter.isBlank() || player.lastKnownFaction.equals(factionFilter, ignoreCase = true))
+    }
   }
   LaunchedEffect(searchFocused, tab) {
     if (!searchFocused) {
@@ -389,6 +413,48 @@ fun SkillBreakdownsOverlay(wm: WindowManager?, window: androidx.compose.ui.awt.C
           )
         }
       } else {
+        val allLabel = stringResource(Res.string.skill_breakdowns_filter_all)
+        val guildLabel = stringResource(Res.string.skill_breakdowns_filter_guild)
+        val factionFilterLabel = stringResource(Res.string.skill_breakdowns_filter_faction)
+        val guildOptions = listOf("" to allLabel) + displayedPlayers.map { it.lastKnownGuild.trim() }.filter { it.isNotBlank() }.distinct().sorted().map { it to it }
+        Box {
+          ControlButton(if (guildFilter.isBlank()) guildLabel else guildFilter, guildFilterExpanded) { guildFilterExpanded = true }
+          MaterialTheme(colors = MaterialTheme.colors.copy(surface = RFColors.CardBackground)) {
+            DropdownMenu(
+              expanded = guildFilterExpanded,
+              onDismissRequest = { guildFilterExpanded = false },
+              modifier = Modifier.border(1.dp, RFColors.CardBorder, RoundedCornerShape(8.dp))
+            ) {
+              guildOptions.forEach { (value, label) ->
+                DropdownMenuItem(onClick = { guildFilter = value; guildFilterExpanded = false }) {
+                  Text(label, color = RFColors.TextPrimary)
+                }
+              }
+            }
+          }
+        }
+        Box {
+          val selectedFactionLabel = when (factionFilter) {
+            Faction.PIRATE.value -> factionLabel(Faction.PIRATE)
+            Faction.NUIA.value -> factionLabel(Faction.NUIA)
+            Faction.HARANYA.value -> factionLabel(Faction.HARANYA)
+            else -> factionFilterLabel
+          }
+          ControlButton(selectedFactionLabel, factionFilterExpanded) { factionFilterExpanded = true }
+          MaterialTheme(colors = MaterialTheme.colors.copy(surface = RFColors.CardBackground)) {
+            DropdownMenu(
+              expanded = factionFilterExpanded,
+              onDismissRequest = { factionFilterExpanded = false },
+              modifier = Modifier.border(1.dp, RFColors.CardBorder, RoundedCornerShape(8.dp))
+            ) {
+              listOf("" to allLabel, Faction.PIRATE.value to factionLabel(Faction.PIRATE), Faction.NUIA.value to factionLabel(Faction.NUIA), Faction.HARANYA.value to factionLabel(Faction.HARANYA)).forEach { (value, label) ->
+                DropdownMenuItem(onClick = { factionFilter = value; factionFilterExpanded = false }) {
+                  Text(label, color = RFColors.TextPrimary)
+                }
+              }
+            }
+          }
+        }
         Spacer(Modifier.weight(1f))
         Column(
           Modifier.widthIn(max = 300.dp).fillMaxWidth().onGloballyPositioned { playerSearchBounds = it.boundsInRoot() }
@@ -473,17 +539,21 @@ fun SkillBreakdownsOverlay(wm: WindowManager?, window: androidx.compose.ui.awt.C
         LazyColumn(Modifier.fillMaxSize().padding(horizontal = 8.dp), playerListState, verticalArrangement = Arrangement.spacedBy(8.dp)) {
           if (!isSearching) {
             item(key = "dashboard") {
+              BoxWithConstraints(Modifier.fillMaxWidth()) {
               DashboardSection(
-                players = displayedPlayers,
-                selectedPlayer = displayedPlayers.firstOrNull { it.name == selectedPlayerName },
+                players = visiblePlayers,
+                livePlayers = players,
+                wideLayout = maxWidth >= 1_100.dp,
+                selectedPlayer = visiblePlayers.firstOrNull { it.name == selectedPlayerName } ?: visiblePlayers.firstOrNull(),
                 normalizeByActivity = normalizeByActivity,
                 rotatingStatIndex = rotatingStatIndex,
                 page = dashboardPage,
                 onPageChange = { dashboardPage = it },
-                sessionStartTimestamp = displayedPlayers.minOfOrNull { it.sessionActivityStartTimestamp.takeIf { timestamp -> timestamp > 0L } ?: Long.MAX_VALUE }?.takeIf { it != Long.MAX_VALUE } ?: 0L,
+                sessionStartTimestamp = visiblePlayers.minOfOrNull { it.sessionActivityStartTimestamp.takeIf { timestamp -> timestamp > 0L } ?: Long.MAX_VALUE }?.takeIf { it != Long.MAX_VALUE } ?: 0L,
                 currentTimeMillis = currentTimeMillis
-              )
-            }
+                )
+                }
+              }
             item(key = "detail-heading") { SectionHeading(stringResource(Res.string.skill_breakdowns_players)) }
           }
           item(key = "masonry") {
@@ -640,10 +710,13 @@ private fun EmptyCover(title: String? = null, message: String) {
 private data class DashboardMetric(val label: String, val sessionValue: Double, val total: Double, val leader: Double, val color: Color)
 private data class DashboardStat(val label: StringResource, val color: Color, val value: (PlayerCard) -> Long)
 
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 private fun DashboardSection(
   players: List<PlayerCard>,
+  livePlayers: List<PlayerCard>,
   selectedPlayer: PlayerCard?,
+  wideLayout: Boolean,
   normalizeByActivity: Boolean,
   rotatingStatIndex: Int,
   page: Int,
@@ -710,9 +783,10 @@ private fun DashboardSection(
     DashboardStat(Res.string.player_card_stat_mana_barrier, RFColors.manaBarrierBlue) { it.sessionManaBarrierTotal.toLong() },
     DashboardStat(Res.string.player_card_stat_revive, RFColors.reviveGhostWhite) { it.sessionReviveTotal.toLong() }
   )
-  val pageCount = (allStats.size + 2) / 3
+  val metricCount = if (wideLayout) 4 else 3
+  val pageCount = (allStats.size + metricCount - 1) / metricCount
   val currentPage = page.coerceIn(0, pageCount - 1)
-  val pageStats = allStats.drop(currentPage * 3).take(3)
+  val pageStats = allStats.drop(currentPage * metricCount).take(metricCount)
   val values = pageStats.map { stat ->
     val label = stringResource(stat.label)
     fun value(player: PlayerCard): Double {
@@ -745,6 +819,24 @@ private fun DashboardSection(
     val randomizedOrder = remember(player.name) { stats.indices.shuffled() }
     stats[randomizedOrder[rotatingStatIndex % randomizedOrder.size]]
   }
+  val liveSelectedPlayer = livePlayers.firstOrNull { it.name == selectedPlayer?.name } ?: selectedPlayer
+  val latestCombatEventAt = maxOf(
+    liveSelectedPlayer?.recentDamageEvents?.maxOfOrNull { it.timestamp } ?: 0L,
+    liveSelectedPlayer?.recentHealEvents?.maxOfOrNull { it.timestamp } ?: 0L,
+    liveSelectedPlayer?.recentDebuffAppliedEvents
+      ?.filter { event -> (findDebuffById(event.debuffId)?.consideredCC ?: findDebuffByName(event.debuff)?.consideredCC) == true }
+      ?.maxOfOrNull { it.timestamp } ?: 0L
+  )
+  val dashboardFactionColor = selectedPlayer?.let { factionHighlightColor(Faction.fromString(it.lastKnownFaction)) } ?: RFColors.TextPrimary
+  val combatPulse = remember(liveSelectedPlayer?.name) { Animatable(0f) }
+  LaunchedEffect(liveSelectedPlayer?.name, latestCombatEventAt) {
+    if (latestCombatEventAt > 0L) {
+      combatPulse.snapTo(0.78f)
+      combatPulse.animateTo(0f, animationSpec = tween(durationMillis = 1_100))
+    }
+  }
+  var pointerPosition by remember(liveSelectedPlayer?.name) { mutableStateOf(Offset(-1f, -1f)) }
+  var backdropSize by remember { mutableStateOf(androidx.compose.ui.unit.IntSize.Zero) }
   val activityPoints = remember(selectedPlayer?.name, selectedPlayer?.sessionActivityByMinute, sessionStartTimestamp, currentTimeMillis / 60_000L) {
     selectedPlayer?.takeIf { sessionStartTimestamp > 0L }?.let { player ->
       val startMinute = sessionStartTimestamp / 60_000L
@@ -782,18 +874,39 @@ private fun DashboardSection(
       activityAnimation.animateTo(1f, animationSpec = tween(durationMillis = 1_200))
     }
   }
+  val latticeTransition = rememberInfiniteTransition()
+  val latticePhase by latticeTransition.animateFloat(
+    initialValue = 0f,
+    targetValue = ActivityBackdropGeometry.PHASE_CYCLE_RADIANS,
+    animationSpec = infiniteRepeatable(
+      tween(durationMillis = 30_000, easing = LinearEasing),
+      repeatMode = RepeatMode.Restart
+    )
+  )
   Box(
-    Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 6.dp).clip(RoundedCornerShape(12.dp))
+    Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 6.dp)
+      .onSizeChanged { backdropSize = it }
+      .onPointerEvent(PointerEventType.Move) { event ->
+        val position = event.changes.first().position
+        pointerPosition = Offset(
+          (position.x / backdropSize.width.coerceAtLeast(1)).coerceIn(0f, 1f),
+          (position.y / backdropSize.height.coerceAtLeast(1)).coerceIn(0f, 1f)
+        )
+      }
+      .onPointerEvent(PointerEventType.Exit) { pointerPosition = Offset(-1f, -1f) }
+      .clip(RoundedCornerShape(12.dp))
       .background(Color(0xFF141414)).border(1.dp, RFColors.CardBorder, RoundedCornerShape(12.dp))
   ) {
-    if (activityPoints.any { it > 0f }) {
-      ActivityBackdrop(
-        previous = activityFrom.value,
-        target = activityTarget.value,
-        progress = activityAnimation.value,
-        modifier = Modifier.matchParentSize()
-      )
-    }
+    ActivityBackdrop(
+      previous = activityFrom.value.ifEmpty { List(120) { 0f } },
+      target = activityTarget.value.ifEmpty { List(120) { 0f } },
+      progress = activityAnimation.value,
+      phase = latticePhase,
+      combatPulse = combatPulse.value,
+      factionColor = dashboardFactionColor,
+      pointerPosition = pointerPosition,
+      modifier = Modifier.matchParentSize()
+    )
     Column(
       Modifier.fillMaxWidth().padding(14.dp),
       verticalArrangement = Arrangement.spacedBy(10.dp)
@@ -818,7 +931,10 @@ private fun DashboardSection(
       }
     }
     if (selectedPlayer != null) {
-      Text(selectedPlayer.name, color = factionHighlightColor(Faction.fromString(selectedPlayer.lastKnownFaction)), fontSize = 15.sp, fontWeight = FontWeight.Bold)
+      Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+        Text(selectedPlayer.name, color = factionHighlightColor(Faction.fromString(selectedPlayer.lastKnownFaction)), fontSize = 15.sp, fontWeight = FontWeight.Bold)
+        if (selectedPlayer.lastKnownGuild.isNotBlank()) Text("<${selectedPlayer.lastKnownGuild}>", color = RFColors.TextSecondary, fontSize = 11.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+      }
       Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
         Row(Modifier.weight(1.8f), horizontalArrangement = Arrangement.spacedBy(4.dp), verticalAlignment = Alignment.CenterVertically) {
           values.forEach { metric ->
@@ -841,7 +957,7 @@ private fun DashboardSection(
           }
         }
         Column(
-          Modifier.weight(1.2f).clip(RoundedCornerShape(7.dp)).background(Color(0xFF202020)).padding(9.dp),
+          Modifier.weight(1.2f).clip(RoundedCornerShape(7.dp)).background(Color(0xB3202020)).padding(9.dp),
           verticalArrangement = Arrangement.spacedBy(7.dp)
         ) {
           Text(stringResource(Res.string.skill_breakdowns_comparison), color = RFColors.TextTertiary, fontSize = 9.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -871,56 +987,90 @@ private fun DashboardSection(
 }
 
 @Composable
-private fun ActivityBackdrop(previous: List<Float>, target: List<Float>, progress: Float, modifier: Modifier = Modifier) {
+private fun ActivityBackdrop(
+  previous: List<Float>,
+  target: List<Float>,
+  progress: Float,
+  phase: Float,
+  combatPulse: Float,
+  factionColor: Color,
+  pointerPosition: Offset,
+  modifier: Modifier = Modifier
+) {
   val count = maxOf(previous.size, target.size)
-  if (count < 2) return
   val values = List(count) { index ->
     val from = previous.getOrElse(index) { 0f }
     val to = target.getOrElse(index) { 0f }
     from + (to - from) * progress
   }
   val maxValue = values.maxOrNull()?.coerceAtLeast(1f) ?: 1f
+  val activity = ActivityBackdropGeometry.smoothActivity(values.map { (it / maxValue).coerceIn(0f, 1f) })
   Canvas(modifier) {
     if (size.width <= 0f || size.height <= 0f) return@Canvas
-    val inset = 2.dp.toPx()
-    val graphHeight = size.height * 0.72f
-    val points = values.mapIndexed { index, value ->
-      Offset(
-        x = size.width * index / (count - 1),
-        y = size.height - inset - (value / maxValue) * graphHeight
+    val lineColor = lerp(Color.White, factionColor, combatPulse.coerceIn(0f, 1f) * 0.82f)
+    val eventAnchor = ActivityBackdropGeometry.eventAnchor(size.width, size.height, phase)
+    val factionGlow = combatPulse.coerceIn(0f, 1f)
+    if (factionGlow > 0f) {
+      drawCircle(
+        Brush.radialGradient(
+          colors = listOf(factionColor.copy(alpha = factionGlow * 0.15f), Color.Transparent),
+          center = eventAnchor,
+          radius = size.height * 1.1f
+        ),
+        radius = size.height * 1.1f,
+        center = eventAnchor
       )
     }
-    val line = Path().apply {
-      moveTo(points.first().x, points.first().y)
-      for (index in 1 until points.size) {
-        val previousPoint = points[index - 1]
-        val point = points[index]
-        val middleX = (previousPoint.x + point.x) / 2f
-        quadraticTo(previousPoint.x, previousPoint.y, middleX, (previousPoint.y + point.y) / 2f)
+
+    fun ribbonPoint(t: Float, ribbon: Int): Offset {
+      return ActivityBackdropGeometry.point(
+        t = t,
+        ribbon = ribbon,
+        width = size.width,
+        height = size.height,
+        phase = phase,
+        activity = activity,
+        pointerPosition = pointerPosition,
+        combatPulse = combatPulse
+      )
+    }
+
+    val ribbonCount = ActivityBackdropGeometry.RIBBON_COUNT
+    val nodeColumns = ActivityBackdropGeometry.NODE_COLUMNS
+    for (ribbon in 0 until ribbonCount) {
+      val path = Path()
+      val segments = 96
+      for (segment in 0..segments) {
+        val t = -ActivityBackdropGeometry.EDGE_OVERSCAN +
+          (1f + ActivityBackdropGeometry.EDGE_OVERSCAN * 2f) * segment / segments
+        val p = ribbonPoint(t, ribbon)
+        if (segment == 0) path.moveTo(p.x, p.y) else path.lineTo(p.x, p.y)
       }
-      val last = points.last()
-      lineTo(last.x, last.y)
+      val ribbonAlpha = 0.035f + (ribbon % 3) * 0.012f
+      drawPath(path, lineColor.copy(alpha = ribbonAlpha * 0.42f), style = Stroke(width = 5.dp.toPx(), cap = StrokeCap.Round))
+      drawPath(path, lineColor.copy(alpha = ribbonAlpha), style = Stroke(width = 0.85.dp.toPx(), cap = StrokeCap.Round))
     }
-    val area = Path().apply {
-      addPath(line)
-      lineTo(size.width, size.height)
-      lineTo(0f, size.height)
-      close()
+
+    for (ribbon in 0 until ribbonCount - 1) {
+      for (column in 0 until nodeColumns) {
+        val t = (column + 0.5f) / nodeColumns
+        val upper = ribbonPoint(t, ribbon)
+        val lower = ribbonPoint(t + 0.014f, ribbon + 1)
+        val nodeColor = lineColor.copy(alpha = 0.055f + factionGlow * 0.06f)
+        drawLine(nodeColor, upper, lower, strokeWidth = 0.55.dp.toPx())
+      }
     }
-    drawPath(
-      path = area,
-      brush = Brush.verticalGradient(
-        0f to Color.White.copy(alpha = 0.16f),
-        1f to Color.White.copy(alpha = 0.005f),
-        startY = 0f,
-        endY = size.height
-      )
-    )
-    drawPath(
-      path = line,
-      color = Color.White.copy(alpha = 0.28f),
-      style = Stroke(width = 1.5.dp.toPx(), cap = StrokeCap.Round)
-    )
+
+    for (ribbon in 0 until ribbonCount) {
+      for (column in 0 until nodeColumns) {
+        val t = (column + 0.5f + (ribbon % 2) * 0.5f) / nodeColumns
+        val node = ribbonPoint(t, ribbon)
+        val pulse = 0.5f + 0.5f * kotlin.math.sin(phase * 2f + column * 0.71f + ribbon * 1.9f)
+        val alpha = 0.07f + pulse * 0.05f + factionGlow * 0.1f
+        drawCircle(lineColor.copy(alpha = alpha * 0.35f), radius = (2.4f + pulse * 1.2f).dp.toPx(), center = node)
+        drawCircle(lineColor.copy(alpha = alpha), radius = (0.55f + pulse * 0.35f).dp.toPx(), center = node)
+      }
+    }
   }
 }
 
@@ -974,6 +1124,7 @@ private fun PlayerSkillCard(
       Box(Modifier.width(3.dp).height(58.dp).clip(RoundedCornerShape(2.dp)).background(if (selected) RFColors.AccentRed else factionColor))
       Column(Modifier.weight(1f).padding(start = 9.dp), verticalArrangement = Arrangement.Center) {
         Text(player.name, color = factionColor, fontSize = 13.sp, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        if (player.lastKnownGuild.isNotBlank()) Text("<${player.lastKnownGuild}>", color = RFColors.TextSecondary, fontSize = 9.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         Row(
           Modifier.padding(top = 2.dp),
           verticalAlignment = Alignment.CenterVertically,
