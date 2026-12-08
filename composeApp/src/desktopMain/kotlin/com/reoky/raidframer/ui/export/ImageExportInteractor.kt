@@ -895,14 +895,25 @@ val coherenceRecordingMs: Long,
                 getString(Res.string.settings_skill_breakdown_players_title)
               )
               val playerImage = SkillBreakdownPngRenderer.renderPlayers(
-                players, config.exportSkillBreakdownPlayerCount, config.exportSkillBreakdownSpellCount, skillStrings
+                players,
+                config.exportSkillBreakdownPlayerCount,
+                config.exportSkillBreakdownSpellCount,
+                skillStrings,
+                sessionTitle,
+                config.lastSessionStart
               )
               val playersFile = exportDir.resolve("${safeFileName(sessionTitle)}_SkillBreakdowns_Top${config.exportSkillBreakdownPlayerCount}_${language.code}.png").toFile()
               try { ImageIO.write(playerImage, "png", playersFile) } finally { playerImage.flush() }
               outputs += playersFile
               _progress.value = ExportProgress(true, (outputs.size.toFloat() / (languages.size * 2)), outputs.size, languages.size * 2, language.code, "Skill breakdowns")
 
-              val factionImage = SkillBreakdownPngRenderer.renderFactions(factions, config.exportSkillBreakdownSpellCount, skillStrings)
+              val factionImage = SkillBreakdownPngRenderer.renderFactions(
+                factions,
+                config.exportSkillBreakdownSpellCount,
+                skillStrings,
+                sessionTitle,
+                config.lastSessionStart
+              )
               val factionFile = exportDir.resolve("${safeFileName(sessionTitle)}_FactionSkillBreakdowns_${language.code}.png").toFile()
               try { ImageIO.write(factionImage, "png", factionFile) } finally { factionImage.flush() }
               outputs += factionFile

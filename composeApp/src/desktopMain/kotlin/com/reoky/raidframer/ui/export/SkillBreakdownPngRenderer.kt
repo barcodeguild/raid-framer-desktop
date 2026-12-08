@@ -24,6 +24,9 @@ import java.awt.GradientPaint
 import java.awt.RenderingHints
 import java.awt.image.BufferedImage
 import java.net.URI
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import javax.imageio.ImageIO
 import kotlin.math.max
@@ -46,12 +49,16 @@ internal object SkillBreakdownPngRenderer {
   private val damage = Color(RFColors.dpsOrange.toArgb(), true)
   private val heals = Color(RFColors.healsGreen.toArgb(), true)
   private val cc = Color(RFColors.ccCyan.toArgb(), true)
-  private val pirate = Color(RFColors.killsPirateRed.toArgb(), true)
-  private val nuia = Color(RFColors.killsNuiaOrange.toArgb(), true)
-  private val haranya = Color(RFColors.killsHaranyaGreen.toArgb(), true)
   private val categoryColors = listOf(damage, heals, cc)
 
-  fun renderPlayers(players: List<PlayerCard>, playerLimit: Int, spellLimit: Int, strings: List<String>): BufferedImage {
+  fun renderPlayers(
+    players: List<PlayerCard>,
+    playerLimit: Int,
+    spellLimit: Int,
+    strings: List<String>,
+    sessionTitle: String,
+    sessionStart: Long
+  ): BufferedImage {
     val ranked = players.asSequence()
       .filter { it.isRealPlayer && (it.sessionDamageTotal > 0 || it.sessionHealTotal > 0 || it.sessionCCTotal > 0) }
       .sortedByDescending { it.pvpPerformancePoints() }
@@ -75,7 +82,13 @@ internal object SkillBreakdownPngRenderer {
     val image = newImage(height)
     val g = image.createGraphics()
     setup(g)
-    drawHeader(g, strings[15], "${strings[4]}: ${ranked.size} · ${strings[5]}: ${visibleSpellCount}")
+    drawHeader(
+      g,
+      strings[15],
+      "${strings[4]}: ${ranked.size} · ${strings[5]}: $visibleSpellCount",
+      sessionTitle,
+      sessionStart
+    )
     cards.forEach { card ->
       drawPlayerCard(g, card, cardWidth, strings, visibleSpellCount)
     }
@@ -86,56 +99,76 @@ internal object SkillBreakdownPngRenderer {
   fun renderFactions(
     totals: Map<PlayerCacheInteractor.SkillBreakdownMetric, List<PlayerCacheInteractor.SkillFactionTotals>>,
     spellLimit: Int,
-    strings: List<String>
+    strings: List<String>,
+    sessionTitle: String,
+    sessionStart: Long
   ): BufferedImage {
     val maxRows = spellLimit.coerceIn(1, 50)
     val metricValues = PlayerCacheInteractor.SkillBreakdownMetric.entries.map { metric ->
       metric to totals[metric].orEmpty()
     }
-    val sectionGap = 14
-    val columnGap = 18
+    val sectionGap = 18
+    val columnGap = 14
     val contentWidth = WIDTH - MARGIN * 2
-    val columnWidth = (contentWidth - columnGap * 2) / 3
-    val sectionHeight = 76 + maxRows * 26
+    val cardColumns = 5
+    val cardWidth = (contentWidth - columnGap * (cardColumns - 1)) / cardColumns
+    val cardHeight = 82
+    val cardsPerRow = cardColumns
+    val sectionHeaderHeight = 46
+    val gridRows = (maxRows + cardsPerRow - 1) / cardsPerRow
+    val sectionHeight = sectionHeaderHeight + gridRows * (cardHeight + 10) + 12
     val imageHeight = HEADER_HEIGHT + metricValues.size * sectionHeight + (metricValues.size - 1) * sectionGap + MARGIN
     val image = newImage(imageHeight)
     val g = image.createGraphics()
     setup(g)
-    drawHeader(g, strings[7], "${strings[12]} · ${strings[13]} · ${strings[14]}")
+    drawHeader(
+      g,
+      strings[7],
+      "${strings[12]} · ${strings[13]} · ${strings[14]}",
+      sessionTitle,
+      sessionStart
+    )
+    val factions = listOf(
+      Triple(strings[8], Faction.HARANYA, { row: PlayerCacheInteractor.SkillFactionTotals -> row.haranya }),
+      Triple(strings[9], Faction.NUIA, { row: PlayerCacheInteractor.SkillFactionTotals -> row.nuia }),
+      Triple(strings[10], Faction.PIRATE, { row: PlayerCacheInteractor.SkillFactionTotals -> row.pirate })
+    ).map { (label, faction, amountFor) -> Triple(label, factionColor(faction), amountFor) }
+
     metricValues.forEachIndexed { sectionIndex, (metric, rows) ->
       val sectionY = HEADER_HEIGHT + sectionIndex * (sectionHeight + sectionGap)
-      val metricColor = metricColor(metric)
-      drawCard(g, MARGIN, sectionY, contentWidth, sectionHeight)
-      drawLegendMarker(g, MARGIN + 22, sectionY + 28, metricColor)
-      drawText(g, metricLabel(metric, strings), MARGIN + 38, sectionY + 33, 20, metricColor, bold = true)
+      val metricAccent = metricColor(metric)
+      drawLegendMarker(g, MARGIN, sectionY + 19, metricAccent)
+      drawText(g, metricLabel(metric, strings), MARGIN + 14, sectionY + 30, 21, metricAccent, bold = true)
 
-      val factions = listOf(
-        Triple(strings[8], haranya, { row: PlayerCacheInteractor.SkillFactionTotals -> row.haranya }),
-        Triple(strings[9], nuia, { row: PlayerCacheInteractor.SkillFactionTotals -> row.nuia }),
-        Triple(strings[10], pirate, { row: PlayerCacheInteractor.SkillFactionTotals -> row.pirate })
-      )
-      factions.forEachIndexed { factionIndex, (label, factionColor, amountFor) ->
-        val columnX = MARGIN + factionIndex * (columnWidth + columnGap)
-        val headerY = sectionY + 58
-        g.color = factionColor
-        g.fillRoundRect(columnX + 18, headerY - 9, 8, 8, 5, 5)
-        drawText(g, label, columnX + 34, headerY, 12, factionColor, bold = true)
-        val factionRows = rows.asSequence()
-          .map { it to amountFor(it) }
-          .filter { (_, amount) -> amount > 0L }
-          .sortedByDescending { (_, amount) -> amount }
-          .take(maxRows)
-          .toList()
-        val maxAmount = factionRows.maxOfOrNull { it.second }?.coerceAtLeast(1L) ?: 1L
-        val nameWidth = (columnWidth * 0.37).toInt()
-        val amountWidth = 58
-        val barWidth = (columnWidth - nameWidth - amountWidth - 82).coerceAtLeast(24)
-        val barX = columnX + 18 + nameWidth
-        factionRows.forEachIndexed { rowIndex, (row, amount) ->
-          val rowY = sectionY + 77 + rowIndex * 26
-          drawText(g, row.spell.take(26), columnX + 18, rowY + 12, 11, primary, bold = true)
-          drawProgress(g, barX, rowY + 3, barWidth, 8, amount.toDouble() / maxAmount, factionColor)
-          drawText(g, amount.humanReadableAbbreviation(), columnX + columnWidth - amountWidth - 14, rowY + 12, 10, secondary, bold = true)
+      val rankedSpells = rows.asSequence()
+        .filter { it.haranya > 0L || it.nuia > 0L || it.pirate > 0L }
+        .sortedByDescending { it.haranya + it.nuia + it.pirate }
+        .take(maxRows)
+        .toList()
+      rankedSpells.forEachIndexed { spellIndex, row ->
+        val column = spellIndex % cardColumns
+        val gridRow = spellIndex / cardColumns
+        val cardX = MARGIN + column * (cardWidth + columnGap)
+        val cardY = sectionY + sectionHeaderHeight + gridRow * (cardHeight + 10)
+        drawCard(g, cardX, cardY, cardWidth, cardHeight)
+        drawText(g, row.spell.take(40), cardX + 12, cardY + 19, 13, primary, bold = true)
+
+        val amounts = listOf(row.haranya, row.nuia, row.pirate)
+        val maxAmount = amounts.maxOrNull()?.coerceAtLeast(1L) ?: 1L
+        val factionColumnGap = 8
+        val factionColumnWidth = (cardWidth - 24 - factionColumnGap * 2) / 3
+        factions.forEachIndexed { factionIndex, (label, factionColor, _) ->
+          val amount = amounts[factionIndex]
+          val columnX = cardX + 12 + factionIndex * (factionColumnWidth + factionColumnGap)
+          val amountText = amount.humanReadableAbbreviation()
+          g.font = Font(Font.SANS_SERIF, Font.BOLD, 10)
+          val valueWidth = g.fontMetrics.stringWidth(amountText).coerceAtLeast(26)
+          val valueX = columnX + factionColumnWidth - valueWidth
+          val labelText = fitText(g, label, (valueX - columnX - 4).coerceAtLeast(1), 9, bold = true)
+          drawText(g, labelText, columnX, cardY + 43, 9, factionColor, bold = true)
+          drawText(g, amountText, valueX, cardY + 43, 10, factionColor, bold = true)
+          val barY = cardY + 52
+          drawProgress(g, columnX, barY, factionColumnWidth, 8, amount.toDouble() / maxAmount, factionColor)
         }
       }
     }
@@ -178,12 +211,19 @@ internal object SkillBreakdownPngRenderer {
         Faction.PIRATE -> strings[10]
         Faction.UNKNOWN -> ""
       }
-      drawText(g, factionLabel, emblemX - 8, y + 66, 9, card.accent, bold = true)
+      g.font = Font(Font.SANS_SERIF, Font.BOLD, 9)
+      val labelWidth = g.fontMetrics.stringWidth(factionLabel)
+      drawText(g, factionLabel, emblemX + (emblemSize - labelWidth) / 2, y + 66, 9, card.accent, bold = true)
     }
-    drawText(g, "#${card.rank}", x + width - 108, y + 25, 12, secondary, bold = true)
-
-    drawText(g, player.name.take(25), x + 18, y + 25, 17, card.accent, bold = true)
-    if (player.lastKnownGuild.isNotBlank()) drawText(g, "<${player.lastKnownGuild.take(27)}>", x + 18, y + 42, 10, secondary)
+    val rankText = "${card.rank}."
+    drawText(g, rankText, x + 18, y + 27, 17, secondary, bold = true)
+    val nameX = x + 58
+    val nameWidth = (emblemX - nameX - 12).coerceAtLeast(40)
+    drawText(g, fitText(g, player.name, nameWidth, 17, bold = true), nameX, y + 27, 17, card.accent, bold = true)
+    if (player.lastKnownGuild.isNotBlank()) {
+      val guildWidth = (emblemX - x - 26).coerceAtLeast(32)
+      drawText(g, fitText(g, "<${player.lastKnownGuild}>", guildWidth, 10), x + 18, y + 47, 10, secondary)
+    }
 
     val spec = SpecType.fromName(player.currentBuild)
     val trees = spec?.takeUnless { it == SpecType.UNKNOWN }?.trees.orEmpty().take(3)
@@ -195,7 +235,16 @@ internal object SkillBreakdownPngRenderer {
 
     val treeY = y + 70
     val treeStartX = x + 18
-    trees.forEachIndexed { index, tree -> loadSkillTreeImage(tree)?.let { g.drawImage(it, treeStartX + index * 31, treeY, 27, 27, null) } }
+    trees.forEachIndexed { index, tree ->
+      loadSkillTreeImage(tree)?.let { icon ->
+        val iconX = treeStartX + index * 31
+        val iconSize = 27
+        val scale = minOf(iconSize.toDouble() / icon.width, iconSize.toDouble() / icon.height)
+        val drawWidth = (icon.width * scale).toInt().coerceAtLeast(1)
+        val drawHeight = (icon.height * scale).toInt().coerceAtLeast(1)
+        g.drawImage(icon, iconX + (iconSize - drawWidth) / 2, treeY + (iconSize - drawHeight) / 2, drawWidth, drawHeight, null)
+      }
+    }
 
     val statY = y + 105
     val statGap = 6
@@ -210,7 +259,7 @@ internal object SkillBreakdownPngRenderer {
       g.color = Color(color.red, color.green, color.blue, 28)
       g.fillRoundRect(sx, statY, statWidth, 32, 7, 7)
       drawText(g, label, sx + 7, statY + 12, 8, color, bold = true)
-      drawText(g, value, sx + 7, statY + 26, 10, primary, bold = true)
+      drawText(g, value, sx + 7, statY + 26, 11, primary, bold = true)
     }
     var groupY = y + 151
     card.groups.forEachIndexed { index, group ->
@@ -231,10 +280,10 @@ internal object SkillBreakdownPngRenderer {
         val barWidth = (width - nameWidth - valueWidth - 54).coerceAtLeast(12)
         visible.forEachIndexed { spellIndex, (name, value) ->
           val rowY = groupY + 19 + spellIndex * 18
-          drawText(g, "${spellIndex + 1}.", x + 18, rowY + 9, 8, tertiary)
-          drawText(g, name.take(22), x + 36, rowY + 9, 9, primary)
+          drawText(g, "${spellIndex + 1}.", x + 18, rowY + 10, 9, tertiary)
+          drawText(g, name.take(22), x + 36, rowY + 10, 10, primary)
           drawProgress(g, barX, rowY + 1, barWidth, 8, value.toDouble() / maxValue, group.color)
-          drawText(g, value.humanReadableAbbreviation(), x + width - 18 - valueWidth, rowY + 9, 8, group.color, bold = true)
+          drawText(g, value.humanReadableAbbreviation(), x + width - 18 - valueWidth, rowY + 10, 9, group.color, bold = true)
         }
         groupY += 22 + visible.size * 18
       }
@@ -272,15 +321,19 @@ internal object SkillBreakdownPngRenderer {
     g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON)
   }
 
-  private fun drawHeader(g: java.awt.Graphics2D, title: String, subtitle: String) {
+  private fun drawHeader(g: java.awt.Graphics2D, title: String, subtitle: String, sessionTitle: String, sessionStart: Long) {
     val logo = loadLogo()
     if (logo != null) {
       g.drawImage(logo, MARGIN, 30, 72, 72, null)
       logo.flush()
     }
     val textX = MARGIN + 88
-    drawText(g, title, textX, 66, 32, primary, bold = true)
-    drawText(g, subtitle, textX + 1, 97, 15, secondary)
+    val sessionDate = sessionStart.takeIf { it > 0L }?.let { SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(Date(it)) }.orEmpty()
+    val headerTextWidth = WIDTH - MARGIN - textX
+    drawText(g, fitText(g, title, headerTextWidth, 30, bold = true), textX, 56, 30, primary, bold = true)
+    drawText(g, fitText(g, subtitle, headerTextWidth, 14), textX + 1, 82, 14, secondary)
+    val metadata = listOf(sessionTitle.ifBlank { "session" }, sessionDate).filter { it.isNotBlank() }.joinToString(" · ")
+    drawText(g, fitText(g, metadata, headerTextWidth, 13), textX + 1, 105, 13, tertiary)
     g.color = neutralDivider
     g.stroke = BasicStroke(2f)
     g.drawLine(textX, 121, WIDTH - MARGIN, 121)
@@ -322,7 +375,7 @@ internal object SkillBreakdownPngRenderer {
 
   private fun renderSvgToAwtImage(svgBytes: ByteArray, targetSize: Int): BufferedImage? {
     return try {
-      val nativeSize = 24
+      val nativeSize = 64
       val svgDom = SVGDOM(Data.makeFromBytes(svgBytes))
       val surface = org.jetbrains.skia.Surface.makeRasterN32Premul(nativeSize, nativeSize)
       surface.canvas.clear(0x00000000)
@@ -387,6 +440,15 @@ internal object SkillBreakdownPngRenderer {
     g.font = Font(Font.SANS_SERIF, if (bold) Font.BOLD else Font.PLAIN, size)
     g.color = color
     g.drawString(text, x, y)
+  }
+
+  private fun fitText(g: java.awt.Graphics2D, text: String, maxWidth: Int, size: Int, bold: Boolean = false): String {
+    g.font = Font(Font.SANS_SERIF, if (bold) Font.BOLD else Font.PLAIN, size)
+    if (g.fontMetrics.stringWidth(text) <= maxWidth) return text
+    val ellipsis = "…"
+    var end = text.length
+    while (end > 0 && g.fontMetrics.stringWidth(text.substring(0, end) + ellipsis) > maxWidth) end--
+    return text.substring(0, end) + ellipsis
   }
 
   private fun factionColor(faction: Faction): Color = Color(factionHighlightColor(faction).toArgb(), true)
