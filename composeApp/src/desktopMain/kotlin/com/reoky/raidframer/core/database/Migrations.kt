@@ -929,3 +929,15 @@ val MIGRATION_57_58 = object : Migration(57, 58) {
       .use { it.step() }
   }
 }
+
+// Added skill breakdown PNG export preferences
+val MIGRATION_58_59 = object : Migration(58, 59) {
+  override fun migrate(connection: SQLiteConnection) {
+    connection.prepare("ALTER TABLE config ADD COLUMN exportSkillBreakdownsEnabled INTEGER NOT NULL DEFAULT 0")
+      .use { it.step() }
+    connection.prepare("ALTER TABLE config ADD COLUMN exportSkillBreakdownPlayerCount INTEGER NOT NULL DEFAULT 50")
+      .use { it.step() }
+    connection.prepare("ALTER TABLE config ADD COLUMN exportSkillBreakdownSpellCount INTEGER NOT NULL DEFAULT 7")
+      .use { it.step() }
+  }
+}

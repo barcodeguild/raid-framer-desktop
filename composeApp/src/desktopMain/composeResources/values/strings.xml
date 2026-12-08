@@ -1745,4 +1745,31 @@ This will allow the app to use this seed table as a reference for player data.</
 
     <!-- Player Search Box -->
     <string name="player_search_placeholder">Enter player name...</string>
+    <!-- Skill breakdown PNG export -->
+    <string name="settings_skill_breakdown_player_title">Skill Breakdowns</string>
+    <string name="settings_skill_breakdown_export_toggle">Export skill breakdown PNGs</string>
+    <string name="settings_skill_breakdown_player_count">Players in ranked image</string>
+    <string name="settings_skill_breakdown_top_performers">Top %1$s Performers</string>
+    <string name="settings_skill_breakdown_spell_count">Spells per category</string>
+    <string name="settings_skill_breakdown_top_spells_count">Top %1$s Spells</string>
+    <string name="settings_skill_breakdown_export_count">PNG files per export: %1$d</string>
+    <string name="settings_skill_breakdown_export_now">Export skill breakdowns now</string>
+    <string name="settings_skill_breakdown_damage">Damage</string>
+    <string name="settings_skill_breakdown_heals">Heals</string>
+    <string name="settings_skill_breakdown_cc">CC</string>
+    <string name="settings_skill_breakdown_top_players">Top players</string>
+    <string name="settings_skill_breakdown_top_spells">Top spells per category</string>
+    <string name="settings_skill_breakdown_no_recorded_skills">No recorded skills</string>
+    <string name="settings_skill_breakdown_faction_title">Faction skill breakdown</string>
+    <string name="settings_skill_breakdown_haranya">Haranya</string>
+    <string name="settings_skill_breakdown_nuia">Nuia</string>
+    <string name="settings_skill_breakdown_pirate">Pirate</string>
+    <string name="settings_skill_breakdown_total">Total</string>
+    <string name="settings_skill_breakdown_metric_damage">Damage</string>
+    <string name="settings_skill_breakdown_metric_heals">Heals</string>
+    <string name="settings_skill_breakdown_metric_cc">Crowd Control</string>
+    <string name="settings_skill_breakdown_players_title">Player Skill Breakdowns</string>
+    <string name="settings_skill_breakdown_close_prompt">Skill PNGs are still being processed. Keep the app open until they finish or cancel this close request.</string>
+    <string name="settings_skill_breakdown_wait">Wait for exports</string>
+    <string name="settings_skill_breakdown_waiting">Waiting for skill PNG exports to finish.</string>
 </resources>

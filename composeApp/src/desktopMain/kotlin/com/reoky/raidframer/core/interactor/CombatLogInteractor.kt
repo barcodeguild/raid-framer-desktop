@@ -103,6 +103,7 @@ object CombatLogInteractor : Interactor() {
       )}
       if (!abort) {
         exportSummaryImage(durationMs)
+        ImageExportInteractor.exportSkillBreakdowns(sessionTitle)
       }
       Log.info(TAG, "Combat log recording stopped")
     }

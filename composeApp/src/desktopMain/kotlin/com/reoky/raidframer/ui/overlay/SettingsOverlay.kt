@@ -1003,6 +1003,43 @@ private fun ExportSettingsPanel(wm: WindowManager?) {
       onCheckedChange = { isChecked -> RFConfig.update { it.copy(exportHidePirateWhenUnranked = isChecked) } },
       label = stringResource(Res.string.settings_export_hide_pirate)
     )
+    SettingsCheckbox(
+      checked = config.exportSkillBreakdownsEnabled,
+      onCheckedChange = { checked -> RFConfig.update { it.copy(exportSkillBreakdownsEnabled = checked) } },
+      label = stringResource(Res.string.settings_skill_breakdown_export_toggle)
+    )
+    SettingsDropdown(
+      selected = config.exportSkillBreakdownPlayerCount.toString(),
+      options = listOf("50", "100"),
+      onSelect = { selected -> RFConfig.update { it.copy(exportSkillBreakdownPlayerCount = selected.toInt()) } },
+      label = stringResource(Res.string.settings_skill_breakdown_player_count),
+      optionLabel = { stringResource(Res.string.settings_skill_breakdown_top_performers, it) }
+    )
+    SettingsDropdown(
+      selected = config.exportSkillBreakdownSpellCount.toString(),
+      options = listOf("5", "7", "10", "15"),
+      onSelect = { selected -> RFConfig.update { it.copy(exportSkillBreakdownSpellCount = selected.toInt()) } },
+      label = stringResource(Res.string.settings_skill_breakdown_spell_count),
+      optionLabel = { stringResource(Res.string.settings_skill_breakdown_top_spells_count, it) }
+    )
+    SettingsHint(
+      text = stringResource(Res.string.settings_skill_breakdown_export_count, ImageExportInteractor.skillBreakdownPngCount()),
+      fontSize = 11.sp,
+      modifier = Modifier.padding(top = 4.dp)
+    )
+    Button(
+      onClick = { scope.launch { ImageExportInteractor.exportSkillBreakdowns() } },
+      enabled = config.exportSkillBreakdownsEnabled && !exportProgress.isExporting,
+      colors = ButtonDefaults.buttonColors(RFColors.AccentRed),
+      modifier = Modifier.fillMaxWidth().padding(top = 4.dp)
+    ) {
+      Text(
+        text = stringResource(Res.string.settings_skill_breakdown_export_now),
+        color = Color.White,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 13.sp
+      )
+    }
 
     Spacer(modifier = Modifier.height(8.dp))
     Button(

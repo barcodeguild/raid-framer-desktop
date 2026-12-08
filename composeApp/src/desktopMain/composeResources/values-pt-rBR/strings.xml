@@ -668,6 +668,31 @@ O monitoramento ao vivo está desativado durante a repetição.</string>
     <string name="settings_export_hide_pirate">Ocultar colunas de piratas quando nenhum estiver no top 50</string>
     <string name="settings_export_storage_estimate">PNG ~10-15 MB cada; JSON bruto ~100-250 MB por sessão.</string>
     <string name="settings_export_directory_not_found">Diretório não encontrado</string>
+    <string name="settings_skill_breakdown_export_toggle">Exportar PNGs de análise de habilidades</string>
+    <string name="settings_skill_breakdown_player_count">Jogadores na imagem de classificação</string>
+    <string name="settings_skill_breakdown_top_performers">Melhores %1$s jogadores</string>
+    <string name="settings_skill_breakdown_spell_count">Habilidades por categoria</string>
+    <string name="settings_skill_breakdown_top_spells_count">Melhores %1$s habilidades</string>
+    <string name="settings_skill_breakdown_export_count">Arquivos PNG por exportação: %1$d</string>
+    <string name="settings_skill_breakdown_export_now">Exportar análises agora</string>
+    <string name="settings_skill_breakdown_damage">Dano</string>
+    <string name="settings_skill_breakdown_heals">Curas</string>
+    <string name="settings_skill_breakdown_cc">Controle</string>
+    <string name="settings_skill_breakdown_top_players">Melhores jogadores</string>
+    <string name="settings_skill_breakdown_top_spells">Melhores habilidades por categoria</string>
+    <string name="settings_skill_breakdown_no_recorded_skills">Nenhuma habilidade registrada</string>
+    <string name="settings_skill_breakdown_faction_title">Análise de habilidades por facção</string>
+    <string name="settings_skill_breakdown_haranya">Haranya</string>
+    <string name="settings_skill_breakdown_nuia">Nuia</string>
+    <string name="settings_skill_breakdown_pirate">Pirata</string>
+    <string name="settings_skill_breakdown_total">Total</string>
+    <string name="settings_skill_breakdown_metric_damage">Dano</string>
+    <string name="settings_skill_breakdown_metric_heals">Curas</string>
+    <string name="settings_skill_breakdown_metric_cc">Controle de grupo</string>
+    <string name="settings_skill_breakdown_players_title">Análise de habilidades dos jogadores</string>
+    <string name="settings_skill_breakdown_close_prompt">Os PNGs de habilidades ainda estão sendo processados. Mantenha o app aberto até terminarem ou cancele este fechamento.</string>
+    <string name="settings_skill_breakdown_wait">Aguardar exportações</string>
+    <string name="settings_skill_breakdown_waiting">Aguardando a conclusão das exportações de PNG de habilidades.</string>
 
     <!-- About / Update Strings -->
     <string name="settings_about_title">Sobre</string>

@@ -58,6 +58,9 @@ import com.reoky.raidframer.core.config.RFConfig
 import com.reoky.raidframer.quitAfterSessionStop
 import com.reoky.raidframer.ui.dialog.updateDialog
 import com.reoky.raidframer.ui.export.ImageExportInteractor
+import com.reoky.raidframer.ui.dialog.RFDialog
+import raid_framer_desktop.composeapp.generated.resources.general_cancel
+import kotlinx.coroutines.flow.first
 import androidx.compose.material.LinearProgressIndicator
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.rememberScrollState
@@ -105,6 +108,9 @@ import raid_framer_desktop.composeapp.generated.resources.app_tray_reset_positio
 import raid_framer_desktop.composeapp.generated.resources.general_settings
 import raid_framer_desktop.composeapp.generated.resources.general_exit
 import raid_framer_desktop.composeapp.generated.resources.skill_breakdowns_title
+import raid_framer_desktop.composeapp.generated.resources.settings_skill_breakdown_close_prompt
+import raid_framer_desktop.composeapp.generated.resources.settings_skill_breakdown_wait
+import raid_framer_desktop.composeapp.generated.resources.settings_skill_breakdown_waiting
 import raid_framer_desktop.composeapp.generated.resources.tray_copy_screenshot_to_clipboard
 
 @Preview
@@ -124,6 +130,15 @@ fun CombatOverlay(wm: WindowManager? = null, window: ComposeWindow? = null) {
 
   val scope = rememberCoroutineScope()
   val exportProgress by ImageExportInteractor.progress.collectAsState()
+  var showCloseDuringExportDialog by remember { mutableStateOf(false) }
+  val requestClose: () -> Unit = {
+    if (ImageExportInteractor.skillBreakdownExporting.value || CombatLogInteractor.isRecording.value || CombatLogInteractor.isExporting) {
+      showCloseDuringExportDialog = true
+    } else {
+      scope.launch { quitAfterSessionStop() }
+      Unit
+    }
+  }
 
   LaunchedEffect(Unit) {
     Log.debug("CombatOverlay", "Actual Skiko render API: ${renderApi.name}")
@@ -318,7 +333,7 @@ fun CombatOverlay(wm: WindowManager? = null, window: ComposeWindow? = null) {
       if (config.combatOverlayAsTooltipEnabled) {
         TitleBarComponent(
           title = stringResource(Res.string.settings_combat_overlay_title),
-          onClose = { scope.launch { quitAfterSessionStop() } },
+          onClose = requestClose,
           captureActions = if (window != null && wm != null) titleBarCaptureActions(
             window, wm, stringResource(Res.string.settings_combat_overlay_title)
           ) else null
@@ -369,7 +384,7 @@ fun CombatOverlay(wm: WindowManager? = null, window: ComposeWindow? = null) {
             Box {
               val closeInteractionSource = remember { MutableInteractionSource() }
               val isCloseHovered by closeInteractionSource.collectIsHoveredAsState()
-              IconButton(onClick = { scope.launch { quitAfterSessionStop() } }, modifier = Modifier.size(32.dp)) {
+              IconButton(onClick = requestClose, modifier = Modifier.size(32.dp)) {
                 Text(text = "\uf00d", fontFamily = FontsHelper.faSolid(), fontSize = 16.sp, color = if (isCloseHovered) Color.Red else Color.White, modifier = Modifier.hoverable(interactionSource = closeInteractionSource))
               }
               if (isCloseHovered) {
@@ -491,7 +506,7 @@ fun CombatOverlay(wm: WindowManager? = null, window: ComposeWindow? = null) {
                       add(MenuEntry("\uf128", stringResource(Res.string.tray_help), onClick = dismissAnd { wm?.openWindow(OverlayType.HELP) }))
                       add(MenuEntry("\uf013", stringResource(Res.string.general_settings), dividerAfter = true, onClick = dismissAnd { wm?.openWindow(OverlayType.SETTINGS) }))
                       add(MenuEntry("\uf0e2", stringResource(Res.string.app_tray_reset_positions), onClick = dismissAnd { wm?.resetAllWindowPositions() }))
-                      add(MenuEntry("\uf011", stringResource(Res.string.general_exit), onClick = dismissAnd { scope.launch { quitAfterSessionStop() } }))
+                      add(MenuEntry("\uf011", stringResource(Res.string.general_exit), onClick = dismissAnd { requestClose() }))
                     }
                     BoxWithConstraints(modifier = Modifier.padding(horizontal = 4.dp, vertical = 2.dp)) {
                       // 26.dp rows + ~1.dp dividers; pick 2 cols when it fits, else 3.
@@ -914,6 +929,23 @@ fun CombatOverlay(wm: WindowManager? = null, window: ComposeWindow? = null) {
           )
         }
       }
+    }
+    if (showCloseDuringExportDialog) {
+      RFDialog(
+        title = stringResource(if (ImageExportInteractor.skillBreakdownExporting.value || CombatLogInteractor.isExporting) Res.string.settings_skill_breakdown_waiting else Res.string.settings_skill_breakdown_wait),
+        text = stringResource(Res.string.settings_skill_breakdown_close_prompt),
+        onDismissRequest = { showCloseDuringExportDialog = false },
+        dismissOnClickOutside = false,
+        confirmLabel = stringResource(Res.string.settings_skill_breakdown_wait),
+        onConfirm = {
+          showCloseDuringExportDialog = false
+          scope.launch {
+            ImageExportInteractor.skillBreakdownExporting.first { !it }
+            quitAfterSessionStop()
+          }
+        },
+        dismissLabel = stringResource(Res.string.general_cancel)
+      )
     }
     // Watermark footer — faint version/ode status for screenshots
     // Uses align(BottomEnd) inside the Box parent so it takes zero layout space.

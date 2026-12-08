@@ -667,6 +667,31 @@
     <string name="settings_export_hide_pirate">当没有海盗进入前 50 名时隐藏海盗列</string>
     <string name="settings_export_storage_estimate">PNG 每个约 10-15 MB；原始 JSON 每次会话约 100-250 MB。</string>
     <string name="settings_export_directory_not_found">目录未找到</string>
+    <string name="settings_skill_breakdown_export_toggle">导出技能分析 PNG</string>
+    <string name="settings_skill_breakdown_player_count">排名图片中的玩家数</string>
+    <string name="settings_skill_breakdown_top_performers">前 %1$s 名玩家</string>
+    <string name="settings_skill_breakdown_spell_count">每类技能数</string>
+    <string name="settings_skill_breakdown_top_spells_count">前 %1$s 个技能</string>
+    <string name="settings_skill_breakdown_export_count">每次导出的 PNG 文件数：%1$d</string>
+    <string name="settings_skill_breakdown_export_now">立即导出技能分析</string>
+    <string name="settings_skill_breakdown_damage">伤害</string>
+    <string name="settings_skill_breakdown_heals">治疗</string>
+    <string name="settings_skill_breakdown_cc">控制</string>
+    <string name="settings_skill_breakdown_top_players">顶尖玩家</string>
+    <string name="settings_skill_breakdown_top_spells">每类顶尖技能</string>
+    <string name="settings_skill_breakdown_no_recorded_skills">没有已记录的技能</string>
+    <string name="settings_skill_breakdown_faction_title">阵营技能分析</string>
+    <string name="settings_skill_breakdown_haranya">哈里拉</string>
+    <string name="settings_skill_breakdown_nuia">努亚</string>
+    <string name="settings_skill_breakdown_pirate">海盗</string>
+    <string name="settings_skill_breakdown_total">总计</string>
+    <string name="settings_skill_breakdown_metric_damage">伤害</string>
+    <string name="settings_skill_breakdown_metric_heals">治疗</string>
+    <string name="settings_skill_breakdown_metric_cc">控制</string>
+    <string name="settings_skill_breakdown_players_title">玩家技能分析</string>
+    <string name="settings_skill_breakdown_close_prompt">技能 PNG 仍在处理中。请保持应用开启直至完成，或取消本次关闭操作。</string>
+    <string name="settings_skill_breakdown_wait">等待导出完成</string>
+    <string name="settings_skill_breakdown_waiting">正在等待技能 PNG 导出完成。</string>
 
     <!-- About / Update Strings -->
     <string name="settings_about_title">关于</string>
