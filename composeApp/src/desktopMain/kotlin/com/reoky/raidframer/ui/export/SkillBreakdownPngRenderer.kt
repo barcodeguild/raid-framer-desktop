@@ -190,7 +190,7 @@ internal object SkillBreakdownPngRenderer {
   )
 
   private fun playerCardHeight(groups: List<SpellGroup>, spellLimit: Int): Int =
-    154 + groups.sumOf { 22 + it.entries.take(spellLimit).size.coerceAtLeast(1) * 18 + 8 }
+    147 + groups.sumOf { 22 + it.entries.take(spellLimit).size.coerceAtLeast(1) * 18 + 8 }
 
   private fun drawPlayerCard(g: java.awt.Graphics2D, card: PlayerExportCard, width: Int, strings: List<String>, spellLimit: Int) {
     val player = card.player
@@ -216,29 +216,42 @@ internal object SkillBreakdownPngRenderer {
       drawText(g, factionLabel, emblemX + (emblemSize - labelWidth) / 2, y + 66, 9, card.accent, bold = true)
     }
     val rankText = "${card.rank}."
-    drawText(g, rankText, x + 18, y + 27, 17, secondary, bold = true)
-    val nameX = x + 58
-    val nameWidth = (emblemX - nameX - 12).coerceAtLeast(40)
-    drawText(g, fitText(g, player.name, nameWidth, 17, bold = true), nameX, y + 27, 17, card.accent, bold = true)
-    if (player.lastKnownGuild.isNotBlank()) {
-      val guildWidth = (emblemX - x - 26).coerceAtLeast(32)
-      drawText(g, fitText(g, "<${player.lastKnownGuild}>", guildWidth, 10), x + 18, y + 47, 10, secondary)
+    g.font = Font(Font.SANS_SERIF, Font.BOLD, 17)
+    val rankWidth = g.fontMetrics.stringWidth(rankText)
+    val rankX = x + 18
+    drawText(g, rankText, rankX, y + 27, 17, secondary, bold = true)
+    val nameX = rankX + rankWidth + 8
+    val headerWidth = (emblemX - nameX - 12).coerceAtLeast(40)
+    val guildText = player.lastKnownGuild.takeIf { it.isNotBlank() }?.let { "<$it>" }
+    val guildMaxWidth = if (guildText == null) 0 else (headerWidth * 0.35f).toInt().coerceAtLeast(1)
+    val nameWidth = (headerWidth - if (guildText == null) 0 else guildMaxWidth + 8).coerceAtLeast(40)
+    val fittedName = fitText(g, player.name, nameWidth, 17, bold = true)
+    drawText(g, fittedName, nameX, y + 27, 17, card.accent, bold = true)
+    if (guildText != null) {
+      g.font = Font(Font.SANS_SERIF, Font.BOLD, 17)
+      val fittedNameWidth = g.fontMetrics.stringWidth(fittedName)
+      drawText(g, fitText(g, guildText, guildMaxWidth, 10), nameX + fittedNameWidth + 8, y + 27, 10, secondary)
     }
 
     val spec = SpecType.fromName(player.currentBuild)
     val trees = spec?.takeUnless { it == SpecType.UNKNOWN }?.trees.orEmpty().take(3)
     val gearColor = gearScoreColor(player.lastKnownGearScore)
     val gearLabel = player.lastKnownGearScore.takeIf { it > 0 }?.toString() ?: "—"
-    drawText(g, gearLabel, x + 18, y + 60, 11, Color(gearColor.toArgb(), true), bold = true)
-    drawText(g, "·", x + 62, y + 60, 10, tertiary)
-    drawText(g, spec?.name?.replace('_', ' ') ?: strings[6], x + 72, y + 60, 9, secondary)
+    drawText(g, gearLabel, x + 18, y + 48, 11, Color(gearColor.toArgb(), true), bold = true)
+    g.font = Font(Font.SANS_SERIF, Font.BOLD, 11)
+    val gearWidth = g.fontMetrics.stringWidth(gearLabel)
+    val separatorX = x + 18 + gearWidth + 6
+    drawText(g, "·", separatorX, y + 48, 10, tertiary)
+    g.font = Font(Font.SANS_SERIF, Font.PLAIN, 9)
+    val specX = separatorX + g.fontMetrics.stringWidth("·") + 5
+    drawText(g, spec?.name?.replace('_', ' ') ?: strings[6], specX, y + 48, 9, secondary)
 
-    val treeY = y + 70
+    val treeY = y + 57
     val treeStartX = x + 18
     trees.forEachIndexed { index, tree ->
       loadSkillTreeImage(tree)?.let { icon ->
-        val iconX = treeStartX + index * 31
-        val iconSize = 27
+        val iconX = treeStartX + index * 36
+        val iconSize = 32
         val scale = minOf(iconSize.toDouble() / icon.width, iconSize.toDouble() / icon.height)
         val drawWidth = (icon.width * scale).toInt().coerceAtLeast(1)
         val drawHeight = (icon.height * scale).toInt().coerceAtLeast(1)
@@ -246,7 +259,7 @@ internal object SkillBreakdownPngRenderer {
       }
     }
 
-    val statY = y + 105
+    val statY = y + 98
     val statGap = 6
     val statWidth = (width - 36 - statGap * 2) / 3
     val stats = listOf(
@@ -261,13 +274,21 @@ internal object SkillBreakdownPngRenderer {
       drawText(g, label, sx + 7, statY + 12, 8, color, bold = true)
       drawText(g, value, sx + 7, statY + 26, 11, primary, bold = true)
     }
-    var groupY = y + 151
+    var groupY = y + 144
     card.groups.forEachIndexed { index, group ->
-      drawLegendMarker(g, x + 18, groupY - 8, categoryColors[index])
-      drawText(g, strings[index + 1], x + 31, groupY, 10, group.color, bold = true)
-      g.color = neutralDivider
+      val markerX = x + 18
+      val markerY = groupY - 8
+      val titleX = x + 31
+      val title = strings[index + 1]
+      drawLegendMarker(g, markerX, markerY, categoryColors[index])
+      g.font = Font(Font.SANS_SERIF, Font.BOLD, 10)
+      val titleMetrics = g.fontMetrics
+      val titleBaseline = markerY + (12 + titleMetrics.ascent - titleMetrics.descent) / 2
+      val titleWidth = titleMetrics.stringWidth(title)
+      drawText(g, title, titleX, titleBaseline, 10, group.color, bold = true)
+      g.color = Color(group.color.red, group.color.green, group.color.blue, 72)
       g.stroke = BasicStroke(1f)
-      g.drawLine(x + 18, groupY + 6, x + width - 18, groupY + 6)
+      g.drawLine(titleX + titleWidth + 8, markerY + 6, x + width - 18, markerY + 6)
       val visible = group.entries.take(spellLimit)
       if (visible.isEmpty()) {
         drawText(g, strings[6], x + 18, groupY + 23, 9, tertiary)
@@ -319,6 +340,9 @@ internal object SkillBreakdownPngRenderer {
   private fun setup(g: java.awt.Graphics2D) {
     g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON)
     g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON)
+    g.setRenderingHint(RenderingHints.KEY_FRACTIONALMETRICS, RenderingHints.VALUE_FRACTIONALMETRICS_ON)
+    g.setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY)
+    g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC)
   }
 
   private fun drawHeader(g: java.awt.Graphics2D, title: String, subtitle: String, sessionTitle: String, sessionStart: Long) {
@@ -369,17 +393,18 @@ internal object SkillBreakdownPngRenderer {
     runCatching {
       val uri = Res.getUri(skillTreeIconAsset(tree, large = true).resourcePath)
       val svgBytes = URI(uri).toURL().openStream().use { it.readBytes() }
-      renderSvgToAwtImage(svgBytes, 27)
+      renderSvgToAwtImage(svgBytes, 32)
     }.getOrNull()
   }
 
   private fun renderSvgToAwtImage(svgBytes: ByteArray, targetSize: Int): BufferedImage? {
     return try {
-      val nativeSize = 64
+      val nativeSize = targetSize * 4
       val svgDom = SVGDOM(Data.makeFromBytes(svgBytes))
       val surface = org.jetbrains.skia.Surface.makeRasterN32Premul(nativeSize, nativeSize)
       surface.canvas.clear(0x00000000)
-      svgDom.setContainerSize(nativeSize.toFloat(), nativeSize.toFloat())
+      surface.canvas.scale(2f, 2f)
+      svgDom.setContainerSize(64f, 64f)
       svgDom.render(surface.canvas)
 
       val bitmap = Bitmap()

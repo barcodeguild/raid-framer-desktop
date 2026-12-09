@@ -941,3 +941,11 @@ val MIGRATION_58_59 = object : Migration(58, 59) {
       .use { it.step() }
   }
 }
+
+// Updated available skill breakdown spell-count preferences
+val MIGRATION_59_60 = object : Migration(59, 60) {
+  override fun migrate(connection: SQLiteConnection) {
+    connection.prepare("UPDATE config SET exportSkillBreakdownSpellCount = 25 WHERE exportSkillBreakdownSpellCount NOT IN (25, 50)")
+      .use { it.step() }
+  }
+}

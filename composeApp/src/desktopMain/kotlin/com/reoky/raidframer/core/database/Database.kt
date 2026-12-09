@@ -104,6 +104,7 @@ fun initialize(): AppDatabase {
     .addMigrations(MIGRATION_56_57) // 11/28/26 added Banishment and Backdraft tracking
     .addMigrations(MIGRATION_57_58) // 11/28/26 added Mist Retribution duration/casts and Enervated variants
     .addMigrations(MIGRATION_58_59) // added skill breakdown PNG export preferences
+    .addMigrations(MIGRATION_59_60) // updated skill breakdown spell-count preferences
     // Note: no blanket destructive fallbacks here. A missing migration path (or a
     // version downgrade) must throw instead of silently wiping the database, so the
     // failure reaches recovery mode where the data is backed up, not destroyed.

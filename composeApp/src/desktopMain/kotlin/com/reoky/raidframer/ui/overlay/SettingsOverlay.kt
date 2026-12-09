@@ -1017,7 +1017,7 @@ private fun ExportSettingsPanel(wm: WindowManager?) {
     )
     SettingsDropdown(
       selected = config.exportSkillBreakdownSpellCount.toString(),
-      options = listOf("5", "7", "10", "15"),
+      options = listOf("25", "50"),
       onSelect = { selected -> RFConfig.update { it.copy(exportSkillBreakdownSpellCount = selected.toInt()) } },
       label = stringResource(Res.string.settings_skill_breakdown_spell_count),
       optionLabel = { stringResource(Res.string.settings_skill_breakdown_top_spells_count, it) }

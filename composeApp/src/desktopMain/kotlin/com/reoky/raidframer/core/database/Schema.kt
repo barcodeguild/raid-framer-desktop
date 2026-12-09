@@ -17,7 +17,7 @@ import raid_framer_desktop.composeapp.generated.resources.leadership_none
 import raid_framer_desktop.composeapp.generated.resources.leadership_raid_lead
 import raid_framer_desktop.composeapp.generated.resources.leadership_shot_caller
 
-const val SCHEMA_VERSION = 59
+const val SCHEMA_VERSION = 60
 
 const val MAX_EXPORT_BACKGROUND_DIMNESS = 0.70f
 
@@ -132,7 +132,7 @@ data class ConfigEntity(
   val exportHidePirateWhenUnranked: Boolean = true,
   val exportSkillBreakdownsEnabled: Boolean = false,
   val exportSkillBreakdownPlayerCount: Int = 50,
-  val exportSkillBreakdownSpellCount: Int = 7,
+  val exportSkillBreakdownSpellCount: Int = 25,
 
   // Item Use Overlay toggle
   val itemUseOverlayEnabled: Boolean = false,
