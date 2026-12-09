@@ -2194,6 +2194,10 @@ object PlayerCacheInteractor : Interactor() {
     .stateIn(scope, SharingStarted.Eagerly, emptyList())
 
   /** Aggregate spell totals only when the faction breakdown view is requested. */
+  suspend fun skillFactionSnapshot(): Map<SkillBreakdownMetric, List<SkillFactionTotals>> = SkillBreakdownMetric.entries.associateWith { metric ->
+    getSkillFactionTotals(metric)
+  }
+
   suspend fun getSkillFactionTotals(metric: SkillBreakdownMetric): List<SkillFactionTotals> {
     val playerSnapshot = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
       cards.values.asSequence()

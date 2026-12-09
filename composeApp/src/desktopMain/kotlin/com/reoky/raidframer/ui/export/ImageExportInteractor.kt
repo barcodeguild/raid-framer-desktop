@@ -32,11 +32,27 @@ import com.reoky.raidframer.core.model.PlayerCard
 import com.reoky.raidframer.core.model.pvpPerformancePoints
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import raid_framer_desktop.composeapp.generated.resources.Res
 import raid_framer_desktop.composeapp.generated.resources.export_no_data
 import raid_framer_desktop.composeapp.generated.resources.export_title_battle_summary
+import raid_framer_desktop.composeapp.generated.resources.settings_export_title
+import raid_framer_desktop.composeapp.generated.resources.settings_skill_breakdown_damage
+import raid_framer_desktop.composeapp.generated.resources.settings_skill_breakdown_heals
+import raid_framer_desktop.composeapp.generated.resources.settings_skill_breakdown_cc
+import raid_framer_desktop.composeapp.generated.resources.settings_skill_breakdown_top_players
+import raid_framer_desktop.composeapp.generated.resources.settings_skill_breakdown_top_spells
+import raid_framer_desktop.composeapp.generated.resources.settings_skill_breakdown_no_recorded_skills
+import raid_framer_desktop.composeapp.generated.resources.settings_skill_breakdown_faction_title
+import raid_framer_desktop.composeapp.generated.resources.settings_skill_breakdown_haranya
+import raid_framer_desktop.composeapp.generated.resources.settings_skill_breakdown_nuia
+import raid_framer_desktop.composeapp.generated.resources.settings_skill_breakdown_pirate
+import raid_framer_desktop.composeapp.generated.resources.settings_skill_breakdown_total
+import raid_framer_desktop.composeapp.generated.resources.settings_skill_breakdown_metric_damage
+import raid_framer_desktop.composeapp.generated.resources.settings_skill_breakdown_metric_heals
+import raid_framer_desktop.composeapp.generated.resources.settings_skill_breakdown_metric_cc
 import raid_framer_desktop.composeapp.generated.resources.export_header_on
 import raid_framer_desktop.composeapp.generated.resources.export_header_off
 import raid_framer_desktop.composeapp.generated.resources.export_header_ode_label
@@ -144,6 +160,7 @@ import org.jetbrains.skia.Codec
 import org.jetbrains.skia.Data
 import org.jetbrains.skia.ImageInfo
 import org.jetbrains.skia.svg.SVGDOM
+import raid_framer_desktop.composeapp.generated.resources.settings_skill_breakdown_players_title
 import raid_framer_desktop.composeapp.generated.resources.summary_top_deep_tranquility
 import raid_framer_desktop.composeapp.generated.resources.summary_top_deepend_debuff
 import raid_framer_desktop.composeapp.generated.resources.summary_top_throw_dagger
@@ -195,6 +212,9 @@ object ImageExportInteractor {
 
   private val _progress = MutableStateFlow(ExportProgress())
   val progress = _progress.asStateFlow()
+  private val _skillBreakdownExporting = MutableStateFlow(false)
+  val skillBreakdownExporting = _skillBreakdownExporting.asStateFlow()
+  private val skillExportLock = kotlinx.coroutines.sync.Mutex()
 
   private const val IMAGE_WIDTH = 4500
   // Keep the final PNG at the wallpaper's max width, but render content larger first.
@@ -812,6 +832,106 @@ val coherenceRecordingMs: Long,
       totalSessions       = totalSessionCount,
     )
   }
+
+  suspend fun exportSkillBreakdowns(sessionTitle: String = RFConfig.state.value.lastSessionTitle.ifBlank { "session" }): List<File> {
+    val config = RFConfig.state.value
+    if (!config.exportSkillBreakdownsEnabled) return emptyList()
+    return skillExportLock.withLock {
+      val languages = selectedExportLanguages()
+      if (languages.isEmpty()) return@withLock emptyList()
+      _skillBreakdownExporting.value = true
+      val outputs = mutableListOf<File>()
+      try {
+        withContext(Dispatchers.IO) {
+          val players = PlayerCacheInteractor.skillBreakdownPlayers.value.map { player ->
+            player.copy(
+              sessionSpellDamageMap = player.sessionSpellDamageMap.toMap(),
+              sessionSpellHealMap = player.sessionSpellHealMap.toMap(),
+              sessionSpellCCMap = player.sessionSpellCCMap.toMap()
+            )
+          }
+          val factions = PlayerCacheInteractor.skillFactionSnapshot()
+          val exportDir = if (config.lastSessionExportDir.isNotBlank()) {
+            Paths.get(config.lastSessionExportDir)
+          } else {
+            val documents = getDocumentsDirectory() ?: error("No Documents directory could be resolved for PNG export")
+            val now = Date()
+            Paths.get(
+              documents,
+              "RFExports",
+              SimpleDateFormat("yyyy", Locale.US).format(now),
+              SimpleDateFormat("MM", Locale.US).format(now)
+            )
+          }
+          Files.createDirectories(exportDir)
+          languages.forEachIndexed { index, language ->
+            val previousLocale = Locale.getDefault()
+            try {
+              Locale.setDefault(language.locale)
+              _progress.value = ExportProgress(
+                true,
+                outputs.size.toFloat() / (languages.size * 2),
+                outputs.size,
+                languages.size * 2,
+                language.code,
+                "Skill breakdowns"
+              )
+              val skillStrings = listOf(
+                getString(Res.string.settings_export_title),
+                getString(Res.string.settings_skill_breakdown_damage),
+                getString(Res.string.settings_skill_breakdown_heals),
+                getString(Res.string.settings_skill_breakdown_cc),
+                getString(Res.string.settings_skill_breakdown_top_players),
+                getString(Res.string.settings_skill_breakdown_top_spells),
+                getString(Res.string.settings_skill_breakdown_no_recorded_skills),
+                getString(Res.string.settings_skill_breakdown_faction_title),
+                getString(Res.string.settings_skill_breakdown_haranya),
+                getString(Res.string.settings_skill_breakdown_nuia),
+                getString(Res.string.settings_skill_breakdown_pirate),
+                getString(Res.string.settings_skill_breakdown_total),
+                getString(Res.string.settings_skill_breakdown_metric_damage),
+                getString(Res.string.settings_skill_breakdown_metric_heals),
+                getString(Res.string.settings_skill_breakdown_metric_cc),
+                getString(Res.string.settings_skill_breakdown_players_title)
+              )
+              val playerImage = SkillBreakdownPngRenderer.renderPlayers(
+                players,
+                config.exportSkillBreakdownPlayerCount,
+                config.exportSkillBreakdownSpellCount,
+                skillStrings,
+                sessionTitle,
+                config.lastSessionStart
+              )
+              val playersFile = exportDir.resolve("${safeFileName(sessionTitle)}_SkillBreakdowns_Top${config.exportSkillBreakdownPlayerCount}_${language.code}.png").toFile()
+              try { ImageIO.write(playerImage, "png", playersFile) } finally { playerImage.flush() }
+              outputs += playersFile
+              _progress.value = ExportProgress(true, (outputs.size.toFloat() / (languages.size * 2)), outputs.size, languages.size * 2, language.code, "Skill breakdowns")
+
+              val factionImage = SkillBreakdownPngRenderer.renderFactions(
+                factions,
+                config.exportSkillBreakdownSpellCount,
+                skillStrings,
+                sessionTitle,
+                config.lastSessionStart
+              )
+              val factionFile = exportDir.resolve("${safeFileName(sessionTitle)}_FactionSkillBreakdowns_${language.code}.png").toFile()
+              try { ImageIO.write(factionImage, "png", factionFile) } finally { factionImage.flush() }
+              outputs += factionFile
+              _progress.value = ExportProgress(true, (outputs.size.toFloat() / (languages.size * 2)), outputs.size, languages.size * 2, language.code, "Skill breakdowns")
+            } finally {
+              Locale.setDefault(previousLocale)
+            }
+          }
+        }
+        outputs
+      } finally {
+        _skillBreakdownExporting.value = false
+        _progress.value = ExportProgress()
+      }
+    }
+  }
+
+  fun skillBreakdownPngCount(): Int = if (RFConfig.state.value.exportSkillBreakdownsEnabled) selectedExportLanguages().size * 2 else 0
 
   suspend fun exportToPng(data: ExportData): File? {
     val languages = selectedExportLanguages()

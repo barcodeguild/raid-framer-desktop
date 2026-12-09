@@ -668,6 +668,31 @@ Die Live-Überwachung ist während der Wiedergabe deaktiviert.</string>
     <string name="settings_export_hide_pirate">Piratenspalten ausblenden, wenn keine Piraten in den Top 50 stehen</string>
     <string name="settings_export_storage_estimate">PNG je ~10-15 MB; rohes JSON ~100-250 MB pro Sitzung.</string>
     <string name="settings_export_directory_not_found">Verzeichnis nicht gefunden</string>
+    <string name="settings_skill_breakdown_export_toggle">Skill-Breakdown-PNGs exportieren</string>
+    <string name="settings_skill_breakdown_player_count">Spieler im Ranking-Bild</string>
+    <string name="settings_skill_breakdown_top_performers">Top %1$s Spieler</string>
+    <string name="settings_skill_breakdown_spell_count">Zauber je Kategorie</string>
+    <string name="settings_skill_breakdown_top_spells_count">Top %1$s Zauber</string>
+    <string name="settings_skill_breakdown_export_count">PNG-Dateien pro Export: %1$d</string>
+    <string name="settings_skill_breakdown_export_now">Skill-Breakdowns jetzt exportieren</string>
+    <string name="settings_skill_breakdown_damage">Schaden</string>
+    <string name="settings_skill_breakdown_heals">Heilung</string>
+    <string name="settings_skill_breakdown_cc">CC</string>
+    <string name="settings_skill_breakdown_top_players">Top-Spieler</string>
+    <string name="settings_skill_breakdown_top_spells">Top-Zauber je Kategorie</string>
+    <string name="settings_skill_breakdown_no_recorded_skills">Keine erfassten Fähigkeiten</string>
+    <string name="settings_skill_breakdown_faction_title">Fraktions-Fähigkeitenübersicht</string>
+    <string name="settings_skill_breakdown_haranya">Haranya</string>
+    <string name="settings_skill_breakdown_nuia">Nuia</string>
+    <string name="settings_skill_breakdown_pirate">Piraten</string>
+    <string name="settings_skill_breakdown_total">Gesamt</string>
+    <string name="settings_skill_breakdown_metric_damage">Schaden</string>
+    <string name="settings_skill_breakdown_metric_heals">Heilung</string>
+    <string name="settings_skill_breakdown_metric_cc">Kontrolle</string>
+    <string name="settings_skill_breakdown_players_title">Spieler-Fähigkeitenübersicht</string>
+    <string name="settings_skill_breakdown_close_prompt">Skill-PNGs werden noch verarbeitet. Lassen Sie die App geöffnet, bis sie fertig sind, oder brechen Sie diesen Schließvorgang ab.</string>
+    <string name="settings_skill_breakdown_wait">Auf Exporte warten</string>
+    <string name="settings_skill_breakdown_waiting">Warte, bis die Skill-PNG-Exporte abgeschlossen sind.</string>
 
     <!-- About / Update Strings -->
     <string name="settings_about_title">Über</string>

@@ -694,6 +694,31 @@
     <string name="settings_export_hide_pirate">Скрывать столбцы пиратов, если среди топ-50 их нет</string>
     <string name="settings_export_storage_estimate">PNG ~10-15 МБ каждый; сырой JSON ~100-250 МБ за сессию.</string>
     <string name="settings_export_directory_not_found">Каталог не найден</string>
+    <string name="settings_skill_breakdown_export_toggle">Экспортировать PNG с разбивкой умений</string>
+    <string name="settings_skill_breakdown_player_count">Игроков в рейтинговом изображении</string>
+    <string name="settings_skill_breakdown_top_performers">Топ-%1$s игроков</string>
+    <string name="settings_skill_breakdown_spell_count">Умений в каждой категории</string>
+    <string name="settings_skill_breakdown_top_spells_count">Топ-%1$s умений</string>
+    <string name="settings_skill_breakdown_export_count">PNG-файлов за экспорт: %1$d</string>
+    <string name="settings_skill_breakdown_export_now">Экспортировать разбивку умений</string>
+    <string name="settings_skill_breakdown_damage">Урон</string>
+    <string name="settings_skill_breakdown_heals">Исцеление</string>
+    <string name="settings_skill_breakdown_cc">Контроль</string>
+    <string name="settings_skill_breakdown_top_players">Лучшие игроки</string>
+    <string name="settings_skill_breakdown_top_spells">Лучшие умения в каждой категории</string>
+    <string name="settings_skill_breakdown_no_recorded_skills">Нет записанных умений</string>
+    <string name="settings_skill_breakdown_faction_title">Разбивка умений по фракциям</string>
+    <string name="settings_skill_breakdown_haranya">Харания</string>
+    <string name="settings_skill_breakdown_nuia">Нуия</string>
+    <string name="settings_skill_breakdown_pirate">Пираты</string>
+    <string name="settings_skill_breakdown_total">Всего</string>
+    <string name="settings_skill_breakdown_metric_damage">Урон</string>
+    <string name="settings_skill_breakdown_metric_heals">Исцеление</string>
+    <string name="settings_skill_breakdown_metric_cc">Контроль</string>
+    <string name="settings_skill_breakdown_players_title">Разбивка умений игроков</string>
+    <string name="settings_skill_breakdown_close_prompt">Обработка PNG с умениями ещё не завершена. Оставьте приложение открытым до окончания или отмените закрытие.</string>
+    <string name="settings_skill_breakdown_wait">Дождаться экспорта</string>
+    <string name="settings_skill_breakdown_waiting">Ожидание завершения экспорта PNG с умениями.</string>
 
     <!-- About / Update Strings -->
     <string name="settings_about_title">О программе</string>
